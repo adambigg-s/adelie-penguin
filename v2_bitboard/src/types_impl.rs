@@ -102,8 +102,8 @@ impl str::FromStr for Tile {
         fn from_str(str: &str) -> Result<Self, Self::Err> {
                 assert!(str.len() == 2);
                 let bytes = str.as_bytes();
-                let r = bytes[0];
-                let f = bytes[1] as char;
+                let r = bytes[1] - b'0';
+                let f = bytes[0] as char;
                 Ok(rf(f, r))
         }
 }
@@ -122,24 +122,32 @@ impl fmt::Debug for Bitboard {
 }
 
 impl fmt::Display for Bitboard {
-        #[rustfmt::skip]
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-            for row in 0..8 {
-                  for col in 0..8 {
-                        if col > 0 {
-                              write!(fmt, " ")?;
+                for row in 0..8 {
+                        for col in 0..8 {
+                                if col > 0 {
+                                        write!(fmt, " ")?;
+                                }
+                                write!(fmt, "{}", if (*self & rc(row, col)).nonzero() { '1' } else { '0' })?;
                         }
-                        write!(
-                              fmt,
-                              "{}",
-                              match (*self & rc(row, col)).nonzero() {
-                                    true  => '1',
-                                    false => '0',
-                              }
-                        )?;
-                  }
-                  writeln!(fmt)?;
-            }
-            Ok(())
-      }
+                        writeln!(fmt)?;
+                }
+                Ok(())
+        }
+}
+
+#[cfg(test)]
+mod tests {
+        use std::str::FromStr;
+
+        use super::*;
+
+        #[test]
+        fn tile_from_str() -> anyhow::Result<()> {
+                assert2::assert!(Tile::from_str("a1")? == Tile::A1);
+                assert2::assert!(Tile::from_str("a8")? == Tile::A8);
+                assert2::assert!(Tile::from_str("h1")? == Tile::H1);
+                assert2::assert!(Tile::from_str("h8")? == Tile::H8);
+                Ok(())
+        }
 }

@@ -35,7 +35,7 @@ fn main() -> anyhow::Result<()> {
 
         // let mut chess = Chess::default();
         // chess.board.put(Piece::new(White, Rook), Tile::D4);
-        // chess.board.put(Piece::new(White, Knight), Tile::D3);
+        chess.board.put(Piece::new(White, Knight), Tile::D3);
         // chess.board.put(Piece::new(White, King), Tile::C5);
         println!("{}", chess.mvs());
         // println!("{:?}", chess.mvcache);

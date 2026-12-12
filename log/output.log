@@ -1,4 +1,4 @@
-2026-12-07T20:50:59.300674500-08:00 INFO chessbot - Args: ["target\\release\\chessbot.exe"]
-2026-12-07T20:50:59.333270500-08:00 INFO symphonia_format_riff::common - ignoring unknown chunk: tag=bext, len=602.
-2026-12-07T20:50:59.333295400-08:00 INFO symphonia_format_riff::common - ignoring unknown chunk: tag=junk, len=74.
-2026-12-07T20:50:59.333524200-08:00 INFO audio_thread_priority::rt_win - task 2208 bumped to real time priority.
+2026-12-12T14:24:18.743106100-08:00 INFO chessbot - Args: ["target\\release\\chessbot.exe"]
+2026-12-12T14:24:18.776715600-08:00 INFO symphonia_format_riff::common - ignoring unknown chunk: tag=bext, len=602.
+2026-12-12T14:24:18.776739700-08:00 INFO symphonia_format_riff::common - ignoring unknown chunk: tag=junk, len=74.
+2026-12-12T14:24:18.776890700-08:00 INFO audio_thread_priority::rt_win - task 425 bumped to real time priority.

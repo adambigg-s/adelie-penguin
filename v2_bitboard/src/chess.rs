@@ -37,7 +37,20 @@ impl Chess {
         }
 
         pub fn make_mv(&mut self, mv: Mv) {
-                todo!()
+                match mv.kind {
+                        Quiet => self.quiet_move(mv),
+                        Capture => todo!(),
+                        EnPassant => todo!(),
+                        Castle => todo!(),
+                }
+        }
+
+        fn quiet_move(&mut self, mv: Mv) {
+                let Some(piece) = self.board.get(mv.from) else {
+                        return;
+                };
+                self.board.remove(piece, mv.from);
+                self.board.put(piece, mv.to);
         }
 
         pub fn un_mv(&mut self, mv: Mv) {
@@ -47,16 +60,20 @@ impl Chess {
         pub fn mvs(&self) -> MvSet {
                 let mut out = MvSet::default();
 
-                for side in SIDES {
-                        for class in CLASSES {
-                                // MvGen { piece: Piece::new(side, class), bb: self.board.board(side, class) }
-                                // .generate(&mut out, &self.mvcache);
-                                MvGen { board: &self.board, cache: &self.mvcache }.generate(
-                                        Piece::new(side, class),
-                                        self.board.bb(side, class),
-                                        &mut out,
-                                );
-                        }
+                let side = self.board.side;
+                // for class in CLASSES {
+                //         MvGen { board: &self.board, cache: &self.mvcache }.generate(
+                //                 Piece::new(side, class),
+                //                 self.board.bb(side, class),
+                //                 &mut out,
+                //         );
+                // }
+                for class in CLASSES {
+                        MvGen { board: &self.board, cache: &self.mvcache }.generate2(
+                                Piece::new(side, class),
+                                self.board.bb(side, class),
+                                &mut out,
+                        );
                 }
 
                 out
@@ -65,8 +82,10 @@ impl Chess {
         pub fn mvs_at(&self, tile: Tile) -> MvSet {
                 let mut out = MvSet::default();
 
-                if let Some(piece) = self.board.get(tile) {
-                        MvGen { board: &self.board, cache: &self.mvcache }.generate(
+                if let Some(piece) = self.board.get(tile)
+                        && piece.side == self.board.side
+                {
+                        MvGen { board: &self.board, cache: &self.mvcache }.generate2(
                                 piece,
                                 self.board.bb(piece.side, piece.class),
                                 &mut out,

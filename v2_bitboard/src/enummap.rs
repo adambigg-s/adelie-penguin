@@ -44,7 +44,7 @@ mod tests {
         use super::*;
 
         #[rustfmt::skip]
-      enum TestEnum { A, B, C, }
+        enum TestEnum { A, B, C, }
 
         use TestEnum::*;
 

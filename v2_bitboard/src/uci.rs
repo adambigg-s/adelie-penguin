@@ -1,7 +1,12 @@
 use std::fs;
 use std::io;
+use std::io::Write;
+use std::str::FromStr;
 
-use crate::chess::Chess;
+use crate::chess::*;
+use crate::fen::*;
+use crate::moves::*;
+use crate::types::*;
 
 /// https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html
 pub fn uci(chess: &mut Chess) -> anyhow::Result<()> {
@@ -20,23 +25,35 @@ pub fn uci(chess: &mut Chess) -> anyhow::Result<()> {
                         "quit" | "exit" | "q" => {
                                 break;
                         }
-                        "position" => {
-                                todo!()
-                        }
                         "uci" => {
-                                println!("uci")
+                                write("uciok")?;
+                        }
+                        "position" => {
+                                *chess = Chess::from_fen(toks[1])?;
                         }
                         "ucinewgame" => {
-                                todo!()
+                                *chess = Chess::default();
                         }
                         "isready" => {
-                                println!("ready");
+                                write("readyok")?;
                         }
                         "go" => {
-                                println!("set go");
+                                write("stop")?;
+                        }
+                        "stop" => {
+                                write("go")?;
                         }
                         "d" | "display" => {
                                 chess.print();
+                        }
+                        "mv" => {
+                                if let Some(mv) = toks.get(1) {
+                                        let (t, f) = mv.split_at(2);
+                                        let to = Tile::from_str(t)?;
+                                        let from = Tile::from_str(f)?;
+                                        let mv = Mv { to, from, kind: Quiet };
+                                        chess.make_mv(mv);
+                                }
                         }
                         "echo" => {
                                 println!("{:?}", &toks[0..len])
@@ -50,5 +67,11 @@ pub fn uci(chess: &mut Chess) -> anyhow::Result<()> {
                 }
         }
 
+        Ok(())
+}
+
+fn write(message: &str) -> anyhow::Result<()> {
+        io::stdout().write_all(message.as_bytes())?;
+        io::stdout().flush()?;
         Ok(())
 }

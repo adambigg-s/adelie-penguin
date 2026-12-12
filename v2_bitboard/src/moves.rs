@@ -1,5 +1,8 @@
+use std::str::from_boxed_utf8_unchecked;
+
 use crate::board::*;
 use crate::consts::*;
+use crate::enummap::*;
 use crate::stack::*;
 use crate::types::*;
 
@@ -33,7 +36,7 @@ pub struct MvCache {
         pub knight: [Bitboard; 64],
         pub king: [Bitboard; 64],
 
-        pub behind: [[Bitboard; 64]; 64],
+        pub bnb: [[Bitboard; 64]; 64],
 }
 
 impl Default for MvCache {
@@ -49,13 +52,41 @@ impl MvCache {
                 let knight = knight_attack();
                 let king = king_attack();
 
-                let behind = behind_boards();
+                let bnb = bnb_boards();
 
-                Self { rook, bishop, knight, king, behind }
+                Self { rook, bishop, knight, king, bnb }
+        }
+
+        pub fn attacks(&self, p: Piece, t: Tile) -> Bitboard {
+                match p.class {
+                        Pawn => Bitboard::NULL, // todo
+                        Knight => self.knight[t.as_offset()],
+                        Bishop => self.bishop[t.as_offset()],
+                        Rook => self.rook[t.as_offset()],
+                        Queen => self.rook[t.as_offset()] | self.bishop[t.as_offset()],
+                        King => self.king[t.as_offset()],
+                }
         }
 }
 
-fn behind_boards() -> [[Bitboard; 64]; 64] {
+fn shift_off_board(x: u8, y: u8, dir: Dir) -> Bitboard {
+        let mut s = Bitboard::rc(y, x);
+        let mut bb = Bitboard::NULL;
+        loop {
+                let prev = bb;
+
+                s = s.shift(dir);
+                bb |= s;
+
+                if bb == prev {
+                        break;
+                }
+        }
+        bb
+}
+
+/// https://chessprogramming.org/Blockers_and_Beyond
+fn bnb_boards() -> [[Bitboard; 64]; 64] {
         let mut out = [[Bitboard::NULL; 64]; 64];
         for i in 0..64 {
                 let o = Tile::idx(i);
@@ -104,22 +135,6 @@ fn behind_boards() -> [[Bitboard; 64]; 64] {
                 }
         }
         out
-}
-
-fn shift_off_board(x: u8, y: u8, dir: Dir) -> Bitboard {
-        let mut s = Bitboard::rc(y, x);
-        let mut bb = Bitboard::NULL;
-        loop {
-                let prev = bb;
-
-                s = s.shift(dir);
-                bb |= s;
-
-                if bb == prev {
-                        break;
-                }
-        }
-        bb
 }
 
 fn king_attack() -> [Bitboard; 64] {
@@ -217,10 +232,7 @@ pub struct MvGen<'r> {
 }
 
 impl<'r> MvGen<'r> {
-        pub fn generate(&mut self, piece: Piece, mut bb: Bitboard, mvset: &mut MvSet) /* -> MvSet */
-        {
-                // let mut mvset = MvSet::default();
-
+        pub fn generate(&mut self, piece: Piece, mut bb: Bitboard, mvset: &mut MvSet) {
                 while bb > 0 {
                         let lsb = bb.lsb();
                         let tile = Tile::idx(lsb);
@@ -236,8 +248,45 @@ impl<'r> MvGen<'r> {
 
                         bb ^= tile;
                 }
+        }
 
-                // mvset
+        pub fn generate2(&self, piece: Piece, mut from: Bitboard, mvset: &mut MvSet) {
+                while from > 0 {
+                        let f = Tile::idx(from.lsb());
+
+                        let mut attacks = self.cache.attacks(piece, f);
+
+                        attacks = match piece.class {
+                                Bishop => self.blockers(attacks, f),
+                                Rook => self.blockers(attacks, f),
+                                Queen => self.blockers(attacks, f),
+                                _ => attacks,
+                        };
+
+                        attacks &= !self.board.occupied[piece.side];
+
+                        while attacks > 0 {
+                                let to = Tile::idx(attacks.lsb());
+                                mvset.inner.push(Mv { from: f, to, kind: Quiet });
+
+                                attacks ^= to;
+                        }
+
+                        from ^= f;
+                }
+        }
+
+        fn blockers(&self, mut attack: Bitboard, tile: Tile) -> Bitboard {
+                let mut k = attack;
+                let mut bnb = k;
+                bnb &= !Bitboard::RANK1 & !Bitboard::RANK8 & !Bitboard::FILEA & !Bitboard::FILEH;
+                let mut b = self.board.occupancy() & bnb;
+                while b > 0 {
+                        let p = b.lsb();
+                        k &= !self.cache.bnb[tile.as_offset()][p as usize];
+                        b &= b - Bitboard::literal(1);
+                }
+                k
         }
 
         fn gen_knight(&self, side: Side, tile: Tile, out: &mut MvSet) {
@@ -272,7 +321,7 @@ impl<'r> MvGen<'r> {
                 let mut b = self.board.occupancy() & bnb;
                 while b > 0 {
                         let p = b.lsb();
-                        k &= !self.cache.behind[tile.as_offset()][p as usize];
+                        k &= !self.cache.bnb[tile.as_offset()][p as usize];
 
                         b &= b - Bitboard::literal(1);
                 }
@@ -296,7 +345,7 @@ impl<'r> MvGen<'r> {
                 let mut b = self.board.occupancy() & bnb;
                 while b > 0 {
                         let p = b.lsb();
-                        k &= !self.cache.behind[tile.as_offset()][p as usize];
+                        k &= !self.cache.bnb[tile.as_offset()][p as usize];
 
                         b &= b - Bitboard::literal(1);
                 }
@@ -320,7 +369,7 @@ impl<'r> MvGen<'r> {
                 let mut b = self.board.occupancy() & bnb;
                 while b > 0 {
                         let p = b.lsb();
-                        k &= !self.cache.behind[tile.as_offset()][p as usize];
+                        k &= !self.cache.bnb[tile.as_offset()][p as usize];
 
                         b &= b - Bitboard::literal(1);
                 }
@@ -340,124 +389,141 @@ impl<'r> MvGen<'r> {
 #[cfg(test)]
 mod tests {
         use super::*;
+        use crate::bb;
 
         #[test]
         fn so_e() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(0, 0, Dir::E) == bb([
-0, 1, 1, 1, 1, 1, 1, 1,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(0, 0, Dir::E)
+                                == bb!(
+                                0 1 1 1 1 1 1 1
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_w() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(7, 0, Dir::W) == bb([
-1, 1, 1, 1, 1, 1, 1, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(7, 0, Dir::W)
+                                == bb!(
+                                1 1 1 1 1 1 1 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_s() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(0, 0, Dir::S) == bb([
-0, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(0, 0, Dir::S)
+                                == bb!(
+                                0 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_n() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(0, 7, Dir::N) == bb([
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(0, 7, Dir::N)
+                                == bb!(
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_ne() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(0, 7, Dir::NE) == bb([
-0, 0, 0, 0, 0, 0, 0, 1,
-0, 0, 0, 0, 0, 0, 1, 0,
-0, 0, 0, 0, 0, 1, 0, 0,
-0, 0, 0, 0, 1, 0, 0, 0,
-0, 0, 0, 1, 0, 0, 0, 0,
-0, 0, 1, 0, 0, 0, 0, 0,
-0, 1, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(0, 7, Dir::NE)
+                                == bb!(
+                                0 0 0 0 0 0 0 1
+                                0 0 0 0 0 0 1 0
+                                0 0 0 0 0 1 0 0
+                                0 0 0 0 1 0 0 0
+                                0 0 0 1 0 0 0 0
+                                0 0 1 0 0 0 0 0
+                                0 1 0 0 0 0 0 0
+                                0 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_nw() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(7, 7, Dir::NW) == bb([
-1, 0, 0, 0, 0, 0, 0, 0,
-0, 1, 0, 0, 0, 0, 0, 0,
-0, 0, 1, 0, 0, 0, 0, 0,
-0, 0, 0, 1, 0, 0, 0, 0,
-0, 0, 0, 0, 1, 0, 0, 0,
-0, 0, 0, 0, 0, 1, 0, 0,
-0, 0, 0, 0, 0, 0, 1, 0,
-0, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(7, 7, Dir::NW)
+                                == bb!(
+                                1 0 0 0 0 0 0 0
+                                0 1 0 0 0 0 0 0
+                                0 0 1 0 0 0 0 0
+                                0 0 0 1 0 0 0 0
+                                0 0 0 0 1 0 0 0
+                                0 0 0 0 0 1 0 0
+                                0 0 0 0 0 0 1 0
+                                0 0 0 0 0 0 0 0
+                                )
+                );
         }
 
         #[test]
         fn so_se() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(0, 0, Dir::SE) == bb([
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 1, 0, 0, 0, 0, 0, 0,
-0, 0, 1, 0, 0, 0, 0, 0,
-0, 0, 0, 1, 0, 0, 0, 0,
-0, 0, 0, 0, 1, 0, 0, 0,
-0, 0, 0, 0, 0, 1, 0, 0,
-0, 0, 0, 0, 0, 0, 1, 0,
-0, 0, 0, 0, 0, 0, 0, 1,
-]));
+                assert2::assert!(
+                        shift_off_board(0, 0, Dir::SE)
+                                == bb!(
+                                0 0 0 0 0 0 0 0
+                                0 1 0 0 0 0 0 0
+                                0 0 1 0 0 0 0 0
+                                0 0 0 1 0 0 0 0
+                                0 0 0 0 1 0 0 0
+                                0 0 0 0 0 1 0 0
+                                0 0 0 0 0 0 1 0
+                                0 0 0 0 0 0 0 1
+                                )
+                );
         }
 
         #[test]
         fn so_sw() {
-                #[rustfmt::skip]
-                assert2::assert!(shift_off_board(7, 0, Dir::SW) == bb([
-0, 0, 0, 0, 0, 0, 0, 0,
-0, 0, 0, 0, 0, 0, 1, 0,
-0, 0, 0, 0, 0, 1, 0, 0,
-0, 0, 0, 0, 1, 0, 0, 0,
-0, 0, 0, 1, 0, 0, 0, 0,
-0, 0, 1, 0, 0, 0, 0, 0,
-0, 1, 0, 0, 0, 0, 0, 0,
-1, 0, 0, 0, 0, 0, 0, 0,
-]));
+                assert2::assert!(
+                        shift_off_board(7, 0, Dir::SW)
+                                == bb!(
+                                0 0 0 0 0 0 0 0
+                                0 0 0 0 0 0 1 0
+                                0 0 0 0 0 1 0 0
+                                0 0 0 0 1 0 0 0
+                                0 0 0 1 0 0 0 0
+                                0 0 1 0 0 0 0 0
+                                0 1 0 0 0 0 0 0
+                                1 0 0 0 0 0 0 0
+                                )
+                );
         }
 }

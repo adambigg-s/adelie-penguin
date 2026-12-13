@@ -16,38 +16,30 @@ pub mod types;
 pub mod types_impl;
 pub mod uci;
 
-use crate::chess::*;
-use crate::fen::*;
-use crate::types::*;
+use std::env;
+
+use clap::Parser;
+
+#[derive(Debug, clap::Parser)]
+#[command(version, about)]
+struct Args {
+        #[arg(short, long, default_value = "uci")]
+        cmd: String,
+}
 
 fn main() -> anyhow::Result<()> {
-        println!("Hello, world!");
-
-        let mut chess = Chess::default();
-        chess.board.put(Piece::new(Black, Bishop), Tile::A1);
-        chess.board.put(Piece::new(White, King), Tile::D3);
-        chess.board.put(Piece::new(Black, Rook), Tile::A7);
-        chess.print();
-
-        let mut chess = Chess::from_fen(consts::DEFAULT_FEN)?;
-        chess.print();
-        println!("FEN: {}", chess.to_fen()?);
-
-        // let mut chess = Chess::default();
-        // chess.board.put(Piece::new(White, Rook), Tile::D4);
-        chess.board.put(Piece::new(White, Knight), Tile::D3);
-        // chess.board.put(Piece::new(White, King), Tile::C5);
-        println!("{}", chess.mvs());
-        // println!("{:?}", chess.mvcache);
-
-        for i in 0..8 {
-                for j in 0..8 {
-                        print!("{} ", chess.mvs_at(rc(i, j)).inner.len());
-                }
-                println!();
+        let args = Args::parse();
+        unsafe {
+                env::set_var("RUST_BACKTRACE", "1");
+                env::set_var("RUST_LOG", "debug");
+                env_logger::init();
         }
 
-        uci::uci(&mut chess)?;
+        match args.cmd.as_str() {
+                "tui" => todo!(),
+                "uci" => uci::uci()?,
+                _ => {}
+        }
 
         Ok(())
 }

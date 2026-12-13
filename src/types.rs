@@ -16,7 +16,7 @@ const _: () = {
         0 0 0 0 0 0 0 0
         0 0 0 0 0 0 0 0
         0 0 0 0 0 0 0 0
-                )
+        )
         .0 == Bitboard::NULL.0);
 
         /*
@@ -90,6 +90,8 @@ pub enum Class {
 pub use Class::*;
 
 pub const CLASSES: [Class; 6] = [Pawn, Knight, Bishop, Rook, Queen, King];
+pub const CLASSES_NONPAWN: [Class; 5] = [Knight, Bishop, Rook, Queen, King];
+pub const CLASSES_PROMO: [Class; 4] = [Knight, Bishop, Rook, Queen];
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Piece {
@@ -116,9 +118,17 @@ pub enum CanCastle {
 
 pub use CanCastle::*;
 
-#[rustfmt::skip]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum Dir { N, S, E, W, NW, NE, SE, SW, }
+pub enum Dir {
+        N,
+        S,
+        E,
+        W,
+        NW,
+        NE,
+        SE,
+        SW,
+}
 
 pub const DIRS: [Dir; 8] = [Dir::N, Dir::S, Dir::E, Dir::W, Dir::NW, Dir::NE, Dir::SE, Dir::SW];
 
@@ -202,66 +212,97 @@ impl Tile {
         }
 
         pub const fn rank_file(self) -> (u8, char) {
-                let r = 8 - self.0 / 8;
+                let r = 8 - (self.0 >> 3);
                 let f = (self.0 % 8 + b'a') as char;
                 (r, f)
         }
 
         pub const fn row_col(self) -> (u8, u8) {
-                let r = self.0 / 8;
+                let r = self.0 >> 3;
                 let c = self.0 % 8;
                 (r, c)
         }
 }
 
-#[rustfmt::skip]
 impl Tile {
-     pub const A1: Tile = rf('a', 1); pub const A2: Tile = rf('a', 2);
-     pub const A3: Tile = rf('a', 3); pub const A4: Tile = rf('a', 4);
-     pub const A5: Tile = rf('a', 5); pub const A6: Tile = rf('a', 6);
-     pub const A7: Tile = rf('a', 7); pub const A8: Tile = rf('a', 8);
+        pub const A1: Tile = rf('a', 1);
+        pub const A2: Tile = rf('a', 2);
+        pub const A3: Tile = rf('a', 3);
+        pub const A4: Tile = rf('a', 4);
+        pub const A5: Tile = rf('a', 5);
+        pub const A6: Tile = rf('a', 6);
+        pub const A7: Tile = rf('a', 7);
+        pub const A8: Tile = rf('a', 8);
 
-     pub const B1: Tile = rf('b', 1); pub const B2: Tile = rf('b', 2);
-     pub const B3: Tile = rf('b', 3); pub const B4: Tile = rf('b', 4);
-     pub const B5: Tile = rf('b', 5); pub const B6: Tile = rf('b', 6);
-     pub const B7: Tile = rf('b', 7); pub const B8: Tile = rf('b', 8);
+        pub const B1: Tile = rf('b', 1);
+        pub const B2: Tile = rf('b', 2);
+        pub const B3: Tile = rf('b', 3);
+        pub const B4: Tile = rf('b', 4);
+        pub const B5: Tile = rf('b', 5);
+        pub const B6: Tile = rf('b', 6);
+        pub const B7: Tile = rf('b', 7);
+        pub const B8: Tile = rf('b', 8);
 
-     pub const C1: Tile = rf('c', 1); pub const C2: Tile = rf('c', 2);
-     pub const C3: Tile = rf('c', 3); pub const C4: Tile = rf('c', 4);
-     pub const C5: Tile = rf('c', 5); pub const C6: Tile = rf('c', 6);
-     pub const C7: Tile = rf('c', 7); pub const C8: Tile = rf('c', 8);
+        pub const C1: Tile = rf('c', 1);
+        pub const C2: Tile = rf('c', 2);
+        pub const C3: Tile = rf('c', 3);
+        pub const C4: Tile = rf('c', 4);
+        pub const C5: Tile = rf('c', 5);
+        pub const C6: Tile = rf('c', 6);
+        pub const C7: Tile = rf('c', 7);
+        pub const C8: Tile = rf('c', 8);
 
-     pub const D1: Tile = rf('d', 1); pub const D2: Tile = rf('d', 2);
-     pub const D3: Tile = rf('d', 3); pub const D4: Tile = rf('d', 4);
-     pub const D5: Tile = rf('d', 5); pub const D6: Tile = rf('d', 6);
-     pub const D7: Tile = rf('d', 7); pub const D8: Tile = rf('d', 8);
+        pub const D1: Tile = rf('d', 1);
+        pub const D2: Tile = rf('d', 2);
+        pub const D3: Tile = rf('d', 3);
+        pub const D4: Tile = rf('d', 4);
+        pub const D5: Tile = rf('d', 5);
+        pub const D6: Tile = rf('d', 6);
+        pub const D7: Tile = rf('d', 7);
+        pub const D8: Tile = rf('d', 8);
 
-     pub const E1: Tile = rf('e', 1); pub const E2: Tile = rf('e', 2);
-     pub const E3: Tile = rf('e', 3); pub const E4: Tile = rf('e', 4);
-     pub const E5: Tile = rf('e', 5); pub const E6: Tile = rf('e', 6);
-     pub const E7: Tile = rf('e', 7); pub const E8: Tile = rf('e', 8);
+        pub const E1: Tile = rf('e', 1);
+        pub const E2: Tile = rf('e', 2);
+        pub const E3: Tile = rf('e', 3);
+        pub const E4: Tile = rf('e', 4);
+        pub const E5: Tile = rf('e', 5);
+        pub const E6: Tile = rf('e', 6);
+        pub const E7: Tile = rf('e', 7);
+        pub const E8: Tile = rf('e', 8);
 
-     pub const F1: Tile = rf('f', 1); pub const F2: Tile = rf('f', 2);
-     pub const F3: Tile = rf('f', 3); pub const F4: Tile = rf('f', 4);
-     pub const F5: Tile = rf('f', 5); pub const F6: Tile = rf('f', 6);
-     pub const F7: Tile = rf('f', 7); pub const F8: Tile = rf('f', 8);
+        pub const F1: Tile = rf('f', 1);
+        pub const F2: Tile = rf('f', 2);
+        pub const F3: Tile = rf('f', 3);
+        pub const F4: Tile = rf('f', 4);
+        pub const F5: Tile = rf('f', 5);
+        pub const F6: Tile = rf('f', 6);
+        pub const F7: Tile = rf('f', 7);
+        pub const F8: Tile = rf('f', 8);
 
-     pub const G1: Tile = rf('g', 1); pub const G2: Tile = rf('g', 2);
-     pub const G3: Tile = rf('g', 3); pub const G4: Tile = rf('g', 4);
-     pub const G5: Tile = rf('g', 5); pub const G6: Tile = rf('g', 6);
-     pub const G7: Tile = rf('g', 7); pub const G8: Tile = rf('g', 8);
+        pub const G1: Tile = rf('g', 1);
+        pub const G2: Tile = rf('g', 2);
+        pub const G3: Tile = rf('g', 3);
+        pub const G4: Tile = rf('g', 4);
+        pub const G5: Tile = rf('g', 5);
+        pub const G6: Tile = rf('g', 6);
+        pub const G7: Tile = rf('g', 7);
+        pub const G8: Tile = rf('g', 8);
 
-     pub const H1: Tile = rf('h', 1); pub const H2: Tile = rf('h', 2);
-     pub const H3: Tile = rf('h', 3); pub const H4: Tile = rf('h', 4);
-     pub const H5: Tile = rf('h', 5); pub const H6: Tile = rf('h', 6);
-     pub const H7: Tile = rf('h', 7); pub const H8: Tile = rf('h', 8);
+        pub const H1: Tile = rf('h', 1);
+        pub const H2: Tile = rf('h', 2);
+        pub const H3: Tile = rf('h', 3);
+        pub const H4: Tile = rf('h', 4);
+        pub const H5: Tile = rf('h', 5);
+        pub const H6: Tile = rf('h', 6);
+        pub const H7: Tile = rf('h', 7);
+        pub const H8: Tile = rf('h', 8);
 }
 
 impl ops::Not for Tile {
-        type Output = Self;
+        type Output = Bitboard;
 
         fn not(self) -> Self::Output {
-                Self(!self.0)
+                !Bitboard::from_tile(self)
         }
 }
 
@@ -332,7 +373,7 @@ impl Bitboard {
         1 1 1 1 1 1 1 1
         1 1 1 1 1 1 1 1
         1 1 1 1 1 1 1 1
-             );
+        );
 
         pub const FILEA: Self = bb!(
         1 0 0 0 0 0 0 0
@@ -379,7 +420,7 @@ impl Bitboard {
         0 0 1 0 0 0 0 0
         0 1 0 0 0 0 0 0
         1 0 0 0 0 0 0 0
-             );
+        );
         pub const DIAGMINUS: Self = bb!(
         1 0 0 0 0 0 0 0
         0 1 0 0 0 0 0 0
@@ -389,7 +430,7 @@ impl Bitboard {
         0 0 0 0 0 1 0 0
         0 0 0 0 0 0 1 0
         0 0 0 0 0 0 0 1
-             );
+        );
 }
 
 impl Bitboard {
@@ -448,6 +489,18 @@ impl Bitboard {
 
         pub const fn lsb(self) -> u8 {
                 self.0.trailing_zeros() as u8
+        }
+
+        pub const fn pop_end(&mut self) -> Tile {
+                let b = self.0.trailing_zeros();
+                self.0 ^= 1_u64 << b;
+                Tile::idx(b as u8)
+        }
+
+        pub const fn pop_front(&mut self) -> Tile {
+                let b = self.0.leading_zeros();
+                self.0 ^= 1_u64 >> b;
+                Tile::idx(b as u8)
         }
 }
 
@@ -703,6 +756,8 @@ impl From<Tile> for Bitboard {
 
 #[cfg(test)]
 mod tests {
+        use std::iter;
+
         use super::*;
 
         #[test]
@@ -735,6 +790,14 @@ mod tests {
         fn bb_lsb() {
                 assert2::assert!(Bitboard::from_tile(Tile::A8).lsb() == 0);
                 assert2::assert!(Bitboard::from_tile(Tile::H1).lsb() == 63);
+        }
+
+        #[test]
+        fn bb_pop_end() {
+                let mut bb = Bitboard::literal(0xff);
+                let bits = iter::from_fn(|| (bb > 0).then(|| bb.pop_end())).collect::<Vec<_>>();
+                assert2::assert!(bits.len() == 8);
+                assert2::assert!(bb == Bitboard::NULL);
         }
 
         #[test]

@@ -50,7 +50,6 @@ impl TryFrom<char> for Piece {
 impl TryFrom<Piece> for char {
         type Error = anyhow::Error;
 
-      #[rustfmt::skip]
         fn try_from(value: Piece) -> Result<Self, Self::Error> {
             let mut chr = match value.class {
                   Pawn   => 'p',
@@ -69,7 +68,6 @@ impl TryFrom<Piece> for char {
 }
 
 impl fmt::Display for Piece {
-        #[rustfmt::skip]
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
             write!(
                   fmt,

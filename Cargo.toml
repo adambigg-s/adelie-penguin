@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
 color-eyre = "0.6.5"
 crossterm = "0.29.0"
 enumflags2 = "0.7.12"

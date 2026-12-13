@@ -7,13 +7,11 @@ impl Chess {
                 for i in 0..8 {
                         for j in 0..8 {
                                 match self.vboard[rc(i, j).as_offset()] {
-                                        Some(piece) => {
-                                                print!("{}", piece);
-                                        }
-                                        None => print!(" "),
+                                        Some(piece) => eprint!("{}", piece),
+                                        None => eprint!(" "),
                                 }
                         }
-                        println!();
+                        eprintln!();
                 }
         }
 

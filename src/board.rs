@@ -33,19 +33,19 @@ impl Board {
                         return None;
                 }
 
-                let mut p = Piece::default();
+                let mut piece = Piece::default();
                 for side in SIDES {
                         if self.occupied[side] & tile > 0 {
-                                p.side = side;
+                                piece.side = side;
                         }
                 }
                 for class in CLASSES {
                         if self.pieces[class] & tile > 0 {
-                                p.class = class;
+                                piece.class = class;
                         }
                 }
 
-                Some(p)
+                Some(piece)
         }
 
         pub fn occupancy(&self) -> Bitboard {
@@ -62,10 +62,18 @@ mod tests {
         use super::*;
 
         #[test]
-        fn panic() {
+        fn board_toggle_set_remove() {
                 let mut board = Board::default();
-                board.put(Piece::new(Black, Queen), Tile::A1);
-                dbg!(board);
-                panic!();
+
+                board.toggle(Piece::default(), Tile::A1);
+                assert2::assert!(board.get(Tile::A1) == Some(Piece::default()));
+                board.toggle(Piece::default(), Tile::A1);
+                assert2::assert!(board.get(Tile::A1) == None);
+
+                board.put(Piece::default(), Tile::A1);
+                assert2::assert!(board.get(Tile::A1) == Some(Piece::default()));
+
+                board.remove(Piece::default(), Tile::A1);
+                assert2::assert!(board.get(Tile::A1) == None);
         }
 }

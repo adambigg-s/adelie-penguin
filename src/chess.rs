@@ -45,55 +45,60 @@ impl Chess {
                 }
         }
 
-        fn quiet_move(&mut self, mv: Mv) {
-                let Some(piece) = self.board.get(mv.from) else {
-                        return;
-                };
-                self.board.remove(piece, mv.from);
-                self.board.put(piece, mv.to);
-        }
-
         pub fn un_mv(&mut self, mv: Mv) {
+                _ = mv;
                 todo!()
         }
 
         pub fn mvs(&self) -> MvSet {
                 let mut out = MvSet::default();
 
-                let side = self.board.side;
-                // for class in CLASSES {
-                //         MvGen { board: &self.board, cache: &self.mvcache }.generate(
-                //                 Piece::new(side, class),
-                //                 self.board.bb(side, class),
-                //                 &mut out,
-                //         );
-                // }
-                for class in CLASSES {
-                        MvGen { board: &self.board, cache: &self.mvcache }.generate2(
-                                Piece::new(side, class),
-                                self.board.bb(side, class),
-                                &mut out,
-                        );
-                }
+                MvGen { board: &self.board, cache: &self.mvcache }.generate(&mut out);
 
                 out
         }
 
         pub fn mvs_at(&self, tile: Tile) -> MvSet {
+                let mvs = self.mvs();
                 let mut out = MvSet::default();
-
-                if let Some(piece) = self.board.get(tile)
-                        && piece.side == self.board.side
-                {
-                        MvGen { board: &self.board, cache: &self.mvcache }.generate2(
-                                piece,
-                                self.board.bb(piece.side, piece.class),
-                                &mut out,
-                        );
+                for &mv in &*mvs {
+                        if mv.from == tile {
+                                out.push(mv);
+                        }
                 }
-
                 out
         }
+
+        fn quiet_move(&mut self, mv: Mv) {
+                let Some(piece) = self.board.get(mv.from) else {
+                        log::error!("Move can't be completed, no piece here");
+                        return;
+                };
+                self.board.put(piece, mv.to);
+                self.board.remove(piece, mv.from);
+        }
+
+        // pub fn mvs(&self) -> MvSet {
+        //         let mut out = MvSet::default();
+
+        //         let side = self.board.side;
+        //         // for class in CLASSES {
+        //         //         MvGen { board: &self.board, cache: &self.mvcache }.generate(
+        //         //                 Piece::new(side, class),
+        //         //                 self.board.bb(side, class),
+        //         //                 &mut out,
+        //         //         );
+        //         // }
+        //         for class in CLASSES {
+        //                 MvGen { board: &self.board, cache: &self.mvcache }.generate2(
+        //                         Piece::new(side, class),
+        //                         self.board.bb(side, class),
+        //                         &mut out,
+        //                 );
+        //         }
+
+        //         out
+        // }
 }
 
 #[cfg(test)]
@@ -102,7 +107,10 @@ mod tests {
 
         #[test]
         fn mv_does_something() {
-                todo!()
+                let mut chess = Chess::start_pos();
+                chess.make_mv(Mv { from: Tile::A2, to: Tile::A3, kind: Quiet });
+                assert2::assert!(chess.board.get(Tile::A2) == None);
+                assert2::assert!(chess.board.get(Tile::A3) == Some(Piece::new(White, Pawn)));
         }
 
         #[test]

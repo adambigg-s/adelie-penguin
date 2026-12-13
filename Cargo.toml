@@ -1,5 +1,5 @@
 [package]
-name = "bitboard_v2"
+name = "chessbot"
 version = "0.1.0"
 edition = "2024"
 
@@ -8,11 +8,12 @@ anyhow = "1.0.105"
 color-eyre = "0.6.5"
 crossterm = "0.29.0"
 enumflags2 = "0.7.12"
+env_logger = "0.11.13"
 kira = "0.12.6"
 log = "0.4.35"
 log4rs = "1.4.0"
 nalgebra = "0.35.0"
-rand = "0.10.4"
+rand = "0.10.5"
 ratatui = "0.30.2"
 
 [dev-dependencies]
@@ -28,4 +29,3 @@ opt-level = 3
 [profile.profiling]
 inherits = "release"
 debug = true
-

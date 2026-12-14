@@ -1,5 +1,8 @@
+use std::io;
+
 use crate::chess::*;
-use crate::fen::FenSerializable;
+use crate::fen::*;
+use crate::moves::*;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct PerftRes {
@@ -39,6 +42,39 @@ pub fn perft(chess: &mut Chess, depth: u32) -> PerftRes {
         res
 }
 
+pub fn perft_divide<W>(chess: &mut Chess, depth: u32, mut writer: Option<&mut W>) -> anyhow::Result<PerftRes>
+where
+        W: io::Write,
+{
+        if depth == 0 {
+                return Ok(PerftRes { nodes: 1, ..Default::default() });
+        }
+
+        let mut res = PerftRes::default();
+        let mut mvs = chess.mvs().into_iter().copied().collect::<Vec<Mv>>();
+        mvs.sort_by_key(|mv| mv.to_string());
+
+        for mv in mvs {
+                let mut new_board = *chess;
+                new_board.make_mv(mv);
+
+                let leaf_res = perft(&mut new_board, depth - 1);
+
+                if let Some(ref mut wr) = writer {
+                        writeln!(wr, "{}: {}", mv, leaf_res.nodes)?;
+                }
+                log::debug!("{}: {}", mv, leaf_res.nodes);
+
+                res.merge(leaf_res);
+
+                // chess.make_mv(mv);
+                // res.merge(perft(chess, depth - 1));
+                // chess.un_mv(mv);
+        }
+
+        Ok(res)
+}
+
 pub fn perft_fen(fen: &str, depth: u32) -> anyhow::Result<PerftRes> {
         Ok(perft(&mut Chess::from_fen(fen)?, depth))
 }
@@ -48,7 +84,7 @@ mod tests {
         use super::*;
 
         const PERFT_TEST_1: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-        const PERFT_TEST_2: &str = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 0";
+        const PERFT_TEST_2: &str = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";
         const PERFT_TEST_3: &str = "8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1";
         const PERFT_TEST_4: &str = "r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1";
         const PERFT_TEST_5: &str = "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8";

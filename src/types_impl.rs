@@ -51,47 +51,47 @@ impl TryFrom<Piece> for char {
         type Error = anyhow::Error;
 
         fn try_from(value: Piece) -> Result<Self, Self::Error> {
-            let mut chr = match value.class {
-                  Pawn   => 'p',
-                  Knight => 'n',
-                  Bishop => 'b',
-                  Rook   => 'r',
-                  Queen  => 'q',
-                  King   => 'k',
-            };
-            match value.side {
-                  Black => chr = chr.to_ascii_lowercase(),
-                  White => chr = chr.to_ascii_uppercase(),
-            }
-            Ok(chr)
-      }
+                let mut chr = match value.class {
+                        Pawn => 'p',
+                        Knight => 'n',
+                        Bishop => 'b',
+                        Rook => 'r',
+                        Queen => 'q',
+                        King => 'k',
+                };
+                match value.side {
+                        Black => chr = chr.to_ascii_lowercase(),
+                        White => chr = chr.to_ascii_uppercase(),
+                }
+                Ok(chr)
+        }
 }
 
 impl fmt::Display for Piece {
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-            write!(
-                  fmt,
-                  "{}",
-                  match self.side {
-                        Black        => match self.class {
-                              Pawn   => "\u{265F}",
-                              Rook   => "\u{265C}",
-                              Bishop => "\u{265D}",
-                              Knight => "\u{265E}",
-                              Queen  => "\u{265B}",
-                              King   => "\u{265A}",
-                        },
-                        White        => match self.class {
-                              Pawn   => "\u{2659}",
-                              Rook   => "\u{2656}",
-                              Bishop => "\u{2657}",
-                              Knight => "\u{2658}",
-                              Queen  => "\u{2655}",
-                              King   => "\u{2654}",
-                        },
-                  }
-            )
-      }
+                write!(
+                        fmt,
+                        "{}",
+                        match self.side {
+                                Black => match self.class {
+                                        Pawn => "\u{265F}",
+                                        Rook => "\u{265C}",
+                                        Bishop => "\u{265D}",
+                                        Knight => "\u{265E}",
+                                        Queen => "\u{265B}",
+                                        King => "\u{265A}",
+                                },
+                                White => match self.class {
+                                        Pawn => "\u{2659}",
+                                        Rook => "\u{2656}",
+                                        Bishop => "\u{2657}",
+                                        Knight => "\u{2658}",
+                                        Queen => "\u{2655}",
+                                        King => "\u{2654}",
+                                },
+                        }
+                )
+        }
 }
 
 impl str::FromStr for Tile {

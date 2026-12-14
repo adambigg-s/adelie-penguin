@@ -1,4 +1,3 @@
-use std::ops;
 use std::time;
 
 use crate::board::*;
@@ -26,21 +25,7 @@ pub struct Mv {
 
 #[derive(Debug, Default, Clone, Copy)]
 pub struct MvSet {
-        inner: Stack<MAX_MOVES, Mv>,
-}
-
-impl ops::Deref for MvSet {
-        type Target = Stack<MAX_MOVES, Mv>;
-
-        fn deref(&self) -> &Self::Target {
-                &self.inner
-        }
-}
-
-impl ops::DerefMut for MvSet {
-        fn deref_mut(&mut self) -> &mut Self::Target {
-                &mut self.inner
-        }
+        pub inner: Stack<MAX_MOVES, Mv>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -283,6 +268,7 @@ fn king_attack() -> [Bitboard; 64] {
         king
 }
 
+#[derive(Debug)]
 pub struct MvGen<'r> {
         pub board: &'r Board,
         pub cache: &'r MvCache,
@@ -291,52 +277,99 @@ pub struct MvGen<'r> {
 impl<'r> MvGen<'r> {
         pub fn generate(&self, mvset: &mut MvSet) {
                 let s = self.board.side;
-                self.pawn_moves(mvset);
-                for c in CLASSES_NONPAWN {
-                        let mut ps = self.board.occupied[s] & self.board.pieces[c];
-
-                        while ps > 0 {
-                                let f = ps.pop_end();
-
-                                let p = Piece::new(s, c);
-
-                                self.piece_moves(p, f, mvset);
+                for c in CLASSES {
+                        let ps = self.board.bb(s, c);
+                        let p = Piece::new(s, c);
+                        match c {
+                                Pawn => self.pawn_moves(mvset, ps, p),
+                                King | Knight => self.jump_moves(mvset, ps, p),
+                                Bishop | Rook | Queen => self.slide_moves(mvset, ps, p),
                         }
                 }
         }
 
-        pub fn pawn_moves(&self, mvset: &mut MvSet) {
-                let s = self.board.side;
-                let mut ps = self.board.occupied[self.board.side] & self.board.pieces[Pawn];
+        pub fn is_attacked(&self, s: Side, t: Tile) -> bool {
+                for c in CLASSES {
+                        let p = Piece::new(!s, c);
+                        let a = match c {
+                                Pawn => self.pawn_attacks(t, p),
+                                Knight | King => self.cache.attacks(p, t),
+                                Bishop | Rook | Queen => {
+                                        let a = self.cache.attacks(p, t);
+                                        self.blockers(a, t)
+                                }
+                        };
+
+                        if a & self.board.bb(s, c) > 0 {
+                                return true;
+                        }
+                }
+                false
+        }
+
+        pub fn pawn_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
                 while ps > 0 {
                         let f = ps.pop_end();
-                        let p = Piece::new(s, Pawn);
+                        let mut q = self.cache.attacks(p, f);
+                        q = self.blockers(q, f);
+                        q &= !self.board.occupancy();
 
+                        while q > 0 {
+                                let t = q.pop_end();
+                                mvset.push(Mv { from: f, to: t, kind: Quiet });
+                        }
+
+                        let mut a = self.pawn_attacks(f, p);
+                        a &= !self.board.occupied[p.side];
+                        a &= self.board.occupied[!p.side];
+
+                        if let Some(ep) = self.is_en_passant(f, p) {
+                                mvset.push(Mv { from: f, to: ep, kind: EnPassant });
+                        }
+
+                        while a > 0 {
+                                let t = a.pop_end();
+                                mvset.push(Mv { from: f, to: t, kind: Capture });
+                        }
+                }
+        }
+
+        pub fn jump_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
+                while ps > 0 {
+                        let f = ps.pop_end();
                         let mut a = self.cache.attacks(p, f);
-
                         a &= !self.board.occupied[p.side];
 
                         while a > 0 {
                                 let t = a.pop_end();
-                                mvset.push(Mv { from: f, to: t, kind: Quiet });
+
+                                let mt = match self.board.occupied[!p.side] & t {
+                                        Bitboard::NULL => Quiet,
+                                        _ => Capture,
+                                };
+
+                                mvset.push(Mv { from: f, to: t, kind: mt });
                         }
                 }
         }
 
-        fn piece_moves(&self, p: Piece, f: Tile, mvset: &mut MvSet) {
-                let mut a = self.cache.attacks(p, f);
-                a = match p.class {
-                        Bishop => self.blockers(a, f),
-                        Rook => self.blockers(a, f),
-                        Queen => self.blockers(a, f),
-                        _ => a,
-                };
+        pub fn slide_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
+                while ps > 0 {
+                        let f = ps.pop_end();
+                        let mut a = self.cache.attacks(p, f);
+                        a = self.blockers(a, f);
+                        a &= !self.board.occupied[p.side];
 
-                a &= !self.board.occupied[p.side];
+                        while a > 0 {
+                                let t = a.pop_end();
 
-                while a > 0 {
-                        let t = a.pop_end();
-                        mvset.push(Mv { from: f, to: t, kind: Quiet });
+                                let mt = match self.board.occupied[!p.side] & t {
+                                        Bitboard::NULL => Quiet,
+                                        _ => Capture,
+                                };
+
+                                mvset.push(Mv { from: f, to: t, kind: mt });
+                        }
                 }
         }
 
@@ -348,6 +381,33 @@ impl<'r> MvGen<'r> {
                         ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
                 }
                 ts
+        }
+
+        fn pawn_attacks(&self, f: Tile, p: Piece) -> Bitboard {
+                match p.side {
+                        Black => {
+                                Bitboard::from_tile(f).shift(Dir::SE) | Bitboard::from_tile(f).shift(Dir::SW)
+                        }
+
+                        White => {
+                                Bitboard::from_tile(f).shift(Dir::NE) | Bitboard::from_tile(f).shift(Dir::NW)
+                        }
+                }
+        }
+
+        // rnbqkbnr/p1pp1ppp/1p6/3Pp3/8/8/PPP1PPPP/RNBQKBNR w KQkq e6 0 3
+        fn is_en_passant(&self, f: Tile, p: Piece) -> Option<Tile> {
+                let ep = self.board.ep?;
+
+                let mut a = self.pawn_attacks(f, p);
+                a &= ep;
+
+                if a > 0 {
+                        log::warn!("EP found at {}", f);
+                        return Some(ep);
+                }
+
+                None
         }
 
         // pub fn generate2(&self, piece: Piece, mut from: Bitboard, mvset: &mut MvSet) {

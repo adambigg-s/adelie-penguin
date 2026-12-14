@@ -7,10 +7,12 @@ pub mod chess;
 pub mod chess_impl;
 pub mod consts;
 pub mod enummap;
+pub mod eval;
 pub mod fen;
 pub mod moves;
 pub mod moves_impl;
 pub mod perft;
+pub mod search;
 pub mod stack;
 pub mod types;
 pub mod types_impl;
@@ -32,7 +34,7 @@ fn main() -> anyhow::Result<()> {
         unsafe {
                 env::set_var("RUST_BACKTRACE", "1");
                 env::set_var("RUST_LOG", "debug");
-                env_logger::init();
+                log4rs::init_file("./log4rs.yml", Default::default())?;
         }
 
         match args.cmd.as_str() {

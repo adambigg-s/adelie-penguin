@@ -55,6 +55,11 @@ impl Board {
         pub fn bb(&self, side: Side, class: Class) -> Bitboard {
                 self.occupied[side] & self.pieces[class]
         }
+
+        pub fn king_sq(&self, side: Side) -> Tile {
+                debug_assert!(self.pieces[King] & self.occupied[side] > 0);
+                (self.pieces[King] & self.occupied[side]).pop_end()
+        }
 }
 
 #[cfg(test)]
@@ -67,6 +72,7 @@ mod tests {
 
                 board.toggle(Piece::default(), Tile::A1);
                 assert2::assert!(board.get(Tile::A1) == Some(Piece::default()));
+
                 board.toggle(Piece::default(), Tile::A1);
                 assert2::assert!(board.get(Tile::A1) == None);
 

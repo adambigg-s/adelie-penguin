@@ -1,3 +1,3 @@
 @echo off
 
-cargo run --quiet
+start cargo run --quiet

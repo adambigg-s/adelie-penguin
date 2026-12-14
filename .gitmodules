@@ -1,0 +1,6 @@
+[submodule "res/benchmark/cutechess"]
+	path = res/benchmark/cutechess
+	url = https://github.com/cutechess/cutechess.git
+[submodule "res/benchmark/Stockfish"]
+	path = res/benchmark/Stockfish
+	url = https://github.com/official-stockfish/Stockfish.git

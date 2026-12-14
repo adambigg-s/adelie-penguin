@@ -222,6 +222,11 @@ impl Tile {
                 let c = self.0 % 8;
                 (r, c)
         }
+
+        pub fn shift(self, dir: Dir) -> Self {
+                let mut bb = Bitboard::from_tile(self).shift(dir);
+                bb.pop_end()
+        }
 }
 
 impl Tile {

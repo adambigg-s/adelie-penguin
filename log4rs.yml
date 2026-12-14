@@ -1,0 +1,18 @@
+appenders:
+  stdout:
+    kind: console
+    encoder:
+      pattern: "{d(%H:%M:%S)} - [{h({l})}] {M} - {m}{n}"
+
+  requests:
+    kind: file
+    path: "./log/output.log"
+    append: false
+    encoder:
+      pattern: "{d} [{h({l})}] - {m}{n}"
+
+root:
+  level: debug
+  appenders:
+    - stdout
+    - requests

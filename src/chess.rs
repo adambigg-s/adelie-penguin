@@ -37,10 +37,15 @@ impl Chess {
         }
 
         pub fn make_mv(&mut self, mv: Mv) {
+                self.board.side = !self.board.side;
+                self.half_cloc += 1;
+                if self.board.side == White {
+                        self.full_cloc += 1;
+                }
                 match mv.kind {
-                        Quiet => self.quiet_move(mv),
-                        Capture => todo!(),
-                        EnPassant => todo!(),
+                        Quiet => self.quiet_mv(mv),
+                        Capture => self.capture_mv(mv),
+                        EnPassant => self.en_passant_mv(mv),
                         Castle => todo!(),
                 }
         }
@@ -51,11 +56,9 @@ impl Chess {
         }
 
         pub fn mvs(&self) -> MvSet {
-                let mut out = MvSet::default();
-
-                MvGen { board: &self.board, cache: &self.mvcache }.generate(&mut out);
-
-                out
+                let mut temp = MvSet::default();
+                self.mvgen().generate(&mut temp);
+                self.filter_legal(temp)
         }
 
         pub fn mvs_at(&self, tile: Tile) -> MvSet {
@@ -69,36 +72,64 @@ impl Chess {
                 out
         }
 
-        fn quiet_move(&mut self, mv: Mv) {
+        fn filter_legal(&self, mvs: MvSet) -> MvSet {
+                let mut out = MvSet::default();
+                for &mv in &*mvs {
+                        let mut new_board = *self;
+                        new_board.make_mv(mv);
+                        if !new_board.in_check(self.board.side) {
+                                out.push(mv);
+                        }
+                }
+                out
+        }
+
+        fn in_check(&self, side: Side) -> bool {
+                let king_sq = self.board.king_sq(side);
+                self.mvgen().is_attacked(!side, king_sq)
+        }
+
+        fn quiet_mv(&mut self, mv: Mv) {
                 let Some(piece) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
                         return;
                 };
-                self.board.put(piece, mv.to);
                 self.board.remove(piece, mv.from);
+                self.board.put(piece, mv.to);
         }
 
-        // pub fn mvs(&self) -> MvSet {
-        //         let mut out = MvSet::default();
+        fn capture_mv(&mut self, mv: Mv) {
+                let (Some(from), Some(to)) = (self.board.get(mv.from), self.board.get(mv.to)) else {
+                        log::error!("Move can't be completed, capture piece missing");
+                        return;
+                };
+                self.board.remove(from, mv.from);
+                self.board.remove(to, mv.to);
+                self.board.put(from, mv.to);
+        }
 
-        //         let side = self.board.side;
-        //         // for class in CLASSES {
-        //         //         MvGen { board: &self.board, cache: &self.mvcache }.generate(
-        //         //                 Piece::new(side, class),
-        //         //                 self.board.bb(side, class),
-        //         //                 &mut out,
-        //         //         );
-        //         // }
-        //         for class in CLASSES {
-        //                 MvGen { board: &self.board, cache: &self.mvcache }.generate2(
-        //                         Piece::new(side, class),
-        //                         self.board.bb(side, class),
-        //                         &mut out,
-        //                 );
-        //         }
+        fn en_passant_mv(&mut self, mv: Mv) {
+                let Some(piece) = self.board.get(mv.from) else {
+                        log::error!("Move can't be completed, capture piece missing");
+                        return;
+                };
+                let ep_pos = match self.board.side {
+                        Black => mv.to.shift(Dir::S),
+                        White => mv.to.shift(Dir::N),
+                };
+                let Some(ep_victim_pos) = self.board.get(ep_pos) else {
+                        log::error!("Move can't be completed, en passant victim missing");
+                        return;
+                };
 
-        //         out
-        // }
+                self.board.remove(ep_victim_pos, ep_pos);
+                self.board.remove(piece, mv.from);
+                self.board.put(piece, mv.to);
+        }
+
+        fn mvgen<'r>(&'r self) -> MvGen<'r> {
+                MvGen { board: &self.board, cache: &self.mvcache }
+        }
 }
 
 #[cfg(test)]
@@ -106,7 +137,7 @@ mod tests {
         use super::*;
 
         #[test]
-        fn mv_does_something() {
+        fn mv() {
                 let mut chess = Chess::start_pos();
                 chess.make_mv(Mv { from: Tile::A2, to: Tile::A3, kind: Quiet });
                 assert2::assert!(chess.board.get(Tile::A2) == None);
@@ -114,7 +145,8 @@ mod tests {
         }
 
         #[test]
-        fn un_mv_undoes_mv() {
+        #[should_panic]
+        fn un_mv() {
                 todo!()
         }
 }

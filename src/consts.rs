@@ -1,12 +1,15 @@
 pub const BOARD_RANK: usize = 8;
 pub const BOARD_FILE: usize = 8;
-
 pub const BOARD_SIZE: usize = 64;
+
+pub const BOARD_PIECE_COUNT: usize = 32;
+pub const SIDE_PIECE_COUNT: usize = 16;
 
 pub const HFMV_START: usize = 0;
 pub const FLMV_START: usize = 1;
 
 pub const MAX_MOVES: usize = 256;
+pub const MAX_UNDOS: usize = 256;
 
 pub const UNIQUE_CLASSES: usize = 6;
 pub const UNIQUE_SIDES: usize = 2;

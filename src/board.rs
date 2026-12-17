@@ -1,8 +1,10 @@
 use crate::consts::*;
-use crate::enummap::EnumMap;
+use crate::enummap::*;
+use crate::moves::*;
+use crate::stack::*;
 use crate::types::*;
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Default, Clone, Copy)]
 pub struct Board {
         pub pieces: EnumMap<UNIQUE_CLASSES, Bitboard, Class>,
         pub occupied: EnumMap<UNIQUE_SIDES, Bitboard, Side>,
@@ -10,6 +12,9 @@ pub struct Board {
         pub ep: Option<Tile>,
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub side: Side,
+
+        pub undo: Stack<MAX_UNDOS, Mv>,
+        pub capture: EnumMap<UNIQUE_SIDES, Stack<SIDE_PIECE_COUNT, Class>, Side>,
 }
 
 impl Board {

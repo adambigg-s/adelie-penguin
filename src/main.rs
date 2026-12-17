@@ -1,5 +1,5 @@
-#![deny(unused_qualifications)]
 #![allow(unused_features)]
+#![deny(unused_qualifications)]
 #![feature(uint_gather_scatter_bits)]
 
 pub mod board;
@@ -27,6 +27,14 @@ use clap::Parser;
 struct Args {
         #[arg(short, long, default_value = "uci")]
         cmd: String,
+        #[arg(long, default_value_t)]
+        max_depth: u32,
+        #[arg(long, default_value_t)]
+        min_depth: u32,
+        #[arg(long, default_value_t)]
+        max_time: f32,
+        #[arg(long, default_value_t)]
+        min_time: f32,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -42,6 +50,11 @@ fn main() -> anyhow::Result<()> {
                 "uci" => uci::uci()?,
                 _ => {}
         }
+
+        // let mut chess = Chess::start_pos();
+        // let state = time::Instant::now();
+        // perft::perft_divide::<fs::File>(&mut chess, 6, None)?;
+        // println!("Time took: {}", state.elapsed().as_secs());
 
         Ok(())
 }

@@ -1,4 +1,5 @@
 use std::io;
+use std::io::Write;
 
 use crate::chess::*;
 use crate::fen::*;
@@ -44,7 +45,7 @@ pub fn perft(chess: &mut Chess, depth: u32) -> PerftRes {
 
 pub fn perft_divide<W>(chess: &mut Chess, depth: u32, mut writer: Option<&mut W>) -> anyhow::Result<PerftRes>
 where
-        W: io::Write,
+        W: Write,
 {
         if depth == 0 {
                 return Ok(PerftRes { nodes: 1, ..Default::default() });
@@ -54,7 +55,8 @@ where
         let mut mvs = chess.mvs().into_iter().copied().collect::<Vec<Mv>>();
         mvs.sort_by_key(|mv| mv.to_string());
 
-        for mv in mvs {
+        println!("Nodes searched: {}", mvs.len());
+        for &mv in &mvs {
                 let mut new_board = *chess;
                 new_board.make_mv(mv);
 
@@ -64,6 +66,7 @@ where
                         writeln!(wr, "{}: {}", mv, leaf_res.nodes)?;
                 }
                 log::debug!("{}: {}", mv, leaf_res.nodes);
+                println!("{}: {}", mv, leaf_res.nodes);
 
                 res.merge(leaf_res);
 
@@ -71,6 +74,7 @@ where
                 // res.merge(perft(chess, depth - 1));
                 // chess.un_mv(mv);
         }
+        io::stdout().flush()?;
 
         Ok(res)
 }
@@ -91,6 +95,7 @@ mod tests {
 
         #[test]
         fn perft_1() -> anyhow::Result<()> {
+                eprintln!("{}", PERFT_TEST_1);
                 assert2::assert!(perft_fen(PERFT_TEST_1, 1)?.nodes == 20);
                 assert2::assert!(perft_fen(PERFT_TEST_1, 2)?.nodes == 400);
                 assert2::assert!(perft_fen(PERFT_TEST_1, 3)?.nodes == 8902);
@@ -100,6 +105,7 @@ mod tests {
 
         #[test]
         fn perft_2() -> anyhow::Result<()> {
+                eprintln!("{}", PERFT_TEST_2);
                 assert2::assert!(perft_fen(PERFT_TEST_2, 1)?.nodes == 48);
                 assert2::assert!(perft_fen(PERFT_TEST_2, 2)?.nodes == 2039);
                 assert2::assert!(perft_fen(PERFT_TEST_2, 3)?.nodes == 97862);
@@ -109,6 +115,7 @@ mod tests {
 
         #[test]
         fn perft_3() -> anyhow::Result<()> {
+                eprintln!("{}", PERFT_TEST_3);
                 assert2::assert!(perft_fen(PERFT_TEST_3, 1)?.nodes == 14);
                 assert2::assert!(perft_fen(PERFT_TEST_3, 2)?.nodes == 191);
                 assert2::assert!(perft_fen(PERFT_TEST_3, 3)?.nodes == 2812);
@@ -118,6 +125,7 @@ mod tests {
 
         #[test]
         fn perft_4() -> anyhow::Result<()> {
+                eprintln!("{}", PERFT_TEST_4);
                 assert2::assert!(perft_fen(PERFT_TEST_4, 1)?.nodes == 6);
                 assert2::assert!(perft_fen(PERFT_TEST_4, 2)?.nodes == 264);
                 assert2::assert!(perft_fen(PERFT_TEST_4, 3)?.nodes == 9467);
@@ -127,6 +135,7 @@ mod tests {
 
         #[test]
         fn perft_5() -> anyhow::Result<()> {
+                eprintln!("{}", PERFT_TEST_5);
                 assert2::assert!(perft_fen(PERFT_TEST_5, 1)?.nodes == 44);
                 assert2::assert!(perft_fen(PERFT_TEST_5, 2)?.nodes == 1486);
                 assert2::assert!(perft_fen(PERFT_TEST_5, 3)?.nodes == 62379);

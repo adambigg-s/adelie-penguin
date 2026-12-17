@@ -118,6 +118,10 @@ pub enum CanCastle {
 
 pub use CanCastle::*;
 
+pub const CAN_CASTLE: [CanCastle; 4] = [BlackQueen, BlackKing, WhiteQueen, WhiteKing];
+pub const WHITE_CASLTE: [CanCastle; 2] = [BlackQueen, BlackKing];
+pub const BLACK_CASTLE: [CanCastle; 2] = [WhiteQueen, WhiteKing];
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Dir {
         N,

@@ -17,6 +17,17 @@ impl From<Class> for usize {
         }
 }
 
+impl From<CanCastle> for usize {
+        fn from(value: CanCastle) -> Self {
+                match value {
+                        BlackQueen => 0,
+                        BlackKing => 1,
+                        WhiteQueen => 2,
+                        WhiteKing => 3,
+                }
+        }
+}
+
 impl TryFrom<char> for Class {
         type Error = anyhow::Error;
 

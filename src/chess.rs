@@ -46,7 +46,9 @@ impl Chess {
                         Quiet => self.quiet_mv(mv),
                         Capture => self.capture_mv(mv),
                         EnPassant => self.en_passant_mv(mv),
-                        Castle => todo!(),
+                        Castle => self.castle_mv(mv),
+                        QuietPromotion(class) => {}
+                        CapturePromotion(class) => {}
                 }
         }
 
@@ -125,6 +127,14 @@ impl Chess {
                 self.board.remove(ep_victim_pos, ep_pos);
                 self.board.remove(piece, mv.from);
                 self.board.put(piece, mv.to);
+        }
+
+        fn castle_mv(&mut self, mv: Mv) {
+                // let Some(piece) = self.board.get(mv.from) else {
+                //         log::error!("Move can't be completed, no piece here");
+                //         return;
+                // };
+                // self.board.remove(piece, mv.from);
         }
 
         fn mvgen<'r>(&'r self) -> MvGen<'r> {

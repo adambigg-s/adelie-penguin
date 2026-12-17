@@ -31,9 +31,12 @@ pub fn perft(chess: &mut Chess, depth: u32) -> PerftRes {
 
         let mut res = PerftRes::default();
         for &mv in &*chess.mvs() {
-                let mut new_board = *chess;
-                new_board.make_mv(mv);
-                res.merge(perft(&mut new_board, depth - 1));
+                // let mut new_board = chess.clone();
+                // new_board.make_mv(mv);
+                // res.merge(perft(&mut new_board, depth - 1));
+                chess.make_mv(mv);
+                res.merge(perft(chess, depth - 1));
+                chess.un_mv(mv);
 
                 // chess.make_mv(mv);
                 // res.merge(perft(chess, depth - 1));
@@ -57,10 +60,10 @@ where
 
         println!("Nodes searched: {}", mvs.len());
         for &mv in &mvs {
-                let mut new_board = *chess;
-                new_board.make_mv(mv);
-
-                let leaf_res = perft(&mut new_board, depth - 1);
+                // let mut new_board = chess.clone();
+                chess.make_mv(mv);
+                let leaf_res = perft(chess, depth - 1);
+                chess.un_mv(mv);
 
                 if let Some(ref mut wr) = writer {
                         writeln!(wr, "{}: {}", mv, leaf_res.nodes)?;
@@ -100,6 +103,7 @@ mod tests {
                 assert2::assert!(perft_fen(PERFT_TEST_1, 2)?.nodes == 400);
                 assert2::assert!(perft_fen(PERFT_TEST_1, 3)?.nodes == 8902);
                 assert2::assert!(perft_fen(PERFT_TEST_1, 4)?.nodes == 197_281);
+                // assert2::assert!(perft_fen(PERFT_TEST_1, 5)?.nodes == 4_865_609);
                 Ok(())
         }
 
@@ -110,6 +114,7 @@ mod tests {
                 assert2::assert!(perft_fen(PERFT_TEST_2, 2)?.nodes == 2039);
                 assert2::assert!(perft_fen(PERFT_TEST_2, 3)?.nodes == 97862);
                 assert2::assert!(perft_fen(PERFT_TEST_2, 4)?.nodes == 4_085_603);
+                // assert2::assert!(perft_fen(PERFT_TEST_2, 5)?.nodes == 193_690_690);
                 Ok(())
         }
 
@@ -120,6 +125,7 @@ mod tests {
                 assert2::assert!(perft_fen(PERFT_TEST_3, 2)?.nodes == 191);
                 assert2::assert!(perft_fen(PERFT_TEST_3, 3)?.nodes == 2812);
                 assert2::assert!(perft_fen(PERFT_TEST_3, 4)?.nodes == 43_238);
+                // assert2::assert!(perft_fen(PERFT_TEST_3, 5)?.nodes == 674_624);
                 Ok(())
         }
 
@@ -130,6 +136,7 @@ mod tests {
                 assert2::assert!(perft_fen(PERFT_TEST_4, 2)?.nodes == 264);
                 assert2::assert!(perft_fen(PERFT_TEST_4, 3)?.nodes == 9467);
                 assert2::assert!(perft_fen(PERFT_TEST_4, 4)?.nodes == 422_333);
+                // assert2::assert!(perft_fen(PERFT_TEST_4, 5)?.nodes == 15_833_292);
                 Ok(())
         }
 
@@ -140,6 +147,7 @@ mod tests {
                 assert2::assert!(perft_fen(PERFT_TEST_5, 2)?.nodes == 1486);
                 assert2::assert!(perft_fen(PERFT_TEST_5, 3)?.nodes == 62379);
                 assert2::assert!(perft_fen(PERFT_TEST_5, 4)?.nodes == 2_103_487);
+                // assert2::assert!(perft_fen(PERFT_TEST_5, 4)?.nodes == 89_941_194);
                 Ok(())
         }
 }

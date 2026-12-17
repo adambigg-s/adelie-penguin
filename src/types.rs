@@ -187,7 +187,7 @@ impl ops::DerefMut for Bit {
         }
 }
 
-#[derive(Debug, Clone, Copy, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Tile(Index);
 
 pub const fn rf(file: char, rank: u8) -> Tile {
@@ -225,6 +225,14 @@ impl Tile {
                 let r = self.0 >> 3;
                 let c = self.0 % 8;
                 (r, c)
+        }
+
+        pub const fn row(self) -> u8 {
+                self.0 >> 3
+        }
+
+        pub const fn col(self) -> u8 {
+                self.0 % 8
         }
 
         pub fn shift(self, dir: Dir) -> Self {
@@ -326,18 +334,6 @@ impl ops::Deref for Tile {
 impl ops::DerefMut for Tile {
         fn deref_mut(&mut self) -> &mut Self::Target {
                 &mut self.0
-        }
-}
-
-impl PartialEq for Tile {
-        fn eq(&self, other: &Self) -> bool {
-                self.0 == other.0
-        }
-}
-
-impl PartialOrd for Tile {
-        fn partial_cmp(&self, other: &Self) -> Option<cmp::Ordering> {
-                self.0.partial_cmp(&other.0)
         }
 }
 

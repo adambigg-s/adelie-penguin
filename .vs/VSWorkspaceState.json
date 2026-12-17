@@ -1,11 +1,8 @@
 {
   "ExpandedNodes": [
     "",
-    "\\saves",
-    "\\src",
-    "\\src\\app",
-    "\\src\\ui"
+    "\\src"
   ],
-  "SelectedNode": "\\Cargo.toml",
+  "SelectedNode": "\\README.md",
   "PreviewInSolutionExplorer": false
 }

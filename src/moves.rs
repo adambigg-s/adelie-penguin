@@ -2,7 +2,7 @@ use std::time;
 
 use crate::board::*;
 use crate::consts::*;
-use crate::enummap::EnumMap;
+use crate::enummap::*;
 use crate::stack::*;
 use crate::types::*;
 
@@ -329,7 +329,7 @@ impl<'r> MvGen<'r> {
         pub fn pawn_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
                 while ps > 0 {
                         let f = ps.pop_end();
-                        let mut q = self.cache.attacks(p, f);
+                        let mut q = self.cache.attacks(p, f) & !Bitboard::RANK1 & !Bitboard::RANK8;
                         q = self.blockers(q, f);
                         q &= !self.board.occupancy();
 
@@ -338,18 +338,18 @@ impl<'r> MvGen<'r> {
                                 mvset.push(Mv { from: f, to: t, kind: Quiet });
                         }
 
-                        let mut a = self.pawn_attacks(f, p);
+                        let mut a = self.pawn_attacks(f, p) & !Bitboard::RANK1 & !Bitboard::RANK8;
                         a &= !self.board.occupied[p.side];
                         a &= self.board.occupied[!p.side];
-
-                        if let Some(ep) = self.is_en_passant(f, p) {
-                                mvset.push(Mv { from: f, to: ep, kind: EnPassant });
-                        }
-                        self.apply_promotions(f, p, mvset);
 
                         while a > 0 {
                                 let t = a.pop_end();
                                 mvset.push(Mv { from: f, to: t, kind: Capture });
+                        }
+
+                        self.apply_promotions(f, p, mvset);
+                        if let Some(ep) = self.is_en_passant(f, p) {
+                                mvset.push(Mv { from: f, to: ep, kind: EnPassant });
                         }
                 }
         }
@@ -379,11 +379,6 @@ impl<'r> MvGen<'r> {
                         let mut a = self.cache.attacks(p, f);
                         a &= !self.board.occupied[p.side];
 
-                        // if let Some(t) = self.can_castle(f, p) {
-                        //         mvset.push(Mv { from: f, to: t, kind: Castle });
-                        // }
-                        self.apply_castles(f, p, mvset);
-
                         while a > 0 {
                                 let t = a.pop_end();
 
@@ -394,6 +389,8 @@ impl<'r> MvGen<'r> {
 
                                 mvset.push(Mv { from: f, to: t, kind: mt });
                         }
+
+                        self.apply_castles(f, p, mvset);
                 }
         }
 
@@ -453,26 +450,6 @@ impl<'r> MvGen<'r> {
                 None
         }
 
-        fn apply_promotions(&self, f: Tile, p: Piece, mvset: &mut MvSet) {}
-
-        fn apply_castles(&self, f: Tile, p: Piece, mvset: &mut MvSet) {
-                let (h, k, q) = match p.side {
-                        Black => (Tile::E8, BlackKing, BlackQueen),
-                        White => (Tile::E1, WhiteKing, WhiteQueen),
-                };
-
-                if f != h {
-                        return;
-                }
-
-                if let Some(t) = self.can_castle(f, p, k, Dir::E) {
-                        mvset.push(Mv { from: f, to: t, kind: Castle });
-                }
-                if let Some(t) = self.can_castle(f, p, q, Dir::W) {
-                        mvset.push(Mv { from: f, to: t, kind: Castle });
-                }
-        }
-
         // rnbqkbnr/pp4pp/3ppp2/2p5/5P2/3P1NP1/PPP1P1BP/RNBQK2R w KQkq - 0 6
         fn can_castle(&self, f: Tile, p: Piece, r: CanCastle, dir: Dir) -> Option<Tile> {
                 if !self.board.castle.contains(r) {
@@ -493,6 +470,51 @@ impl<'r> MvGen<'r> {
                 }
 
                 Some(dest)
+        }
+
+        fn apply_castles(&self, f: Tile, p: Piece, mvset: &mut MvSet) {
+                let (h, k, q) = match p.side {
+                        Black => (Tile::E8, BlackKing, BlackQueen),
+                        White => (Tile::E1, WhiteKing, WhiteQueen),
+                };
+
+                if f != h {
+                        return;
+                }
+
+                if let Some(t) = self.can_castle(f, p, k, Dir::E) {
+                        mvset.push(Mv { from: f, to: t, kind: Castle });
+                }
+                if let Some(t) = self.can_castle(f, p, q, Dir::W) {
+                        mvset.push(Mv { from: f, to: t, kind: Castle });
+                }
+        }
+
+        fn apply_promotions(&self, f: Tile, p: Piece, mvset: &mut MvSet) {
+                let (r, d) = match p.side {
+                        Black => (Bitboard::RANK2, Dir::S),
+                        White => (Bitboard::RANK7, Dir::N),
+                };
+
+                if r & f == 0 {
+                        return;
+                }
+
+                let t = f.shift(d);
+                if self.board.occupancy() & t == 0 {
+                        for c in CLASSES_PROMO {
+                                mvset.push(Mv { from: f, to: t, kind: QuietPromotion(c) });
+                        }
+                }
+
+                let mut a = self.pawn_attacks(f, p);
+                a &= self.board.occupied[!p.side];
+                while a > 0 {
+                        let t = a.pop_end();
+                        for c in CLASSES_PROMO {
+                                mvset.push(Mv { from: f, to: t, kind: CapturePromotion(c) });
+                        }
+                }
         }
 }
 

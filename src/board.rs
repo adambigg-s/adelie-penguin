@@ -1,6 +1,5 @@
 use crate::consts::*;
 use crate::enummap::*;
-use crate::moves::*;
 use crate::stack::*;
 use crate::types::*;
 
@@ -13,7 +12,7 @@ pub struct Board {
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub side: Side,
 
-        pub undo: Stack<MAX_UNDOS, Mv>,
+        // pub undo: Stack<MAX_UNDOS, Mv>,
         pub capture: EnumMap<UNIQUE_SIDES, Stack<SIDE_PIECE_COUNT, Class>, Side>,
 }
 

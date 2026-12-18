@@ -24,17 +24,21 @@ use clap::Parser;
 
 #[derive(Debug, clap::Parser)]
 #[command(version, about)]
-struct Args {
+pub struct Args {
         #[arg(short, long, default_value = "uci")]
-        cmd: String,
+        pub cmd: String,
         #[arg(long, default_value_t)]
-        max_depth: u32,
+        pub max_depth: u32,
         #[arg(long, default_value_t)]
-        min_depth: u32,
+        pub min_depth: u32,
         #[arg(long, default_value_t)]
-        max_time: f32,
+        pub max_time: f32,
         #[arg(long, default_value_t)]
-        min_time: f32,
+        pub min_time: f32,
+        #[arg(long, default_value_t = 50)]
+        pub uci_delay: u64,
+        #[arg(long, default_value_t = 10)]
+        pub log_len: u64,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -47,7 +51,7 @@ fn main() -> anyhow::Result<()> {
 
         match args.cmd.as_str() {
                 "tui" => todo!(),
-                "uci" => uci::uci()?,
+                "uci" => uci::uci(args)?,
                 _ => {}
         }
 

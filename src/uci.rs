@@ -8,34 +8,42 @@ use std::time;
 use crate::chess::*;
 use crate::fen::*;
 use crate::moves::*;
+use crate::perft::*;
+use crate::search::*;
+use crate::*;
 
 /// https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html
-pub fn uci() -> anyhow::Result<()> {
+pub fn uci(args: Args) -> anyhow::Result<()> {
         log::warn!("+================+");
         log::warn!("     UCI LOOP     ");
-        log::warn!("+=================");
+        log::warn!("+================+");
 
         let mut chess = Chess::start_pos();
         let mut reader = io::BufReader::new(io::stdin().lock());
         let mut writer = io::BufWriter::new(io::stdout().lock());
         let mut buf = String::new();
 
+        let (tx, rx) = Search::channel();
+
         loop {
                 buf.clear();
                 writer.flush()?;
                 reader.read_line(&mut buf)?;
-                thread::sleep(time::Duration::from_millis(50));
+                thread::sleep(time::Duration::from_millis(args.uci_delay));
 
                 let toks = buf.split_whitespace().collect::<Vec<&str>>();
                 if toks.is_empty() {
                         continue;
                 }
 
-                log::info!("UCI RECV: {} - {:?}", toks[0], &toks[1..]);
+                log::info!("UCI RECV: {} - {:?}", toks[0], &toks[1..(args.log_len as usize).min(toks.len())]);
                 if handle_uci_cmd(toks, &mut chess, &mut writer)? {
                         break;
                 }
         }
+
+        tx.send(SearchReq::Shutdown)?;
+
         Ok(())
 }
 
@@ -86,9 +94,20 @@ where
                                 write(w, "readyok")?;
                         }
                         "go" => {
-                                let moves = chess.mvs();
-                                let i = rand::random_range(0..moves.len());
-                                write(w, &format!("bestmove {}", moves[i]))?;
+                                if len < 2 {
+                                        break;
+                                }
+                                match toks[1] {
+                                        "perft" => {
+                                                let depth = if len < 3 { 1 } else { toks[2].parse()? };
+                                                perft_divide(chess, depth, Some(w))?;
+                                        }
+                                        _ => {
+                                                let moves = chess.mvs();
+                                                let i = rand::random_range(0..moves.len());
+                                                write(w, &format!("bestmove {}", moves[i]))?;
+                                        }
+                                }
                         }
                         "display" | "d" | "ls" => {
                                 chess.print();

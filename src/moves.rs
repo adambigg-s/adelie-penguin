@@ -64,7 +64,7 @@ impl MvCache {
 
                 let bnb = bnb_boards();
 
-                log::info!("MvCache::gen took {} us", start.elapsed().as_micros());
+                log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
 
                 Self { rook, bishop, knight, king, wpawn, bpawn, castle_mask, bnb }
         }

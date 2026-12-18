@@ -31,17 +31,9 @@ pub fn perft(chess: &mut Chess, depth: u32) -> PerftRes {
 
         let mut res = PerftRes::default();
         for &mv in &*chess.mvs() {
-                // let mut new_board = chess.clone();
-                // new_board.make_mv(mv);
-                // res.merge(perft(&mut new_board, depth - 1));
-
                 chess.make_mv(mv);
                 res.merge(perft(chess, depth - 1));
                 chess.un_mv(mv);
-
-                // chess.make_mv(mv);
-                // res.merge(perft(chess, depth - 1));
-                // chess.un_mv(mv);
         }
 
         res
@@ -60,9 +52,9 @@ where
         mvs.sort_by_key(|mv| mv.to_string());
 
         for &mv in &mvs {
-                // let mut new_board = chess.clone();
                 chess.make_mv(mv);
                 let leaf_res = perft(chess, depth - 1);
+                res.merge(leaf_res);
                 chess.un_mv(mv);
 
                 if let Some(ref mut wr) = writer {
@@ -70,12 +62,6 @@ where
                 }
                 log::debug!("{}: {}", mv, leaf_res.nodes);
                 println!("{}: {}", mv, leaf_res.nodes);
-
-                res.merge(leaf_res);
-
-                // chess.make_mv(mv);
-                // res.merge(perft(chess, depth - 1));
-                // chess.un_mv(mv);
         }
         println!("Nodes searched: {}", res.nodes);
         io::stdout().flush()?;

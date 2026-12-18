@@ -1,6 +1,9 @@
+use std::fs;
 use std::io;
 use std::io::BufRead;
 use std::io::Write;
+use std::thread;
+use std::time;
 
 use crate::chess::*;
 use crate::fen::*;
@@ -21,6 +24,7 @@ pub fn uci() -> anyhow::Result<()> {
                 buf.clear();
                 writer.flush()?;
                 reader.read_line(&mut buf)?;
+                thread::sleep(time::Duration::from_millis(50));
 
                 let toks = buf.split_whitespace().collect::<Vec<&str>>();
                 if toks.is_empty() {
@@ -58,10 +62,11 @@ where
                                 let t = toks[1];
                                 match t {
                                         "fen" => {
-                                                let fen = toks[2..].concat();
+                                                let fen = toks[2..].join(" ");
                                                 *chess = Chess::from_fen(&fen)?;
                                         }
                                         "startpos" => {
+                                                *chess = Chess::start_pos();
                                                 if len < 3 {
                                                         break;
                                                 }
@@ -80,8 +85,32 @@ where
                         "isready" => {
                                 write(w, "readyok")?;
                         }
+                        "go" => {
+                                let moves = chess.mvs();
+                                let i = rand::random_range(0..moves.len());
+                                write(w, &format!("bestmove {}", moves[i]))?;
+                        }
+                        "display" | "d" | "ls" => {
+                                chess.print();
+                        }
+                        "save" | "s" | "w" => {
+                                let path = "./saves/game.fen";
+                                fs::write(path, chess.to_fen()?)?;
+                                write(w, &format!("Game saved to {}", path))?;
+                        }
+                        "move" | "mv" => {
+                                if len < 2 {
+                                        break;
+                                }
+                                for mv in &toks[2..] {
+                                        let mv = Mv::infer_kind(chess, mv)?;
+                                        chess.make_mv(mv);
+                                }
+                        }
                         "" => {}
-                        _ => {}
+                        _ => {
+                                write(w, &format!("Unrecognized command: {:?}", toks))?;
+                        }
                 }
         }
         Ok(false)
@@ -98,8 +127,9 @@ where
 
 #[cfg(test)]
 mod tests {
-        use crate::chess::Chess;
-        use crate::uci::handle_uci_cmd;
+        use super::*;
+        use crate::consts::*;
+        use crate::types::*;
 
         fn get_output(cmd: &str) -> anyhow::Result<Vec<u8>> {
                 let toks = cmd.split_whitespace().collect::<Vec<&str>>();
@@ -116,16 +146,28 @@ mod tests {
 
         #[test]
         fn uci_go() -> anyhow::Result<()> {
+                let resp = get_output("go")?;
+                assert2::assert!(resp.starts_with("bestmove".as_bytes()));
                 Ok(())
         }
 
         #[test]
-        fn uci_perft() -> anyhow::Result<()> {
+        fn uci_pos_moves() -> anyhow::Result<()> {
+                let toks = "position startpos moves a2a3";
+                let mut writer = Vec::new();
+                let mut chess = Chess::default();
+                handle_uci_cmd(toks.split_whitespace().collect(), &mut chess, &mut writer)?;
+                assert2::assert!(chess.board.get(Tile::A3) == Some(Piece::new(White, Pawn)));
                 Ok(())
         }
 
         #[test]
-        fn uci_mvs() -> anyhow::Result<()> {
+        fn uci_pos_fen() -> anyhow::Result<()> {
+                let toks = format!("position fen {}", DEFAULT_FEN);
+                let mut writer = Vec::new();
+                let mut chess = Chess::default();
+                handle_uci_cmd(toks.split_whitespace().collect(), &mut chess, &mut writer)?;
+                assert2::assert!(chess == Chess::start_pos());
                 Ok(())
         }
 

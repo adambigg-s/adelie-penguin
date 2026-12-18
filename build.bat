@@ -1,3 +1,7 @@
-@echo off
+@echo on
 
-start cargo run --quiet
+cargo +nightly build
+cargo +nightly build --release
+cargo +nightly build --profile profiling
+
+cutechess

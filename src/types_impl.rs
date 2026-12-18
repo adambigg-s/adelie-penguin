@@ -126,7 +126,6 @@ impl str::FromStr for Tile {
         type Err = anyhow::Error;
 
         fn from_str(str: &str) -> Result<Self, Self::Err> {
-                assert!(str.len() == 2);
                 let bytes = str.as_bytes();
                 let r = bytes[1] - b'0';
                 let f = bytes[0] as char;

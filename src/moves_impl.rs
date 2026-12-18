@@ -36,9 +36,9 @@ impl fmt::Display for Mv {
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
                 write!(fmt, "{}{}", self.from, self.to)?;
                 match self.kind {
-                    QuietPromotion(class) => write!(fmt, "{}", class)?,
-                    CapturePromotion(class) => write!(fmt, "{}", class)?,
-                    _ => {}
+                        QuietPromotion(class) => write!(fmt, "{}", class)?,
+                        CapturePromotion(class) => write!(fmt, "{}", class)?,
+                        _ => {}
                 }
                 Ok(())
         }
@@ -63,6 +63,122 @@ impl Mv {
                 let f = chess.board.get(base.from);
                 let t = chess.board.get(base.to);
 
+                if f.is_some() && t.is_some() {
+                        base.kind = Capture;
+                }
+
+                if let Some(ep) = chess.ep
+                        && ep == base.to
+                {
+                        base.kind = EnPassant;
+                }
+
+                if str.len() > 4 {
+                        let promo = str
+                                .as_bytes()
+                                .get(4)
+                                .copied()
+                                .ok_or(anyhow::anyhow!("Promotion tag is missing"))?;
+                        let class = Class::try_from(promo as char)?;
+                        match base.kind {
+                                Capture => base.kind = CapturePromotion(class),
+                                _ => base.kind = QuietPromotion(class),
+                        }
+                }
+
+                if let Some(king) = f
+                        && king.class == King
+                        && base.to.col().abs_diff(base.from.col()) == 2
+                {
+                        base.kind = Castle;
+                }
+
                 Ok(base)
+        }
+}
+
+#[cfg(test)]
+mod tests {
+        use super::*;
+        use crate::fen::FenSerializable;
+
+        #[test]
+        fn mv_display() {
+                assert2::assert!(Mv { from: Tile::A1, to: Tile::H8, kind: Quiet }.to_string() == "a1h8");
+                assert2::assert!(Mv { from: Tile::A1, to: Tile::H8, kind: Capture }.to_string() == "a1h8");
+                assert2::assert!(Mv { from: Tile::A1, to: Tile::H8, kind: EnPassant }.to_string() == "a1h8");
+                assert2::assert!(Mv { from: Tile::A1, to: Tile::H8, kind: Castle }.to_string() == "a1h8");
+                assert2::assert!(
+                        Mv { from: Tile::A1, to: Tile::H8, kind: QuietPromotion(Queen) }.to_string()
+                                == "a1h8q"
+                );
+                assert2::assert!(
+                        Mv { from: Tile::A1, to: Tile::H8, kind: CapturePromotion(Queen) }.to_string()
+                                == "a1h8q"
+                );
+        }
+
+        #[test]
+        fn infer_quiet() -> anyhow::Result<()> {
+                let mut chess = Chess::start_pos();
+                chess.board.remove(Piece::new(Black, Rook), Tile::H8);
+                let str = "a1h8";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)? == Mv { from: Tile::A1, to: Tile::H8, kind: Quiet }
+                );
+                Ok(())
+        }
+
+        #[test]
+        fn infer_capture() -> anyhow::Result<()> {
+                let chess = Chess::start_pos();
+                let str = "a1h8";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)? == Mv { from: Tile::A1, to: Tile::H8, kind: Capture }
+                );
+                Ok(())
+        }
+
+        #[test]
+        fn infer_en_passant() -> anyhow::Result<()> {
+                let chess = Chess::from_fen("rnbqkbnr/1pppp1pp/p7/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3")?;
+                let str = "e5f6";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)? == Mv { from: Tile::E5, to: Tile::F6, kind: EnPassant }
+                );
+                Ok(())
+        }
+
+        #[test]
+        fn infer_castle() -> anyhow::Result<()> {
+                let chess = Chess::start_pos();
+                let str = "e1g1";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)? == Mv { from: Tile::E1, to: Tile::G1, kind: Castle }
+                );
+                Ok(())
+        }
+
+        #[test]
+        fn infer_capture_promo() -> anyhow::Result<()> {
+                let chess = Chess::start_pos();
+                let str = "a1h8q";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)?
+                                == Mv { from: Tile::A1, to: Tile::H8, kind: CapturePromotion(Queen) }
+                );
+                Ok(())
+        }
+
+        #[test]
+        fn infer_quiet_promo() -> anyhow::Result<()> {
+                let mut chess = Chess::start_pos();
+                chess.board.remove(Piece::new(Black, Rook), Tile::H8);
+                let str = "a1h8q";
+                assert2::assert!(
+                        Mv::infer_kind(&chess, str)?
+                                == Mv { from: Tile::A1, to: Tile::H8, kind: QuietPromotion(Queen) }
+                );
+                Ok(())
         }
 }

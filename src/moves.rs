@@ -31,7 +31,7 @@ pub struct MvSet {
         pub inner: Stack<MAX_MOVES, Mv>,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MvCache {
         pub rook: [Bitboard; 64],
         pub bishop: [Bitboard; 64],
@@ -290,11 +290,14 @@ fn king_attack() -> [Bitboard; 64] {
 pub struct MvGen<'r> {
         pub board: &'r Board,
         pub cache: &'r MvCache,
+        pub side: Side,
+        pub castle: enumflags2::BitFlags<CanCastle>,
+        pub ep: Option<Tile>,
 }
 
 impl<'r> MvGen<'r> {
         pub fn generate(&self, mvset: &mut MvSet) {
-                let s = self.board.side;
+                let s = self.side;
                 for c in CLASSES {
                         let ps = self.board.bb(s, c);
                         let p = Piece::new(s, c);
@@ -438,7 +441,7 @@ impl<'r> MvGen<'r> {
 
         // rnbqkbnr/p1pp1ppp/1p6/3Pp3/8/8/PPP1PPPP/RNBQKBNR w KQkq e6 0 3
         fn is_en_passant(&self, f: Tile, p: Piece) -> Option<Tile> {
-                let ep = self.board.ep?;
+                let ep = self.ep?;
 
                 let mut a = self.pawn_attacks(f, p);
                 a &= ep;
@@ -452,7 +455,7 @@ impl<'r> MvGen<'r> {
 
         // rnbqkbnr/pp4pp/3ppp2/2p5/5P2/3P1NP1/PPP1P1BP/RNBQK2R w KQkq - 0 6
         fn can_castle(&self, f: Tile, p: Piece, r: CanCastle, dir: Dir) -> Option<Tile> {
-                if !self.board.castle.contains(r) {
+                if !self.castle.contains(r) {
                         return None;
                 }
 

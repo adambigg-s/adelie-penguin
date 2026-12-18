@@ -129,6 +129,20 @@ impl<const N: usize, T> FromIterator<T> for Stack<N, T> {
         }
 }
 
+impl<const N: usize, T> PartialEq for Stack<N, T>
+where
+        T: PartialEq,
+{
+        fn eq(&self, other: &Self) -> bool {
+                self.len == other.len
+                        && self.cap == other.cap
+                        && self.items[0..self.len]
+                                .iter()
+                                .zip(other.items[0..other.len].iter())
+                                .all(|(a, b)| unsafe { a.assume_init_read() == b.assume_init_read() })
+        }
+}
+
 pub struct StackIter<'s, const N: usize, T> {
         inner: &'s Stack<N, T>,
         index: usize,

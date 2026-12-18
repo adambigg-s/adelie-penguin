@@ -44,6 +44,23 @@ impl TryFrom<char> for Class {
         }
 }
 
+impl fmt::Display for Class {
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+                write!(
+                        fmt,
+                        "{}",
+                        match self {
+                                Pawn => "p",
+                                Knight => "n",
+                                Bishop => "b",
+                                Rook => "r",
+                                Queen => "q",
+                                King => "k",
+                        }
+                )
+        }
+}
+
 impl TryFrom<char> for Piece {
         type Error = anyhow::Error;
 

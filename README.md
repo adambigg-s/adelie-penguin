@@ -35,6 +35,10 @@ Run a tournament against Stockfish and approximate the penguin's elo
   penguin_eats_fish.py -- <games>
     * games - number of games in the tournament, even number
 
+Run through some perft samples to approximate the nodes/s of the engine
+  nps_benchmark.py -- <depth>
+    * depth - how deep to run the perft
+
 IMAGE CREDITS
 -------------
 

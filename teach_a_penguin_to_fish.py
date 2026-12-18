@@ -9,7 +9,7 @@ path_to_fish = Path(
 )
 path_to_fish_log = Path("./log/perft_fish.perft")
 
-path_to_penguin = Path("./target/debug/chessbot.exe")
+path_to_penguin = Path("./target/release/chessbot.exe")
 path_to_penguin_log = Path("./log/perft_penguin.perft")
 
 

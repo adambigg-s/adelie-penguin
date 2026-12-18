@@ -3,7 +3,7 @@ use std::ops;
 use std::str;
 use std::str::FromStr;
 
-use crate::board::*;
+use crate::chess::*;
 use crate::consts::*;
 use crate::moves::*;
 use crate::stack::*;
@@ -34,7 +34,13 @@ impl ops::DerefMut for MvSet {
 
 impl fmt::Display for Mv {
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-                write!(fmt, "{}{}", self.from, self.to)
+                write!(fmt, "{}{}", self.from, self.to)?;
+                match self.kind {
+                    QuietPromotion(class) => write!(fmt, "{}", class)?,
+                    CapturePromotion(class) => write!(fmt, "{}", class)?,
+                    _ => {}
+                }
+                Ok(())
         }
 }
 
@@ -46,17 +52,16 @@ impl FromStr for Mv {
                 let from = Tile::from_str(from)?;
                 let to = Tile::from_str(to)?;
 
-                // todo for castle and promotion
-
                 Ok(Mv { from, to, kind: Quiet })
         }
 }
 
 impl Mv {
-        pub fn infer_kind(_board: &Board, str: &str) -> anyhow::Result<Self> {
-                let base = Self::from_str(str)?;
+        pub fn infer_kind(chess: &Chess, str: &str) -> anyhow::Result<Self> {
+                let mut base = Self::from_str(str)?;
 
-                // todo for castle and promotion
+                let f = chess.board.get(base.from);
+                let t = chess.board.get(base.to);
 
                 Ok(base)
         }

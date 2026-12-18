@@ -41,7 +41,7 @@ impl FenSerializable for Chess {
                 }
 
                 for chr in parts.next().ok_or_else(parse_error)?.chars() {
-                        out.board.side = match chr {
+                        out.side = match chr {
                                 'w' => White,
                                 'b' => Black,
                                 _ => continue,
@@ -49,7 +49,7 @@ impl FenSerializable for Chess {
                 }
 
                 for chr in parts.next().ok_or_else(parse_error)?.chars() {
-                        out.board.castle |= match chr {
+                        out.castle |= match chr {
                                 'q' => enumflags2::BitFlags::from_flag(BlackQueen),
                                 'k' => enumflags2::BitFlags::from_flag(BlackKing),
                                 'Q' => enumflags2::BitFlags::from_flag(WhiteQueen),
@@ -62,7 +62,7 @@ impl FenSerializable for Chess {
                         "-" => {}
                         "" => {}
                         en_passant => {
-                                out.board.ep = Some(Tile::from_str(en_passant)?);
+                                out.ep = Some(Tile::from_str(en_passant)?);
                         }
                 }
 
@@ -106,13 +106,13 @@ impl FenSerializable for Chess {
                 }
                 out.push(' ');
 
-                match self.board.side {
+                match self.side {
                         Black => out.push('b'),
                         White => out.push('w'),
                 }
                 out.push(' ');
 
-                let castle = self.board.castle.into_iter().collect::<Vec<_>>();
+                let castle = self.castle.into_iter().collect::<Vec<_>>();
                 for c in castle.iter().rev() {
                         match c {
                                 BlackQueen => out.push('q'),
@@ -121,12 +121,12 @@ impl FenSerializable for Chess {
                                 WhiteKing => out.push('K'),
                         }
                 }
-                if self.board.castle.is_empty() {
+                if self.castle.is_empty() {
                         out.push('-');
                 }
                 out.push(' ');
 
-                if let Some(ep) = self.board.ep {
+                if let Some(ep) = self.ep {
                         out.push_str(&ep.to_string());
                 } else {
                         out.push('-');

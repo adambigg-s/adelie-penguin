@@ -237,6 +237,7 @@ impl Tile {
 
         pub fn shift(self, dir: Dir) -> Self {
                 let mut bb = Bitboard::from_tile(self).shift(dir);
+                debug_assert!(bb.nonzero());
                 bb.pop_end()
         }
 }

@@ -51,10 +51,5 @@ fn main() -> anyhow::Result<()> {
                 _ => {}
         }
 
-        let mut chess = chess::Chess::start_pos();
-        let state = std::time::Instant::now();
-        perft::perft_divide::<std::fs::File>(&mut chess, 5, None)?;
-        println!("Time took: {}", state.elapsed().as_secs());
-
         Ok(())
 }

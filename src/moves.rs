@@ -342,8 +342,8 @@ impl<'r> MvGen<'r> {
                         }
 
                         let mut a = self.pawn_attacks(f, p) & !Bitboard::RANK1 & !Bitboard::RANK8;
-                        a &= !self.board.occupied[p.side];
-                        a &= self.board.occupied[!p.side];
+                        a &= !self.board.side[p.side];
+                        a &= self.board.side[!p.side];
 
                         while a > 0 {
                                 let t = a.pop_end();
@@ -361,12 +361,12 @@ impl<'r> MvGen<'r> {
                 while ps > 0 {
                         let f = ps.pop_end();
                         let mut a = self.cache.attacks(p, f);
-                        a &= !self.board.occupied[p.side];
+                        a &= !self.board.side[p.side];
 
                         while a > 0 {
                                 let t = a.pop_end();
 
-                                let mt = match self.board.occupied[!p.side] & t {
+                                let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
                                 };
@@ -380,12 +380,12 @@ impl<'r> MvGen<'r> {
                 while ps > 0 {
                         let f = ps.pop_end();
                         let mut a = self.cache.attacks(p, f);
-                        a &= !self.board.occupied[p.side];
+                        a &= !self.board.side[p.side];
 
                         while a > 0 {
                                 let t = a.pop_end();
 
-                                let mt = match self.board.occupied[!p.side] & t {
+                                let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
                                 };
@@ -402,12 +402,12 @@ impl<'r> MvGen<'r> {
                         let f = ps.pop_end();
                         let mut a = self.cache.attacks(p, f);
                         a = self.blockers(a, f);
-                        a &= !self.board.occupied[p.side];
+                        a &= !self.board.side[p.side];
 
                         while a > 0 {
                                 let t = a.pop_end();
 
-                                let mt = match self.board.occupied[!p.side] & t {
+                                let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
                                 };
@@ -511,7 +511,7 @@ impl<'r> MvGen<'r> {
                 }
 
                 let mut a = self.pawn_attacks(f, p);
-                a &= self.board.occupied[!p.side];
+                a &= self.board.side[!p.side];
                 while a > 0 {
                         let t = a.pop_end();
                         for c in CLASSES_PROMO {

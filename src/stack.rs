@@ -189,18 +189,18 @@ mod tests {
                 stack.push(3);
 
                 let mut iter = stack.into_iter();
-                assert!(iter.next() == Some(&1));
-                assert!(iter.next() == Some(&2));
-                assert!(iter.next() == Some(&3));
-                assert!(stack.is_full());
+                assert2::assert!(iter.next() == Some(&1));
+                assert2::assert!(iter.next() == Some(&2));
+                assert2::assert!(iter.next() == Some(&3));
+                assert2::assert!(stack.is_full());
         }
 
         #[test]
         fn stack_from_iter() {
                 let mut stack = Stack::<3, i32>::from_iter([1, 2, 3]);
-                assert!(stack.pop() == 3);
-                assert!(stack.pop() == 2);
-                assert!(stack.pop() == 1);
-                assert!(stack.is_empty());
+                assert2::assert!(stack.pop() == 3);
+                assert2::assert!(stack.pop() == 2);
+                assert2::assert!(stack.pop() == 1);
+                assert2::assert!(stack.is_empty());
         }
 }

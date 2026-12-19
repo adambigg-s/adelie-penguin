@@ -10,11 +10,11 @@ perft_bank = [
     "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
     "r3k2r/p2pqpb1/bn2pnp1/2pPN3/Pp2P3/2N2Q1p/1PPBBPPP/R3K2R w KQkq - 2 2",
 ]
-binary_path = "./target/release/chessbot.exe"
 
 
 def main():
     perft_depth = sys.argv[1]
+    binary_path = str(sys.argv[2])
 
     subprocess.run(["cargo", "build", "--release"], check=True)
 
@@ -34,7 +34,7 @@ def main():
         total_time += elapsed
 
     nps = total_nodes / total_time
-    print("=====NPS BENCHMARK=====")
+    print("=====    NPS BENCHMARK    =====")
     print(f"Total nodes: {total_nodes:,}")
     print(f"Total time: {total_time:.3f}")
     print(f"NPS score: {nps:,.0f}")

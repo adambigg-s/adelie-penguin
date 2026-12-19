@@ -23,7 +23,7 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
         let mut writer = io::BufWriter::new(io::stdout().lock());
         let mut buf = String::new();
 
-        let (tx, rx) = Search::channel();
+        // let (tx, rx) = Search::channel();
 
         loop {
                 buf.clear();
@@ -42,7 +42,7 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
                 }
         }
 
-        tx.send(SearchReq::Shutdown)?;
+        // tx.send(SearchReq::Shutdown)?;
 
         Ok(())
 }
@@ -159,13 +159,22 @@ mod tests {
         }
 
         #[test]
-        fn uci_position() -> anyhow::Result<()> {
+        fn uci_quit() -> anyhow::Result<()> {
+                let resp = get_output("quit")?;
+                assert2::assert!(resp.starts_with("Quit".as_bytes()));
+                Ok(())
+        }
+
+        #[test]
+        fn uci_isready() -> anyhow::Result<()> {
+                let resp = get_output("isready")?;
+                assert2::assert!(resp.starts_with("readyok".as_bytes()));
                 Ok(())
         }
 
         #[test]
         fn uci_go() -> anyhow::Result<()> {
-                let resp = get_output("go")?;
+                let resp = get_output("go 100")?;
                 assert2::assert!(resp.starts_with("bestmove".as_bytes()));
                 Ok(())
         }
@@ -187,20 +196,6 @@ mod tests {
                 let mut chess = Chess::default();
                 handle_uci_cmd(toks.split_whitespace().collect(), &mut chess, &mut writer)?;
                 assert2::assert!(chess == Chess::start_pos());
-                Ok(())
-        }
-
-        #[test]
-        fn uci_quit() -> anyhow::Result<()> {
-                let resp = get_output("quit")?;
-                assert2::assert!(resp.starts_with("Quit".as_bytes()));
-                Ok(())
-        }
-
-        #[test]
-        fn uci_isready() -> anyhow::Result<()> {
-                let resp = get_output("isready")?;
-                assert2::assert!(resp.starts_with("readyok".as_bytes()));
                 Ok(())
         }
 }

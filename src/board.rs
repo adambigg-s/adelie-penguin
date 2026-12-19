@@ -2,41 +2,58 @@ use crate::consts::*;
 use crate::enummap::*;
 use crate::types::*;
 
-#[derive(Debug, Default, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Board {
-        pub pieces: EnumMap<UNIQUE_CLASSES, Bitboard, Class>,
-        pub occupied: EnumMap<UNIQUE_SIDES, Bitboard, Side>,
+        pub class: EnumMap<UNIQUE_CLASSES, Bitboard, Class>,
+        pub side: EnumMap<UNIQUE_SIDES, Bitboard, Side>,
+        pub pieces: [Option<Piece>; BOARD_SIZE],
+}
+
+impl Default for Board {
+        fn default() -> Self {
+                Self { class: Default::default(), side: Default::default(), pieces: [None; BOARD_SIZE] }
+        }
 }
 
 impl Board {
         pub fn toggle(&mut self, piece: Piece, tile: Tile) {
-                self.pieces[piece.class] ^= tile;
-                self.occupied[piece.side] ^= tile;
+                self.class[piece.class] ^= tile;
+                self.side[piece.side] ^= tile;
+                match self.pieces[tile.as_offset()] {
+                        Some(_) => self.pieces[tile.as_offset()] = None,
+                        None => self.pieces[tile.as_offset()] = Some(piece),
+                }
         }
 
         pub fn put(&mut self, piece: Piece, tile: Tile) {
-                self.pieces[piece.class] |= tile;
-                self.occupied[piece.side] |= tile;
+                self.class[piece.class] |= tile;
+                self.side[piece.side] |= tile;
+                self.pieces[tile.as_offset()] = Some(piece);
         }
 
         pub fn remove(&mut self, piece: Piece, tile: Tile) {
-                self.pieces[piece.class] &= !tile;
-                self.occupied[piece.side] &= !tile;
+                self.class[piece.class] &= !tile;
+                self.side[piece.side] &= !tile;
+                self.pieces[tile.as_offset()] = None;
         }
 
         pub fn get(&self, tile: Tile) -> Option<Piece> {
+                self.pieces[tile.as_offset()]
+        }
+
+        pub fn reconstruct(&self, tile: Tile) -> Option<Piece> {
                 if self.occupancy() & tile == 0 {
                         return None;
                 }
 
                 let mut piece = Piece::default();
                 for side in SIDES {
-                        if self.occupied[side] & tile > 0 {
+                        if self.side[side] & tile > 0 {
                                 piece.side = side;
                         }
                 }
                 for class in CLASSES {
-                        if self.pieces[class] & tile > 0 {
+                        if self.class[class] & tile > 0 {
                                 piece.class = class;
                         }
                 }
@@ -45,16 +62,16 @@ impl Board {
         }
 
         pub fn occupancy(&self) -> Bitboard {
-                self.occupied[Black] | self.occupied[White]
+                self.side[Black] | self.side[White]
         }
 
         pub fn bb(&self, side: Side, class: Class) -> Bitboard {
-                self.occupied[side] & self.pieces[class]
+                self.side[side] & self.class[class]
         }
 
         pub fn king_sq(&self, side: Side) -> Tile {
-                debug_assert!(self.pieces[King] & self.occupied[side] > 0);
-                (self.pieces[King] & self.occupied[side]).pop_end()
+                debug_assert!(self.class[King] & self.side[side] > 0);
+                (self.class[King] & self.side[side]).pop_end()
         }
 }
 

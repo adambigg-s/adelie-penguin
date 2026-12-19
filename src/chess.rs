@@ -3,6 +3,7 @@ use crate::consts::*;
 use crate::enummap::*;
 use crate::fen::*;
 use crate::moves::*;
+use crate::ringbuf::RingBuf;
 use crate::stack::*;
 use crate::types::*;
 
@@ -16,38 +17,20 @@ pub struct UndoState {
         mv: Mv,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Default, Clone, PartialEq)]
 pub struct Chess {
         pub mvcache: MvCache,
 
         pub board: Board,
-        pub vboard: [Option<Piece>; 64],
         pub captures: EnumMap<UNIQUE_SIDES, Stack<SIDE_PIECE_COUNT, Piece>, Side>,
         pub ep: Option<Tile>,
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub side: Side,
 
-        pub undo: Vec<UndoState>,
+        pub undo: RingBuf<MAX_MOVES, UndoState>,
 
         pub half_cloc: usize,
         pub full_cloc: usize,
-}
-
-impl Default for Chess {
-        fn default() -> Self {
-                Self {
-                        board: Default::default(),
-                        half_cloc: HFMV_START,
-                        full_cloc: FLMV_START,
-                        undo: Default::default(),
-                        mvcache: Default::default(),
-                        vboard: [None; 64],
-                        captures: Default::default(),
-                        ep: Default::default(),
-                        castle: enumflags2::BitFlags::default(),
-                        side: Default::default(),
-                }
-        }
 }
 
 impl Chess {
@@ -71,7 +54,7 @@ impl Chess {
 
                 self.side = !self.side;
                 self.half_cloc += 1;
-                if self.side == White {
+                if self.side == Black {
                         self.full_cloc += 1;
                 }
 
@@ -90,24 +73,23 @@ impl Chess {
         }
 
         pub fn un_mv(&mut self, mv: Mv) {
-                if let Some(us) = self.undo.pop() {
-                        debug_assert!(mv == us.mv);
+                let us = self.undo.pop();
+                debug_assert!(mv == us.mv);
 
-                        self.side = us.side;
-                        self.half_cloc = us.hfmv;
-                        self.full_cloc = us.flmv;
-                        self.half_cloc = us.hfmv;
-                        self.ep = us.ep;
-                        self.castle = us.castle;
+                self.side = us.side;
+                self.half_cloc = us.hfmv;
+                self.full_cloc = us.flmv;
+                self.half_cloc = us.hfmv;
+                self.ep = us.ep;
+                self.castle = us.castle;
 
-                        match us.mv.kind {
-                                Quiet => self.undo_quiet_mv(mv),
-                                Capture => self.undo_capture_mv(mv),
-                                EnPassant => self.undo_en_passant_mv(mv),
-                                Castle => self.undo_caslte_mv(mv),
-                                QuietPromotion(class) => self.undo_quiet_promo(mv, class),
-                                CapturePromotion(class) => self.undo_capture_promo(mv, class),
-                        }
+                match us.mv.kind {
+                        Quiet => self.undo_quiet_mv(mv),
+                        Capture => self.undo_capture_mv(mv),
+                        EnPassant => self.undo_en_passant_mv(mv),
+                        Castle => self.undo_caslte_mv(mv),
+                        QuietPromotion(class) => self.undo_quiet_promo(mv, class),
+                        CapturePromotion(class) => self.undo_capture_promo(mv, class),
                 }
         }
 

@@ -1,7 +1,9 @@
 #![allow(unused_features)]
 #![deny(unused_qualifications)]
 #![feature(uint_gather_scatter_bits)]
+#![feature(try_trait_v2)]
 
+pub mod ringbuf;
 pub mod board;
 pub mod chess;
 pub mod chess_impl;

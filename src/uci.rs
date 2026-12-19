@@ -6,6 +6,7 @@ use std::thread;
 use std::time;
 
 use crate::chess::*;
+use crate::engine::*;
 use crate::fen::*;
 use crate::moves::*;
 use crate::perft::*;
@@ -18,12 +19,11 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
         log::warn!("     UCI LOOP     ");
         log::warn!("+================+");
 
-        let mut chess = Chess::start_pos();
         let mut reader = io::BufReader::new(io::stdin().lock());
         let mut writer = io::BufWriter::new(io::stdout().lock());
         let mut buf = String::new();
-
-        // let (tx, rx) = Search::channel();
+        let mut chess = Engine::start_pos();
+        chess.attach_transponder(SearchTransponder::startup());
 
         loop {
                 buf.clear();
@@ -42,18 +42,23 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
                 }
         }
 
-        // tx.send(SearchReq::Shutdown)?;
+        chess.clear_transponder()?;
 
         Ok(())
 }
 
-fn handle_uci_cmd<W>(toks: Vec<&str>, chess: &mut Chess, w: &mut W) -> anyhow::Result<bool>
+fn handle_uci_cmd<W>(toks: Vec<&str>, chess: &mut Engine, w: &mut W) -> anyhow::Result<bool>
 where
         W: Write,
 {
         let len = toks.len();
         for _ in 0..1 {
                 match toks[0] {
+                        "search" => {
+                                if let Some(ts) = &mut chess.transponder {
+                                        ts.tx.send(SearchReq::Begin { position: chess.pos })?;
+                                }
+                        }
                         "quit" | "exit" | "q" => {
                                 write(w, "Quit")?;
                                 return Ok(true);
@@ -71,24 +76,24 @@ where
                                 match t {
                                         "fen" => {
                                                 let fen = toks[2..].join(" ");
-                                                *chess = Chess::from_fen(&fen)?;
+                                                chess.pos = Position::from_fen(&fen)?;
                                         }
                                         "startpos" => {
-                                                *chess = Chess::start_pos();
+                                                chess.pos = Position::start_pos();
                                                 if len < 3 {
                                                         break;
                                                 }
                                                 _ = toks[2];
                                                 for mv in &toks[3..] {
-                                                        let mv = Mv::infer_kind(chess, mv)?;
-                                                        chess.make_mv(mv);
+                                                        let mv = Mv::infer_kind(&chess.pos, mv)?;
+                                                        chess.pos.make_mv(mv);
                                                 }
                                         }
                                         _ => {}
                                 }
                         }
                         "ucinewgame" => {
-                                *chess = Chess::start_pos();
+                                chess.pos = Position::start_pos();
                         }
                         "isready" => {
                                 write(w, "readyok")?;
@@ -110,20 +115,20 @@ where
                                 }
                         }
                         "display" | "d" | "ls" => {
-                                chess.print();
+                                println!("{}", chess.pos);
                         }
                         "save" | "s" | "w" => {
                                 let path = "./saves/game.fen";
-                                fs::write(path, chess.to_fen()?)?;
+                                fs::write(path, chess.pos.to_fen()?)?;
                                 write(w, &format!("Game saved to {}", path))?;
                         }
                         "move" | "mv" => {
                                 if len < 2 {
                                         break;
                                 }
-                                for mv in &toks[2..] {
-                                        let mv = Mv::infer_kind(chess, mv)?;
-                                        chess.make_mv(mv);
+                                for mv in &toks[1..] {
+                                        let mv = Mv::infer_kind(&chess.pos, mv)?;
+                                        chess.pos.make_mv(mv);
                                 }
                         }
                         "" => {}
@@ -153,7 +158,7 @@ mod tests {
         fn get_output(cmd: &str) -> anyhow::Result<Vec<u8>> {
                 let toks = cmd.split_whitespace().collect::<Vec<&str>>();
                 let mut writer = Vec::new();
-                let mut chess = Chess::start_pos();
+                let mut chess = Engine::start_pos();
                 handle_uci_cmd(toks, &mut chess, &mut writer)?;
                 Ok(writer)
         }
@@ -183,9 +188,9 @@ mod tests {
         fn uci_pos_moves() -> anyhow::Result<()> {
                 let toks = "position startpos moves a2a3";
                 let mut writer = Vec::new();
-                let mut chess = Chess::default();
+                let mut chess = Engine::start_pos();
                 handle_uci_cmd(toks.split_whitespace().collect(), &mut chess, &mut writer)?;
-                assert2::assert!(chess.board.get(Tile::A3) == Some(Piece::new(White, Pawn)));
+                assert2::assert!(chess.pos.board.get(Tile::A3) == Some(Piece::new(White, Pawn)));
                 Ok(())
         }
 
@@ -193,9 +198,9 @@ mod tests {
         fn uci_pos_fen() -> anyhow::Result<()> {
                 let toks = format!("position fen {}", DEFAULT_FEN);
                 let mut writer = Vec::new();
-                let mut chess = Chess::default();
+                let mut chess = Engine::start_pos();
                 handle_uci_cmd(toks.split_whitespace().collect(), &mut chess, &mut writer)?;
-                assert2::assert!(chess == Chess::start_pos());
+                assert2::assert!(chess.pos == Position::start_pos());
                 Ok(())
         }
 }

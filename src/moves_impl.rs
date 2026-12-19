@@ -57,7 +57,7 @@ impl FromStr for Mv {
 }
 
 impl Mv {
-        pub fn infer_kind(chess: &Chess, str: &str) -> anyhow::Result<Self> {
+        pub fn infer_kind(chess: &Position, str: &str) -> anyhow::Result<Self> {
                 let mut base = Self::from_str(str)?;
 
                 let f = chess.board.get(base.from);
@@ -120,7 +120,7 @@ mod tests {
 
         #[test]
         fn infer_quiet() -> anyhow::Result<()> {
-                let mut chess = Chess::start_pos();
+                let mut chess = Position::start_pos();
                 chess.board.remove(Piece::new(Black, Rook), Tile::H8);
                 let str = "a1h8";
                 assert2::assert!(
@@ -131,7 +131,7 @@ mod tests {
 
         #[test]
         fn infer_capture() -> anyhow::Result<()> {
-                let chess = Chess::start_pos();
+                let chess = Position::start_pos();
                 let str = "a1h8";
                 assert2::assert!(
                         Mv::infer_kind(&chess, str)? == Mv { from: Tile::A1, to: Tile::H8, kind: Capture }
@@ -141,7 +141,7 @@ mod tests {
 
         #[test]
         fn infer_en_passant() -> anyhow::Result<()> {
-                let chess = Chess::from_fen("rnbqkbnr/1pppp1pp/p7/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3")?;
+                let chess = Position::from_fen("rnbqkbnr/1pppp1pp/p7/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3")?;
                 let str = "e5f6";
                 assert2::assert!(
                         Mv::infer_kind(&chess, str)? == Mv { from: Tile::E5, to: Tile::F6, kind: EnPassant }
@@ -151,7 +151,7 @@ mod tests {
 
         #[test]
         fn infer_castle() -> anyhow::Result<()> {
-                let chess = Chess::start_pos();
+                let chess = Position::start_pos();
                 let str = "e1g1";
                 assert2::assert!(
                         Mv::infer_kind(&chess, str)? == Mv { from: Tile::E1, to: Tile::G1, kind: Castle }
@@ -161,7 +161,7 @@ mod tests {
 
         #[test]
         fn infer_capture_promo() -> anyhow::Result<()> {
-                let chess = Chess::start_pos();
+                let chess = Position::start_pos();
                 let str = "a1h8q";
                 assert2::assert!(
                         Mv::infer_kind(&chess, str)?
@@ -172,7 +172,7 @@ mod tests {
 
         #[test]
         fn infer_quiet_promo() -> anyhow::Result<()> {
-                let mut chess = Chess::start_pos();
+                let mut chess = Position::start_pos();
                 chess.board.remove(Piece::new(Black, Rook), Tile::H8);
                 let str = "a1h8q";
                 assert2::assert!(

@@ -1,3 +1,4 @@
+use std::mem;
 use std::time;
 
 use crate::board::*;
@@ -44,6 +45,8 @@ pub struct MvCache {
         pub bnb: [[Bitboard; 64]; 64],
 }
 
+pub static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::uninit();
+
 impl Default for MvCache {
         fn default() -> Self {
                 Self::generate()
@@ -66,7 +69,11 @@ impl MvCache {
 
                 log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
 
-                Self { rook, bishop, knight, king, wpawn, bpawn, castle_mask, bnb }
+                let out = Self { rook, bishop, knight, king, wpawn, bpawn, castle_mask, bnb };
+                unsafe {
+                        MVCACHE = mem::MaybeUninit::new(out);
+                }
+                out
         }
 
         pub fn attacks(&self, p: Piece, t: Tile) -> Bitboard {
@@ -288,8 +295,8 @@ fn king_attack() -> [Bitboard; 64] {
 
 #[derive(Debug)]
 pub struct MvGen<'r> {
-        pub board: &'r Board,
         pub cache: &'r MvCache,
+        pub board: &'r Board,
         pub side: Side,
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub ep: Option<Tile>,

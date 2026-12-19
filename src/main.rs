@@ -3,17 +3,18 @@
 #![feature(uint_gather_scatter_bits)]
 #![feature(try_trait_v2)]
 
-pub mod ringbuf;
 pub mod board;
 pub mod chess;
 pub mod chess_impl;
 pub mod consts;
+pub mod engine;
 pub mod enummap;
 pub mod eval;
 pub mod fen;
 pub mod moves;
 pub mod moves_impl;
 pub mod perft;
+pub mod ringbuf;
 pub mod search;
 pub mod stack;
 pub mod types;
@@ -37,7 +38,7 @@ pub struct Args {
         pub max_time: f32,
         #[arg(long, default_value_t)]
         pub min_time: f32,
-        #[arg(long, default_value_t = 50)]
+        #[arg(long, default_value_t = 5)]
         pub uci_delay: u64,
         #[arg(long, default_value_t = 10)]
         pub log_len: u64,

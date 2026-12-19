@@ -1,58 +1,193 @@
-2026-12-18T19:13:35.132172400-08:00 [WARN] - +================+
-2026-12-18T19:13:35.132238900-08:00 [WARN] -      UCI LOOP     
-2026-12-18T19:13:35.132255500-08:00 [WARN] - +================+
-2026-12-18T19:13:35.132335800-08:00 [DEBUG] - MvCache::gen took 27 us
-2026-12-18T19:13:35.183012400-08:00 [INFO] - UCI RECV: position - ["fen", "r3k2r/p2pqpb1/bn2pnp1/2pPN3/Pp2P3/2N2Q1p/1PPBBPPP/R3K2R", "w", "KQkq", "-", "2", "2"]
-2026-12-18T19:13:35.183092900-08:00 [DEBUG] - MvCache::gen took 29 us
-2026-12-18T19:13:35.233280400-08:00 [INFO] - UCI RECV: go - ["perft", "5"]
-2026-12-18T19:13:35.467110300-08:00 [DEBUG] - a1a2: 3179483
-2026-12-18T19:13:35.712625200-08:00 [DEBUG] - a1a3: 3618188
-2026-12-18T19:13:35.943768100-08:00 [DEBUG] - a1b1: 3301338
-2026-12-18T19:13:36.175073800-08:00 [DEBUG] - a1c1: 3287491
-2026-12-18T19:13:36.392984-08:00 [DEBUG] - a1d1: 3073818
-2026-12-18T19:13:36.690235900-08:00 [DEBUG] - a4a5: 4132225
-2026-12-18T19:13:36.938114200-08:00 [DEBUG] - b2b3: 3523633
-2026-12-18T19:13:37.225941300-08:00 [DEBUG] - c3a2: 4152482
-2026-12-18T19:13:37.488472400-08:00 [DEBUG] - c3b1: 3740986
-2026-12-18T19:13:37.760153100-08:00 [DEBUG] - c3b5: 3995370
-2026-12-18T19:13:38.018347300-08:00 [DEBUG] - c3d1: 3726112
-2026-12-18T19:13:38.266604600-08:00 [DEBUG] - d2c1: 3560475
-2026-12-18T19:13:38.550139400-08:00 [DEBUG] - d2e3: 3963702
-2026-12-18T19:13:38.808729400-08:00 [DEBUG] - d2f4: 3686210
-2026-12-18T19:13:39.089642300-08:00 [DEBUG] - d2g5: 4064060
-2026-12-18T19:13:39.344069400-08:00 [DEBUG] - d2h6: 3680845
-2026-12-18T19:13:39.588834-08:00 [DEBUG] - d5d6: 3464163
-2026-12-18T19:13:39.902549700-08:00 [DEBUG] - d5e6: 4458291
-2026-12-18T19:13:40.085878500-08:00 [DEBUG] - e1c1: 3053919
-2026-12-18T19:13:40.296324900-08:00 [DEBUG] - e1d1: 3327760
-2026-12-18T19:13:40.506221500-08:00 [DEBUG] - e1f1: 3145415
-2026-12-18T19:13:40.759403100-08:00 [DEBUG] - e1g1: 3848332
-2026-12-18T19:13:40.980001400-08:00 [DEBUG] - e2a6: 3247430
-2026-12-18T19:13:41.232380300-08:00 [DEBUG] - e2b5: 3609713
-2026-12-18T19:13:41.496750100-08:00 [DEBUG] - e2c4: 3834569
-2026-12-18T19:13:41.702544400-08:00 [DEBUG] - e2d1: 2919392
-2026-12-18T19:13:41.969681600-08:00 [DEBUG] - e2d3: 3789344
-2026-12-18T19:13:42.236081900-08:00 [DEBUG] - e2f1: 3835659
-2026-12-18T19:13:42.452319200-08:00 [DEBUG] - e5c4: 3125075
-2026-12-18T19:13:42.748097100-08:00 [DEBUG] - e5c6: 4169378
-2026-12-18T19:13:42.970241300-08:00 [DEBUG] - e5d3: 3095717
-2026-12-18T19:13:43.257968600-08:00 [DEBUG] - e5d7: 4144612
-2026-12-18T19:13:43.524635100-08:00 [DEBUG] - e5f7: 3891451
-2026-12-18T19:13:43.767508200-08:00 [DEBUG] - e5g4: 3203544
-2026-12-18T19:13:44.033484500-08:00 [DEBUG] - e5g6: 3683635
-2026-12-18T19:13:44.295128100-08:00 [DEBUG] - f3d3: 3674388
-2026-12-18T19:13:44.582811200-08:00 [DEBUG] - f3e3: 4016866
-2026-12-18T19:13:44.868043800-08:00 [DEBUG] - f3f4: 4047896
-2026-12-18T19:13:45.213072200-08:00 [DEBUG] - f3f5: 4935052
-2026-12-18T19:13:45.472927300-08:00 [DEBUG] - f3f6: 3670226
-2026-12-18T19:13:45.783890500-08:00 [DEBUG] - f3g3: 4364053
-2026-12-18T19:13:46.081951600-08:00 [DEBUG] - f3g4: 4211137
-2026-12-18T19:13:46.411334500-08:00 [DEBUG] - f3h3: 4717873
-2026-12-18T19:13:46.718868600-08:00 [DEBUG] - f3h5: 4414443
-2026-12-18T19:13:46.951585800-08:00 [DEBUG] - g2g3: 3234243
-2026-12-18T19:13:47.172101400-08:00 [DEBUG] - g2g4: 3110765
-2026-12-18T19:13:47.423053700-08:00 [DEBUG] - g2h3: 3563622
-2026-12-18T19:13:47.662097100-08:00 [DEBUG] - h1f1: 3442682
-2026-12-18T19:13:47.917910-08:00 [DEBUG] - h1g1: 3721919
-2026-12-18T19:13:47.968207300-08:00 [INFO] - UCI RECV: quit - []
-2026-12-18T19:13:47.968250600-08:00 [INFO] - UCI SEND: Quit
+2026-12-19T03:42:51.924298900-08:00 [WARN] - +================+
+2026-12-19T03:42:51.924407100-08:00 [WARN] -      UCI LOOP     
+2026-12-19T03:42:51.924482500-08:00 [WARN] - +================+
+2026-12-19T03:42:51.924607800-08:00 [DEBUG] - MvCache::gen took 29 us
+2026-12-19T03:42:51.930214100-08:00 [INFO] - UCI RECV: uci - []
+2026-12-19T03:42:51.930326500-08:00 [INFO] - UCI SEND: id name Adelie 2.0
+2026-12-19T03:42:51.930390300-08:00 [INFO] - UCI SEND: id author Adam Biggs
+2026-12-19T03:42:51.930456100-08:00 [INFO] - UCI SEND: ucio2022026-12-19T03:42:51.935652600-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:51.935721-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:51.941234400-08:00 [INFO] - UCI RECV: debug - ["on"]
+2026-12-19T03:42:51.941356-08:00 [INFO] - UCI SEND: Unrecognized command: ["debug", "on"]
+2022026-12-19T03:42:51.946990100-08:00 [INFO] - UCI RECV: ucinewgame - [2022026-12-19T03:42:51.952535100-08:00 [INFO] - UCI RECV: position - ["startpos"2022026-12-19T03:42:51.969243400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4"]
+2026-12-19T03:42:51.974769700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:51.974843300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:51.980294400-08:00 [INFO] - UCI RECV: go - ["wtime", "299995", "btime", 2026-12-19T03:42:51.985756800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c2026-12-19T03:42:52.002120600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4"]
+2026-12-19T03:42:52.007349500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.007440-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.012709200-08:00 [INFO] - UCI RECV: go - ["wtime", "299990", "2026-12-19T03:42:52.018303100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a2026-12-19T03:42:52.035187700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3"]
+2026-12-19T03:42:52.040805900-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.040880600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.046093500-08:00 [INFO] - UCI RECV: go - ["wtime", "292026-12-19T03:42:52.051544800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f2026-12-19T03:42:52.068070500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.073560100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.073641900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.079042400-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.084640300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:52.102197500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.107400200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.107484300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.112913900-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.118623200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.135111600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.140538300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.140611500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.146186600-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.151695300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.168156200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.173655600-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.173748600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.179052100-08:00 [INFO] - UCI RECV: g2026-12-19T03:42:52.184615100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c52026-12-19T03:42:52.201100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.206613700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.206693400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.212221600-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.217643800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.234345700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.239798200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.239888300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.245365900-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.251038500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.267126100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.272545200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.272624800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.278033-08:00 [INFO] - UCI RECV: go - ["2026-12-19T03:42:52.283852100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:52.300061700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.305266200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.305353400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.311022400-08:00 [INFO] - UCI RECV: go - ["2026-12-19T03:42:52.316579300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:52.333203700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.338666500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.338740400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.344178100-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.349685600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.365854700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.371260400-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.371347600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.376864300-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.382706800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.399358900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.404808200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.404892100-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.410345900-08:00 [INFO] - UCI RECV: go -2026-12-19T03:42:52.415980900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c2026-12-19T03:42:52.432574-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.438012-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.438093200-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.443529600-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.449097300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:52.465666100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.471227800-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.471301300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.476938100-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.482517-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:52.498563800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.503739800-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.503823200-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.509078200-08:00 [INFO] - UCI RECV: go - ["2026-12-19T03:42:52.514618100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:52.531852300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.537053-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.537140300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.542551200-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.548068300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:52.564751900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.569903200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.569986400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.575423600-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.580811300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:52.596628800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.601802200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.601886900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.607291300-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:52.612858700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:52.629058300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.634579-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.634660800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.640196-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.645555600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:52.661953600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.667115300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.667200900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.672693800-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.678220600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g82026-12-19T03:42:52.694901-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.700620200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.700700900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.705877500-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.711482500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g82026-12-19T03:42:52.727799900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.733219100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.733298400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.738708300-08:00 [INFO] - UCI RECV: go - ["wtime", "2992026-12-19T03:42:52.744300900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g82026-12-19T03:42:52.761050600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.766221900-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.766317600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.771539900-08:00 [INFO] - UCI RECV: go - ["wtime", "2992026-12-19T03:42:52.777064800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g82026-12-19T03:42:52.793157900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.798618300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.798684500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.804228500-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.809683500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g82026-12-19T03:42:52.825959-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.831089900-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.831167600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.836697-08:00 [INFO] - UCI RECV: go - ["wtime", "2992026-12-19T03:42:52.842086-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:52.858279100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.863796700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.863876500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.869355500-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.874904200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:52.891353600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.896637300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.896727500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.902413800-08:00 [INFO] - UCI RECV: go - ["wtime", "2026-12-19T03:42:52.907893400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:52.923981600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.929499300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.929580400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.935110400-08:00 [INFO] - UCI RECV: go - ["wtime"2026-12-19T03:42:52.940760300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "2026-12-19T03:42:52.957574400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.963079400-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.963162300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:52.968583200-08:00 [INFO] - UCI RECV: go - ["wtime"2026-12-19T03:42:52.974126500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "2026-12-19T03:42:52.990337-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:52.995924900-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:52.996013400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.001528900-08:00 [INFO] - UCI RECV: go - ["wtime", 2026-12-19T03:42:53.007135300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:53.023668700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.029209100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.029293600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.034684700-08:00 [INFO] - UCI RECV: go - ["wtime", 2026-12-19T03:42:53.040200200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:53.056562400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.062238700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.062351800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.067629500-08:00 [INFO] - UCI RECV: go - ["wtime", 2026-12-19T03:42:53.073188900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6"2026-12-19T03:42:53.089753100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.094913200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.094985400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.100172500-08:00 [INFO] - UCI RECV: go - ["wtime2026-12-19T03:42:53.105739200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "2026-12-19T03:42:53.121945500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.127079700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.127148100-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.132635900-08:00 [INFO] - UCI RECV: go - ["wt2026-12-19T03:42:53.138134600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:53.154689800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.159838100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.159923-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.165369400-08:00 [INFO] - UCI RECV: go - ["wtime2026-12-19T03:42:53.171047-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g2026-12-19T03:42:53.187112800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.192607700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.192697100-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.198109300-08:00 [INFO] - UCI RECV: go - ["wt2026-12-19T03:42:53.203662-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:53.220233-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.225478400-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.225568-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.231031600-08:00 [INFO] - UCI RECV: go - ["wtime2026-12-19T03:42:53.236419900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "2026-12-19T03:42:53.252561600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.258168300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.258235400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.263697600-08:00 [INFO] - UCI RECV: go - ["wt2026-12-19T03:42:53.269088-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3",2026-12-19T03:42:53.285193600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.290757700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.290840-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.296415300-08:00 [INFO] - UCI RECV: go - ["wti2026-12-19T03:42:53.301938-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.318307600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.323786100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.323854900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.329315900-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.334942300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.351543200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.357006700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.357093500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.362550300-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.368101900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.384421600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.390071800-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.390138400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.395603700-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.401290800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.418081900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.423595500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.423671300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.429189-08:00 [INFO] - UCI RECV: go - ["wt2026-12-19T03:42:53.434775700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g32026-12-19T03:42:53.451629700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.457107600-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.457188800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.462656100-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.468184700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.484823600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.490357500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.490430500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.495843900-08:00 [INFO] - UCI RECV: go 2026-12-19T03:42:53.501376400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c62026-12-19T03:42:53.518112200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.523628700-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.523715-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.529152400-08:00 [INFO] - UCI RECV: go 2026-12-19T03:42:53.534704400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c62026-12-19T03:42:53.551061100-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.556400-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.556493100-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.562094200-08:00 [INFO] - UCI RECV: go 2026-12-19T03:42:53.567593500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c62026-12-19T03:42:53.584015400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.589667-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.589755400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.594973100-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.600365700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.616586700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.622043800-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.622123800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.627554900-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.633105700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g32026-12-19T03:42:53.649410900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.654551300-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.654626200-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.659885600-08:00 [INFO] - UCI RECV: go - ["wt2026-12-19T03:42:53.665374800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g32026-12-19T03:42:53.681940800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.687098100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.687180100-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.692648300-08:00 [INFO] - UCI RECV: go - [2026-12-19T03:42:53.698170700-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", 2026-12-19T03:42:53.714439500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.720092100-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.720165400-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.725607600-08:00 [INFO] - UCI RECV: go 2026-12-19T03:42:53.731488800-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c62026-12-19T03:42:53.748306400-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.753812500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.753888300-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.759302500-08:00 [INFO] - UCI RECV: go 2026-12-19T03:42:53.764877300-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c62026-12-19T03:42:53.781474200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.786949200-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.787030800-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.792682600-08:00 [INFO] - UCI RECV: 2026-12-19T03:42:53.798205900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5"2026-12-19T03:42:53.814805900-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.820336400-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.820406900-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.825826400-08:00 [INFO] - UCI REC2026-12-19T03:42:53.831353200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "2026-12-19T03:42:53.847858200-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.853174500-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.853252700-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:53.858399700-08:00 [INFO] - UCI 2026-12-19T03:42:53.863950600-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2026-12-19T03:42:53.880283500-08:00 [INFO] - UCI RECV: position - ["startpos", "moves", "h2h4", "c7c6", "a2a4", "g8f6", "g2g3", "c6c5", "h1h2"]
+2026-12-19T03:42:53.885804900-08:00 [INFO] - UCI RECV: isready - []
+2026-12-19T03:42:53.885881500-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:58.311630600-08:00 [INFO] - UCI RECV: quit - []
+2026-12-19T03:42:58.311765300-08:00 [INFO] - UCI SEND: Quit
+9T03:42:53.880845600-08:00 [INFO] - UCI SEND: readyok
+2026-12-19T03:42:58.311542300-08:00 [INFO] - UCI RECV: quit - []
+2026-12-19T03:42:58.311679600-08:00 [INFO] - UCI SEND: Quit

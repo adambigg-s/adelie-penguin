@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::chess::*;
 use crate::types::*;
 
@@ -21,16 +23,35 @@ use crate::types::*;
 //         }
 // }
 
-impl Chess {
-        pub fn print(&mut self) {
+// impl Position {
+//         pub fn print(&mut self) {
+//                 for i in 0..8 {
+//                         for j in 0..8 {
+//                                 match self.board.pieces[rc(i, j).as_offset()] {
+//                                         Some(piece) => eprint!("{}", piece),
+//                                         None => eprint!(" "),
+//                                 }
+//                         }
+//                         eprintln!();
+//                 }
+//         }
+// }
+
+impl fmt::Display for Position {
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
                 for i in 0..8 {
                         for j in 0..8 {
-                                match self.board.pieces[rc(i, j).as_offset()] {
-                                        Some(piece) => eprint!("{}", piece),
-                                        None => eprint!(" "),
-                                }
+                                write!(
+                                        fmt,
+                                        "{}",
+                                        match self.board.pieces[rc(i, j).as_offset()] {
+                                                Some(piece) => piece.to_string(),
+                                                None => " ".to_string(),
+                                        }
+                                )?;
                         }
-                        eprintln!();
+                        writeln!(fmt)?;
                 }
+                Ok(())
         }
 }

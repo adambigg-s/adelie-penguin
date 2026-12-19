@@ -3,7 +3,7 @@ use crate::consts::*;
 use crate::enummap::*;
 use crate::fen::*;
 use crate::moves::*;
-use crate::ringbuf::RingBuf;
+use crate::ringbuf::*;
 use crate::stack::*;
 use crate::types::*;
 
@@ -17,23 +17,21 @@ pub struct UndoState {
         mv: Mv,
 }
 
-#[derive(Debug, Default, Clone, PartialEq)]
-pub struct Chess {
-        pub mvcache: MvCache,
+#[derive(Debug, Default, Clone, Copy, PartialEq)]
+pub struct Position {
+        pub captures: EnumMap<UNIQUE_SIDES, Stack<SIDE_PIECE_COUNT, Piece>, Side>,
+        pub undo: RingBuf<MAX_UNDOS, UndoState>,
 
         pub board: Board,
-        pub captures: EnumMap<UNIQUE_SIDES, Stack<SIDE_PIECE_COUNT, Piece>, Side>,
         pub ep: Option<Tile>,
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub side: Side,
-
-        pub undo: RingBuf<MAX_MOVES, UndoState>,
 
         pub half_cloc: usize,
         pub full_cloc: usize,
 }
 
-impl Chess {
+impl Position {
         pub fn new() -> Self {
                 Self::default()
         }
@@ -91,40 +89,6 @@ impl Chess {
                         QuietPromotion(class) => self.undo_quiet_promo(mv, class),
                         CapturePromotion(class) => self.undo_capture_promo(mv, class),
                 }
-        }
-
-        pub fn mvs(&mut self) -> MvSet {
-                let mut mvs = MvSet::default();
-                self.mvgen().generate(&mut mvs);
-                self.filter_legal(mvs)
-        }
-
-        pub fn mvs_at(&mut self, tile: Tile) -> MvSet {
-                let mvs = self.mvs();
-                let mut out = MvSet::default();
-                for &mv in &*mvs {
-                        if mv.from == tile {
-                                out.push(mv);
-                        }
-                }
-                out
-        }
-
-        fn filter_legal(&mut self, mvs: MvSet) -> MvSet {
-                let mut out = MvSet::default();
-                for &mv in &*mvs {
-                        self.make_mv(mv);
-                        if !self.in_check(!self.side) {
-                                out.push(mv);
-                        }
-                        self.un_mv(mv);
-                }
-                out
-        }
-
-        fn in_check(&self, side: Side) -> bool {
-                let king_sq = self.board.king_sq(side);
-                self.mvgen().is_attacked(!side, king_sq)
         }
 
         fn quiet_mv(&mut self, mv: Mv) {
@@ -314,16 +278,6 @@ impl Chess {
                         }
                 }
         }
-
-        fn mvgen<'r>(&'r self) -> MvGen<'r> {
-                MvGen {
-                        board: &self.board,
-                        cache: &self.mvcache,
-                        side: self.side,
-                        castle: self.castle,
-                        ep: self.ep,
-                }
-        }
 }
 
 #[cfg(test)]
@@ -332,7 +286,7 @@ mod tests {
 
         #[test]
         fn mv() {
-                let mut chess = Chess::start_pos();
+                let mut chess = Position::start_pos();
                 chess.make_mv(Mv { from: Tile::A2, to: Tile::A3, kind: Quiet });
                 assert2::assert!(chess.board.get(Tile::A2) == None);
                 assert2::assert!(chess.board.get(Tile::A3) == Some(Piece::new(White, Pawn)));
@@ -340,7 +294,7 @@ mod tests {
 
         #[test]
         fn unmv_quiet() {
-                let mut chess = Chess::start_pos();
+                let mut chess = Position::start_pos();
                 let control = chess.clone();
                 let mv = Mv { from: Tile::A2, to: Tile::A3, kind: Quiet };
                 chess.make_mv(mv);
@@ -350,7 +304,7 @@ mod tests {
 
         #[test]
         fn unmv_capture() {
-                let mut chess = Chess::start_pos();
+                let mut chess = Position::start_pos();
                 let control = chess.clone();
                 let mv = Mv { from: Tile::A2, to: Tile::B7, kind: Capture };
                 chess.make_mv(mv);

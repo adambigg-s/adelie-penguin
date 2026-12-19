@@ -9,7 +9,7 @@ pub const HFMV_START: usize = 0;
 pub const FLMV_START: usize = 1;
 
 pub const MAX_MOVES: usize = 256;
-pub const MAX_UNDOS: usize = 256;
+pub const MAX_UNDOS: usize = 128;
 
 pub const UNIQUE_CLASSES: usize = 6;
 pub const UNIQUE_SIDES: usize = 2;

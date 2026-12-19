@@ -2,6 +2,7 @@ use std::io;
 use std::io::Write;
 
 use crate::chess::*;
+use crate::engine::Engine;
 use crate::fen::*;
 use crate::moves::*;
 
@@ -24,22 +25,22 @@ impl PerftRes {
         }
 }
 
-pub fn perft(chess: &mut Chess, depth: u32) -> PerftRes {
+pub fn perft(chess: &mut Engine, depth: u32) -> PerftRes {
         if depth == 0 {
                 return PerftRes { nodes: 1, ..Default::default() };
         }
 
         let mut res = PerftRes::default();
         for &mv in &*chess.mvs() {
-                chess.make_mv(mv);
+                chess.pos.make_mv(mv);
                 res.merge(perft(chess, depth - 1));
-                chess.un_mv(mv);
+                chess.pos.un_mv(mv);
         }
 
         res
 }
 
-pub fn perft_divide<W>(chess: &mut Chess, depth: u32, mut writer: Option<&mut W>) -> anyhow::Result<PerftRes>
+pub fn perft_divide<W>(chess: &mut Engine, depth: u32, mut writer: Option<&mut W>) -> anyhow::Result<PerftRes>
 where
         W: Write,
 {
@@ -52,12 +53,12 @@ where
         mvs.sort_by_key(|mv| mv.to_string());
 
         for &mv in &mvs {
-                chess.make_mv(mv);
+                chess.pos.make_mv(mv);
                 let leaf_res = perft(chess, depth - 1);
                 res.merge(leaf_res);
-                chess.un_mv(mv);
+                chess.pos.un_mv(mv);
 
-                if let Some(ref mut wr) = writer {
+                if let Some(wr) = &mut writer {
                         writeln!(wr, "{}: {}", mv, leaf_res.nodes)?;
                 }
                 log::debug!("{}: {}", mv, leaf_res.nodes);
@@ -70,7 +71,7 @@ where
 }
 
 pub fn perft_fen(fen: &str, depth: u32) -> anyhow::Result<PerftRes> {
-        Ok(perft(&mut Chess::from_fen(fen)?, depth))
+        Ok(perft(&mut Engine::from_pos(Position::from_fen(fen)?), depth))
 }
 
 #[cfg(test)]

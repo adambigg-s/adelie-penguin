@@ -13,7 +13,7 @@ where
         fn to_fen(&self) -> anyhow::Result<String>;
 }
 
-impl FenSerializable for Chess {
+impl FenSerializable for Position {
         fn from_fen(fen: &str) -> anyhow::Result<Self> {
                 let parse_error = || anyhow::anyhow!("Error parsing fenstr: {}", fen);
 
@@ -157,31 +157,31 @@ mod tests {
 
         #[test]
         fn fen_parse_1() -> anyhow::Result<()> {
-                assert2::assert!(Chess::from_fen(FEN_TEST_1)?.to_fen()? == FEN_TEST_1);
+                assert2::assert!(Position::from_fen(FEN_TEST_1)?.to_fen()? == FEN_TEST_1);
                 Ok(())
         }
 
         #[test]
         fn fen_parse_2() -> anyhow::Result<()> {
-                assert2::assert!(Chess::from_fen(FEN_TEST_2)?.to_fen()? == FEN_TEST_2);
+                assert2::assert!(Position::from_fen(FEN_TEST_2)?.to_fen()? == FEN_TEST_2);
                 Ok(())
         }
 
         #[test]
         fn fen_parse_3() -> anyhow::Result<()> {
-                assert2::assert!(Chess::from_fen(FEN_TEST_3)?.to_fen()? == FEN_TEST_3);
+                assert2::assert!(Position::from_fen(FEN_TEST_3)?.to_fen()? == FEN_TEST_3);
                 Ok(())
         }
 
         #[test]
         fn fen_parse_4() -> anyhow::Result<()> {
-                assert2::assert!(Chess::from_fen(FEN_TEST_4)?.to_fen()? == FEN_TEST_4);
+                assert2::assert!(Position::from_fen(FEN_TEST_4)?.to_fen()? == FEN_TEST_4);
                 Ok(())
         }
 
         #[test]
         fn fen_parse_5() -> anyhow::Result<()> {
-                assert2::assert!(Chess::from_fen(FEN_TEST_5)?.to_fen()? == FEN_TEST_5);
+                assert2::assert!(Position::from_fen(FEN_TEST_5)?.to_fen()? == FEN_TEST_5);
                 Ok(())
         }
 }

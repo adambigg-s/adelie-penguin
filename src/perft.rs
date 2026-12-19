@@ -31,7 +31,7 @@ pub fn perft(chess: &mut Engine, depth: u32) -> PerftRes {
         }
 
         let mut res = PerftRes::default();
-        for &mv in &*chess.mvs() {
+        for &mv in &*chess.pos.mvs() {
                 chess.pos.make_mv(mv);
                 res.merge(perft(chess, depth - 1));
                 chess.pos.un_mv(mv);
@@ -49,7 +49,7 @@ where
         }
 
         let mut res = PerftRes::default();
-        let mut mvs = chess.mvs().into_iter().copied().collect::<Vec<Mv>>();
+        let mut mvs = chess.pos.mvs().into_iter().copied().collect::<Vec<Mv>>();
         mvs.sort_by_key(|mv| mv.to_string());
 
         for &mv in &mvs {

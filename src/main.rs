@@ -2,6 +2,7 @@
 #![deny(unused_qualifications)]
 #![feature(uint_gather_scatter_bits)]
 #![feature(try_trait_v2)]
+#![feature(adt_const_params)]
 
 pub mod board;
 pub mod chess;
@@ -15,7 +16,8 @@ pub mod moves;
 pub mod moves_impl;
 pub mod perft;
 pub mod ringbuf;
-pub mod search;
+pub mod search_scheduled;
+pub mod search_sync;
 pub mod stack;
 pub mod types;
 pub mod types_impl;

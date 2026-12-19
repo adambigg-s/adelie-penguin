@@ -1,3 +1,5 @@
+#![allow(unused)]
+
 use std::mem;
 use std::sync::mpsc;
 use std::thread;
@@ -5,6 +7,7 @@ use std::thread;
 use crate::chess::*;
 use crate::moves::*;
 
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Default, Clone, Copy)]
 pub enum SearchReq {
         #[default]
@@ -21,13 +24,13 @@ pub struct SearchResp {
 }
 
 #[derive(Debug)]
-pub struct SearchTransponder {
+pub struct STransponder {
         pub tx: mpsc::Sender<SearchReq>,
         pub rx: mpsc::Receiver<SearchResp>,
         pub handle: Option<thread::JoinHandle<()>>,
 }
 
-impl SearchTransponder {
+impl STransponder {
         pub fn startup() -> Self {
                 let (stx, srx) = mpsc::channel();
                 let (rtx, rrx) = mpsc::channel();
@@ -56,13 +59,5 @@ pub struct Search {
 }
 
 impl Search {
-        fn run(&mut self) {
-                loop {
-                        if let Ok(m) = self.rx.recv()
-                                && matches!(m, SearchReq::Shutdown)
-                        {
-                                break;
-                        }
-                }
-        }
+        fn run(&mut self) {}
 }

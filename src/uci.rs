@@ -10,7 +10,7 @@ use crate::engine::*;
 use crate::fen::*;
 use crate::moves::*;
 use crate::perft::*;
-use crate::search::*;
+use crate::search_sync::Search;
 use crate::*;
 
 /// https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html
@@ -23,7 +23,7 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
         let mut writer = io::BufWriter::new(io::stdout().lock());
         let mut buf = String::new();
         let mut chess = Engine::start_pos();
-        chess.attach_transponder(SearchTransponder::startup());
+        // chess.attach_transponder(SearchTransponder::startup());
 
         loop {
                 buf.clear();
@@ -42,7 +42,7 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
                 }
         }
 
-        chess.clear_transponder()?;
+        // chess.clear_transponder()?;
 
         Ok(())
 }
@@ -54,11 +54,6 @@ where
         let len = toks.len();
         for _ in 0..1 {
                 match toks[0] {
-                        "search" => {
-                                if let Some(ts) = &mut chess.transponder {
-                                        ts.tx.send(SearchReq::Begin { position: chess.pos })?;
-                                }
-                        }
                         "quit" | "exit" | "q" => {
                                 write(w, "Quit")?;
                                 return Ok(true);
@@ -108,11 +103,18 @@ where
                                                 perft_divide(chess, depth, Some(w))?;
                                         }
                                         _ => {
-                                                let moves = chess.mvs();
-                                                let i = rand::random_range(0..moves.len());
-                                                write(w, &format!("bestmove {}", moves[i]))?;
+                                                if let Some(bestmove) =
+                                                        (Search { pos: chess.pos, depth: 5 }.go())
+                                                {
+                                                        write(w, &format!("bestmove {}", bestmove))?;
+                                                } else {
+                                                        write(w, "No moves found - checkmate")?;
+                                                }
                                         }
                                 }
+                        }
+                        "stop" => {
+                                return Ok(true);
                         }
                         "display" | "d" | "ls" => {
                                 println!("{}", chess.pos);
@@ -131,7 +133,6 @@ where
                                         chess.pos.make_mv(mv);
                                 }
                         }
-                        "" => {}
                         _ => {
                                 write(w, &format!("Unrecognized command: {:?}", toks))?;
                         }

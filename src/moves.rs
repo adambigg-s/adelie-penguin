@@ -32,6 +32,13 @@ pub struct MvSet {
         pub inner: Stack<MAX_MOVES, Mv>,
 }
 
+pub static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::uninit();
+
+#[allow(static_mut_refs)]
+pub fn mvcache() -> &'static MvCache {
+        unsafe { MVCACHE.assume_init_ref() }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MvCache {
         pub rook: [Bitboard; 64],
@@ -44,8 +51,6 @@ pub struct MvCache {
 
         pub bnb: [[Bitboard; 64]; 64],
 }
-
-pub static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::uninit();
 
 impl Default for MvCache {
         fn default() -> Self {

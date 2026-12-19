@@ -1,16 +1,17 @@
 use std::mem;
+use std::sync;
+use std::sync::atomic;
 
 use crate::chess::*;
 use crate::moves::*;
-use crate::search::SearchTransponder;
-use crate::types::Side;
-use crate::types::Tile;
+use crate::search_scheduled::*;
 
 #[derive(Debug, Default)]
 pub struct Engine {
-        pub precomp: MvCache,
         pub pos: Position,
-        pub transponder: Option<SearchTransponder>,
+        pub transponder: Option<STransponder>,
+        pub shared: sync::Arc<atomic::AtomicBool>,
+        pub __precomp: MvCache,
         /* pub tt: TTable, */
 }
 
@@ -27,24 +28,7 @@ impl Engine {
                 Self { pos, ..Default::default() }
         }
 
-        pub fn mvs(&mut self) -> MvSet {
-                let mut mvs = MvSet::default();
-                self.mvgen().generate(&mut mvs);
-                self.filter_legal(mvs)
-        }
-
-        pub fn mvs_at(&mut self, tile: Tile) -> MvSet {
-                let mvs = self.mvs();
-                let mut out = MvSet::default();
-                for &mv in &*mvs {
-                        if mv.from == tile {
-                                out.push(mv);
-                        }
-                }
-                out
-        }
-
-        pub fn attach_transponder(&mut self, ts: SearchTransponder) {
+        pub fn attach_transponder(&mut self, ts: STransponder) {
                 self.transponder = Some(ts);
         }
 
@@ -54,32 +38,5 @@ impl Engine {
                 }
                 self.transponder = None;
                 Ok(())
-        }
-
-        fn filter_legal(&mut self, mvs: MvSet) -> MvSet {
-                let mut out = MvSet::default();
-                for &mv in &*mvs {
-                        self.pos.make_mv(mv);
-                        if !self.in_check(!self.pos.side) {
-                                out.push(mv);
-                        }
-                        self.pos.un_mv(mv);
-                }
-                out
-        }
-
-        fn in_check(&self, side: Side) -> bool {
-                let king_sq = self.pos.board.king_sq(side);
-                self.mvgen().is_attacked(!side, king_sq)
-        }
-
-        fn mvgen<'r>(&'r self) -> MvGen<'r> {
-                MvGen {
-                        cache: &self.precomp,
-                        board: &self.pos.board,
-                        side: self.pos.side,
-                        castle: self.pos.castle,
-                        ep: self.pos.ep,
-                }
         }
 }

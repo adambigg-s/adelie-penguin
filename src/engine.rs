@@ -1,10 +1,12 @@
 use std::mem;
 use std::sync;
 use std::sync::atomic;
+use std::sync::mpsc;
 
 use crate::chess::*;
 use crate::moves::*;
 use crate::search_scheduled::*;
+use crate::uci::UciArg;
 
 #[derive(Debug, Default)]
 pub struct Engine {
@@ -12,6 +14,7 @@ pub struct Engine {
         pub transponder: Option<STransponder>,
         pub shared: sync::Arc<atomic::AtomicBool>,
         pub __precomp: MvCache,
+        pub tx: Option<mpsc::Sender<UciArg>>,
         /* pub tt: TTable, */
 }
 

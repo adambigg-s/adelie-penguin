@@ -2,6 +2,9 @@ use std::fs;
 use std::io;
 use std::io::BufRead;
 use std::io::Write;
+use std::sync;
+use std::sync::atomic;
+use std::sync::mpsc;
 use std::thread;
 use std::time;
 
@@ -10,8 +13,18 @@ use crate::engine::*;
 use crate::fen::*;
 use crate::moves::*;
 use crate::perft::*;
-use crate::search_sync::Search;
+use crate::search_sync::*;
+use crate::types::rc;
 use crate::*;
+
+pub struct Response {
+        bestmove: Option<Mv>,
+}
+
+pub enum UciArg {
+        External(String),
+        Internal(Response),
+}
 
 /// https://official-stockfish.github.io/docs/stockfish-wiki/UCI-Protocol-and-Stockfish-Commands.html
 pub fn uci(args: Args) -> anyhow::Result<()> {
@@ -19,32 +32,73 @@ pub fn uci(args: Args) -> anyhow::Result<()> {
         log::warn!("     UCI LOOP     ");
         log::warn!("+================+");
 
-        let mut reader = io::BufReader::new(io::stdin().lock());
-        let mut writer = io::BufWriter::new(io::stdout().lock());
-        let mut buf = String::new();
+        // let mut reader = io::BufReader::new(io::stdin());
+        let mut writer = io::BufWriter::new(io::stdout());
         let mut chess = Engine::start_pos();
-        // chess.attach_transponder(SearchTransponder::startup());
+
+        let (tx, rx) = mpsc::channel();
+        chess.tx = Some(tx.clone());
+
+        spawn_stdin(mpsc::Sender::clone(&tx));
+        // let search_listener = spawn_search(mpsc::Sender::clone(&arg_send));
 
         loop {
-                buf.clear();
                 writer.flush()?;
-                reader.read_line(&mut buf)?;
-                thread::sleep(time::Duration::from_millis(args.uci_delay));
+                // reader.read_line(&mut buf)?;
+                // thread::sleep(time::Duration::from_millis(args.uci_delay));
 
-                let toks = buf.split_whitespace().collect::<Vec<&str>>();
-                if toks.is_empty() {
-                        continue;
-                }
+                // let toks = buf.split_whitespace().collect::<Vec<&str>>();
+                let resp = rx.recv()?;
+                match resp {
+                        UciArg::External(line) => {
+                                let toks = line.split_whitespace().collect::<Vec<&str>>();
+                                if toks.is_empty() {
+                                        continue;
+                                }
 
-                log::info!("UCI RECV: {} - {:?}", toks[0], &toks[1..(args.log_len as usize).min(toks.len())]);
-                if handle_uci_cmd(toks, &mut chess, &mut writer)? {
-                        break;
+                                log::info!(
+                                        "UCI RECV: {} - {:?}",
+                                        toks[0],
+                                        &toks[1..(args.log_len as usize).min(toks.len())]
+                                );
+                                if handle_uci_cmd(toks, &mut chess, &mut writer)? {
+                                        break;
+                                }
+                        }
+                        UciArg::Internal(response) => {
+                                if let Some(mv) = response.bestmove {
+                                        write(&mut writer, &format!("bestmove {}", mv))?;
+                                }
+                        }
                 }
         }
 
-        // chess.clear_transponder()?;
-
         Ok(())
+}
+
+fn spawn_stdin(tx: mpsc::Sender<UciArg>) -> thread::JoinHandle<Result<(), anyhow::Error>> {
+        thread::spawn(move || -> anyhow::Result<()> {
+                let mut reader = io::BufReader::new(io::stdin());
+                let mut buf = String::new();
+                loop {
+                        buf.clear();
+                        let len = reader.read_line(&mut buf)?;
+                        if len == 0 {
+                                break;
+                        }
+                        tx.send(UciArg::External(buf.to_owned()))?;
+                }
+                Ok(())
+        })
+}
+
+fn spawn_search(tx: mpsc::Sender<UciArg>, pos: Position) -> thread::JoinHandle<Result<(), anyhow::Error>> {
+        thread::spawn(move || -> anyhow::Result<()> {
+                let res = Search { pos, depth: 4 }.go();
+                tx.send(UciArg::Internal(Response { bestmove: res }))?;
+                println!("searhcing thread got spawned");
+                Ok(())
+        })
 }
 
 fn handle_uci_cmd<W>(toks: Vec<&str>, chess: &mut Engine, w: &mut W) -> anyhow::Result<bool>
@@ -103,19 +157,24 @@ where
                                                 perft_divide(chess, depth, Some(w))?;
                                         }
                                         _ => {
-                                                if let Some(bestmove) =
-                                                        (Search { pos: chess.pos, depth: 5 }.go())
-                                                {
-                                                        write(w, &format!("bestmove {}", bestmove))?;
-                                                } else {
-                                                        write(w, "No moves found - checkmate")?;
-                                                }
+                                                // if let Some(bestmove) =
+                                                //         (Search { pos: chess.pos, depth: 5 }.go())
+                                                // {
+                                                //         write(w, &format!("bestmove {}", bestmove))?;
+                                                // } else {
+                                                //         write(w, "No moves found - checkmate")?;
+                                                // }
+
+                                                spawn_search(chess.tx.as_ref().unwrap().clone(), chess.pos);
+
+                                                // let mvs = chess.pos.mvs();
+                                                // let idx = rand::random_range(0..mvs.len());
+                                                // let bestmove = mvs[idx];
+                                                // write(w, &format!("bestmove {}", bestmove))?;
                                         }
                                 }
                         }
-                        "stop" => {
-                                return Ok(true);
-                        }
+                        "stop" => {}
                         "display" | "d" | "ls" => {
                                 println!("{}", chess.pos);
                         }
@@ -131,6 +190,15 @@ where
                                 for mv in &toks[1..] {
                                         let mv = Mv::infer_kind(&chess.pos, mv)?;
                                         chess.pos.make_mv(mv);
+                                }
+                        }
+                        "movecount" | "mvcount" | "mc" => {
+                                for i in 0..8 {
+                                        for j in 0..8 {
+                                                let mc = chess.pos.mvs_at(rc(i, j)).len();
+                                                print!("{} ", mc);
+                                        }
+                                        println!();
                                 }
                         }
                         _ => {

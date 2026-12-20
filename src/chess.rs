@@ -320,6 +320,7 @@ impl Position {
                         side: self.side,
                         castle: self.castle,
                         ep: self.ep,
+                        masks: Default::default(),
                 }
         }
 }

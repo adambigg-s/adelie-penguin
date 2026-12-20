@@ -32,7 +32,7 @@ pub struct MvSet {
         pub inner: Stack<MAX_MOVES, Mv>,
 }
 
-pub static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::uninit();
+static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::zeroed();
 
 #[allow(static_mut_refs)]
 pub fn mvcache() -> &'static MvCache {
@@ -298,6 +298,13 @@ fn king_attack() -> [Bitboard; 64] {
         king
 }
 
+// https://peterellisjones.com/posts/generating-legal-chess-moves-efficiently/
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum CheckBoard {
+        OppAttack,
+        Pinned,
+}
+
 #[derive(Debug)]
 pub struct MvGen<'r> {
         pub cache: &'r MvCache,
@@ -305,6 +312,8 @@ pub struct MvGen<'r> {
         pub side: Side,
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub ep: Option<Tile>,
+
+        pub masks: EnumMap<2, Bitboard, CheckBoard>,
 }
 
 impl<'r> MvGen<'r> {

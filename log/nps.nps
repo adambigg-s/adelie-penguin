@@ -1,0 +1,42 @@
+=====    NPS BENCHMARK    =====
+2026-12-20 12:40:15 - .\target\release\chessbot.exe
+Total nodes: 304,018,862
+Total time: 21.925
+NPS score: 13,866,489
+
+=====    NPS BENCHMARK    =====
+2026-12-20 13:04:46 - .\target\release\chessbot.exe
+Total nodes: 304,018,862
+Total time: 22.479
+NPS score: 13,524,608
+
+=====    NPS BENCHMARK    =====
+2026-12-20 17:42:45 - .\target\release\chessbot.exe
+Total nodes: 304,018,862
+Total time: 22.783
+NPS score: 13,344,263
+
+=====    NPS BENCHMARK    =====
+2026-12-20 17:55:55 - .\res\benchmark\binaries\stockfish\stockfish-windows-x86-64-universal.exe
+Total nodes: 6,978,073
+Total time: 4.062
+NPS score: 1,717,705
+
+=====    NPS BENCHMARK    =====
+2026-12-20 17:56:11 - .\res\benchmark\binaries\stockfish\stockfish-windows-x86-64-universal.exe
+Total nodes: 304,018,862
+Total time: 3.296
+NPS score: 92,247,476
+
+=====    NPS BENCHMARK    =====
+2026-12-20 17:57:22 - .\target\release\chessbot.exe
+Total nodes: 11,397,761,133
+Total time: 866.678
+NPS score: 13,151,091
+
+=====    NPS BENCHMARK    =====
+2026-12-20 17:57:44 - .\res\benchmark\binaries\stockfish\stockfish-windows-x86-64-universal.exe
+Total nodes: 11,397,761,133
+Total time: 87.595
+NPS score: 130,118,299
+

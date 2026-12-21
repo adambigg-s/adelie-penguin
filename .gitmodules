@@ -4,3 +4,6 @@
 [submodule "res/benchmark/Stockfish"]
 	path = res/benchmark/Stockfish
 	url = https://github.com/official-stockfish/Stockfish.git
+[submodule "res/benchmark/Reckless"]
+	path = res/benchmark/Reckless
+	url = https://github.com/codedeliveryservice/Reckless.git

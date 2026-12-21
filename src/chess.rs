@@ -42,7 +42,8 @@ impl Position {
 
         pub fn mvs(&mut self) -> MvSet {
                 let mut mvs = MvSet::default();
-                self.mvgen().generate(&mut mvs);
+                let mut mvgen = self.mvgen();
+                mvgen.generate(&mut mvs);
                 self.filter_legal(mvs)
         }
 
@@ -315,7 +316,7 @@ impl Position {
 
         fn mvgen<'r>(&'r self) -> MvGen<'r> {
                 MvGen {
-                        cache: mvcache(),
+                        cache: stm_mvcache(),
                         board: &self.board,
                         side: self.side,
                         castle: self.castle,

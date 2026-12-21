@@ -13,5 +13,8 @@ pub const MAX_UNDOS: usize = 128;
 
 pub const UNIQUE_CLASSES: usize = 6;
 pub const UNIQUE_SIDES: usize = 2;
+pub const UNIQUE_CASTLES: usize = 4;
 
 pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+pub const ZOBRIST_SEED: u64 = 67;

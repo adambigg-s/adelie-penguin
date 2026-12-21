@@ -35,7 +35,7 @@ pub struct MvSet {
 static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::zeroed();
 
 #[allow(static_mut_refs)]
-pub fn mvcache() -> &'static MvCache {
+pub fn stm_mvcache() -> &'static MvCache {
         unsafe { MVCACHE.assume_init_ref() }
 }
 
@@ -52,33 +52,29 @@ pub struct MvCache {
         pub bnb: [[Bitboard; 64]; 64],
 }
 
-impl Default for MvCache {
+impl Default for &'static MvCache {
         fn default() -> Self {
-                Self::generate()
+                MvCache::generate();
+                stm_mvcache()
         }
 }
 
 impl MvCache {
-        pub fn generate() -> Self {
+        pub fn generate() {
                 let start = time::Instant::now();
 
-                let rook = rook_attack();
-                let bishop = bisohp_attack();
-                let knight = knight_attack();
-                let king = king_attack();
-                let bpawn = bpawn_attack();
-                let wpawn = wpawn_attack();
-                let castle_mask = castle_mask();
-
-                let bnb = bnb_boards();
+                unsafe {
+                        MVCACHE.assume_init_mut().rook = rook_attack();
+                        MVCACHE.assume_init_mut().bishop = bisohp_attack();
+                        MVCACHE.assume_init_mut().knight = knight_attack();
+                        MVCACHE.assume_init_mut().king = king_attack();
+                        MVCACHE.assume_init_mut().bpawn = bpawn_attack();
+                        MVCACHE.assume_init_mut().wpawn = wpawn_attack();
+                        MVCACHE.assume_init_mut().castle_mask = castle_mask();
+                        MVCACHE.assume_init_mut().bnb = bnb_boards();
+                }
 
                 log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
-
-                let out = Self { rook, bishop, knight, king, wpawn, bpawn, castle_mask, bnb };
-                unsafe {
-                        MVCACHE = mem::MaybeUninit::new(out);
-                }
-                out
         }
 
         pub fn attacks(&self, p: Piece, t: Tile) -> Bitboard {
@@ -300,10 +296,18 @@ fn king_attack() -> [Bitboard; 64] {
 
 // https://peterellisjones.com/posts/generating-legal-chess-moves-efficiently/
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum CheckBoard {
+pub enum CheckMask {
         OppAttack,
         Pinned,
 }
+
+impl From<CheckMask> for usize {
+        fn from(value: CheckMask) -> Self {
+                value as usize
+        }
+}
+
+pub use CheckMask::*;
 
 #[derive(Debug)]
 pub struct MvGen<'r> {
@@ -313,12 +317,13 @@ pub struct MvGen<'r> {
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub ep: Option<Tile>,
 
-        pub masks: EnumMap<2, Bitboard, CheckBoard>,
+        pub masks: EnumMap<2, Bitboard, CheckMask>,
 }
 
 impl<'r> MvGen<'r> {
-        pub fn generate(&self, mvset: &mut MvSet) {
+        pub fn generate(&mut self, mvset: &mut MvSet) {
                 let s = self.side;
+                self.fill_masks();
                 for c in CLASSES {
                         let ps = self.board.bb(s, c);
                         let p = Piece::new(s, c);
@@ -448,6 +453,16 @@ impl<'r> MvGen<'r> {
                 ts
         }
 
+        fn blockers_ignore(&self, mut bb: Bitboard, t: Tile, i: Bitboard) -> Bitboard {
+                let mut ts = bb;
+                bb &= self.board.occupancy() & !i;
+                while bb > 0 {
+                        let b = bb.pop_end();
+                        ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
+                }
+                ts
+        }
+
         fn pawn_attacks(&self, f: Tile, p: Piece) -> Bitboard {
                 match p.side {
                         Black => {
@@ -540,21 +555,72 @@ impl<'r> MvGen<'r> {
                         }
                 }
         }
+
+        fn fill_masks(&mut self) {
+                self.masks[OppAttack] = self.opponent_attacks();
+                self.masks[Pinned] = self.pinned_pieces();
+        }
+
+        fn opponent_attacks(&self) -> Bitboard {
+                let s = !self.side;
+                let mut out = Bitboard::NULL;
+
+                for c in CLASSES {
+                        let mut ps = self.board.bb(s, c);
+                        while ps > 0 {
+                                let f = ps.pop_end();
+                                let p = Piece::new(s, c);
+                                let a = match c {
+                                        Pawn => self.pawn_attacks(f, p),
+                                        Knight | King => self.cache.attacks(p, f),
+                                        Bishop | Rook | Queen => {
+                                                let a = self.cache.attacks(p, f);
+                                                let k = self.board.class[King] & self.board.side[!s];
+                                                self.blockers_ignore(a, f, k)
+                                        }
+                                };
+                                out |= a;
+                        }
+                }
+
+                out
+        }
+
+        fn pinned_pieces(&self) -> Bitboard {
+                Bitboard::NULL
+        }
 }
 
 #[cfg(test)]
 mod tests {
-        use std::hint;
         use std::time;
 
         use super::*;
         use crate::bb;
+        use crate::chess::*;
+
+        type T = Tile;
+
+        fn from_board(board: Board, side: Side) -> Position {
+                Position { board, side, ..Default::default() }
+        }
+
+        fn get_mvgen<'r>(chess: &'r Position) -> MvGen<'r> {
+                MvCache::generate();
+                MvGen {
+                        cache: stm_mvcache(),
+                        board: &chess.board,
+                        side: chess.side,
+                        castle: chess.castle,
+                        ep: chess.ep,
+                        masks: Default::default(),
+                }
+        }
 
         #[test]
         fn mvcache_is_quick() {
                 let start = time::Instant::now();
-                let mvs = MvCache::generate();
-                hint::black_box(&mvs);
+                MvCache::generate();
                 assert2::assert!(start.elapsed().as_millis() < 25);
         }
 
@@ -692,5 +758,41 @@ mod tests {
                                 1 0 0 0 0 0 0 0
                                 )
                 );
+        }
+
+        #[test]
+        fn opp_attacks_base() {
+                let mut board = Board::default();
+                board.put(Piece::new(Black, Rook), T::A1);
+
+                let chess = &from_board(board, White);
+                let a = get_mvgen(chess).opponent_attacks();
+
+                assert2::assert!(
+                        [T::A2, T::A3, T::A4, T::A5, T::A6, T::A7, T::A8,].iter().all(|&tile| a & tile > 0)
+                );
+                assert2::assert!(
+                        [T::B1, T::C1, T::D1, T::E1, T::F1, T::G1, T::H1].iter().all(|&tile| a & tile > 0)
+                );
+                assert2::assert!([T::H8, T::H7, T::G8].iter().all(|&tile| a & tile == 0));
+        }
+
+        #[test]
+        fn opp_attacks_ignore_king() {
+                let mut board = Board::default();
+                board.put(Piece::new(Black, Rook), T::A1);
+                board.put(Piece::new(White, King), T::A4);
+                board.put(Piece::new(White, King), T::D1);
+
+                let chess = &from_board(board, White);
+                let a = get_mvgen(chess).opponent_attacks();
+
+                assert2::assert!(
+                        [T::A2, T::A3, T::A4, T::A5, T::A6, T::A7, T::A8,].iter().all(|&tile| a & tile > 0)
+                );
+                assert2::assert!(
+                        [T::B1, T::C1, T::D1, T::E1, T::F1, T::G1, T::H1,].iter().all(|&tile| a & tile > 0)
+                );
+                assert2::assert!([T::H8, T::H7, T::G8].iter().all(|&tile| a & tile == 0));
         }
 }

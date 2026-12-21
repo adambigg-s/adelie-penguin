@@ -2,6 +2,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime
 
 perft_bank = [
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
@@ -22,6 +23,8 @@ def main():
     total_time = 0.0
     for fen in perft_bank:
         commands = f"position fen {fen}\ngo perft {perft_depth}\nquit\n"
+        if "reckless" in binary_path:
+            commands = f"position fen {fen}\nperft {perft_depth}\nquit\n"
 
         start = time.perf_counter()
         proc = subprocess.run(
@@ -38,6 +41,13 @@ def main():
     print(f"Total nodes: {total_nodes:,}")
     print(f"Total time: {total_time:.3f}")
     print(f"NPS score: {nps:,.0f}")
+
+    with open("./log/nps.nps", "a") as fl:
+        fl.write("=====    NPS BENCHMARK    =====\n")
+        fl.write(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - {binary_path}\n")
+        fl.write(f"Total nodes: {total_nodes:,}\n")
+        fl.write(f"Total time: {total_time:.3f}\n")
+        fl.write(f"NPS score: {nps:,.0f}\n\n")
 
 
 def extract_nodes(output: str) -> int:

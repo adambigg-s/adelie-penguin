@@ -3,6 +3,7 @@
 #![feature(uint_gather_scatter_bits)]
 #![feature(try_trait_v2)]
 #![feature(adt_const_params)]
+#![allow(static_mut_refs)]
 
 pub mod board;
 pub mod chess;
@@ -12,12 +13,12 @@ pub mod engine;
 pub mod enummap;
 pub mod eval;
 pub mod fen;
+pub mod hash;
 pub mod moves;
 pub mod moves_impl;
 pub mod perft;
 pub mod ringbuf;
-pub mod search_scheduled;
-pub mod search_sync;
+pub mod search;
 pub mod stack;
 pub mod types;
 pub mod types_impl;

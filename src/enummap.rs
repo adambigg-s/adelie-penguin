@@ -1,6 +1,7 @@
 use std::marker;
 use std::ops;
 
+#[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EnumMap<const N: usize, T, I>(([T; N], marker::PhantomData<I>));
 

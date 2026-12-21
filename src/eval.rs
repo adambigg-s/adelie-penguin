@@ -9,46 +9,49 @@ pub struct Eval<'r> {
 
 impl<'r> Eval<'r> {
         pub fn eval(&self) -> i32 {
-                let mut eval = 0;
+                let mut score = 0;
                 let mut bb = self.pos.board.occupancy();
+
                 while bb > 0 {
                         let t = bb.pop_end();
                         let Some(p) = self.pos.board.pieces[t.as_offset()] else {
                                 unreachable!("The occ bitboard is synced with pieces board");
                         };
+
                         let wt = self.wt(p);
                         let pen = self.pen(p) * self.dist(t);
                         let total = wt - pen;
+
                         match p.side {
-                                Black => eval -= total,
-                                White => eval += total,
+                                Black => score -= total,
+                                White => score += total,
                         };
                 }
 
                 match self.side {
-                        Black => -eval,
-                        White => eval,
+                        Black => -score,
+                        White => score,
                 }
         }
 
         fn wt(&self, p: Piece) -> i32 {
                 match p.class {
-                        Pawn => 100,
-                        Knight => 200,
-                        Bishop => 300,
-                        Rook => 350,
-                        Queen => 900,
-                        King => 2000,
+                        Pawn => 1000,
+                        Knight => 2000,
+                        Bishop => 3000,
+                        Rook => 3500,
+                        Queen => 9000,
+                        King => 0,
                 }
         }
 
         fn pen(&self, p: Piece) -> i32 {
                 match p.class {
-                        Pawn => 0,
-                        Knight => 8,
-                        Bishop => 10,
-                        Rook => 12,
-                        Queen => 16,
+                        Pawn => 10,
+                        Knight => 60,
+                        Bishop => 40,
+                        Rook => 20,
+                        Queen => 40,
                         King => 0,
                 }
         }

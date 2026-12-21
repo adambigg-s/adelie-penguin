@@ -73,6 +73,13 @@ impl Mv {
                         base.kind = EnPassant;
                 }
 
+                if let Some(king) = f
+                        && king.class == King
+                        && base.to.col().abs_diff(base.from.col()) == 2
+                {
+                        base.kind = Castle;
+                }
+
                 if str.len() > 4 {
                         let promo = str
                                 .as_bytes()
@@ -84,13 +91,6 @@ impl Mv {
                                 Capture => base.kind = CapturePromotion(class),
                                 _ => base.kind = QuietPromotion(class),
                         }
-                }
-
-                if let Some(king) = f
-                        && king.class == King
-                        && base.to.col().abs_diff(base.from.col()) == 2
-                {
-                        base.kind = Castle;
                 }
 
                 Ok(base)
@@ -141,7 +141,8 @@ mod tests {
 
         #[test]
         fn infer_en_passant() -> anyhow::Result<()> {
-                let chess = Position::from_fen("rnbqkbnr/1pppp1pp/p7/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3")?;
+                let chess =
+                        Position::from_fen("rnbqkbnr/1pppp1pp/p7/4Pp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3")?;
                 let str = "e5f6";
                 assert2::assert!(
                         Mv::infer_kind(&chess, str)? == Mv { from: Tile::E5, to: Tile::F6, kind: EnPassant }

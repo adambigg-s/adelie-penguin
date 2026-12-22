@@ -34,7 +34,6 @@ pub struct MvSet {
 
 static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::zeroed();
 
-#[allow(static_mut_refs)]
 pub fn stm_mvcache() -> &'static MvCache {
         unsafe { MVCACHE.assume_init_ref() }
 }
@@ -338,6 +337,25 @@ impl<'r> MvGen<'r> {
 
         pub fn is_attacked(&self, s: Side, t: Tile) -> bool {
                 for c in CLASSES {
+                        let p = Piece::new(!s, c);
+                        let a = match c {
+                                Pawn => self.pawn_attacks(t, p),
+                                Knight | King => self.cache.attacks(p, t),
+                                Bishop | Rook | Queen => {
+                                        let a = self.cache.attacks(p, t);
+                                        self.blockers(a, t)
+                                }
+                        };
+
+                        if a & self.board.bb(s, c) > 0 {
+                                return true;
+                        }
+                }
+                false
+        }
+
+        pub fn is_attacked_minus_king(&self, s: Side, t: Tile) -> bool {
+                for c in CLASSES_NONKING {
                         let p = Piece::new(!s, c);
                         let a = match c {
                                 Pawn => self.pawn_attacks(t, p),

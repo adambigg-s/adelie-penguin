@@ -1,19 +1,43 @@
+use std::sync;
 use std::sync::atomic;
-use std::sync::{self};
 use std::time;
 
 use crate::chess::*;
-use crate::eval::Eval;
-use crate::moves::Mv;
+use crate::engine::*;
+use crate::eval::*;
+use crate::moves::*;
 
 pub const INF: i32 = 1e9 as i32;
+
+#[repr(u8)]
+#[enumflags2::bitflags]
+#[allow(unused_qualifications)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum SearchFlags {
+        Check,
+        Checkmate,
+        Stalemate,
+}
+
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct Response {
+        pub bestmove: Option<Mv>,
+        pub flags: enumflags2::BitFlags<SearchFlags>,
+}
+
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct SearchParams {
+        pub max_depth: u32,
+        pub min_depth: u32,
+        pub max_time: u128,
+        pub min_time: u128,
+}
 
 #[derive(Debug, Default, Clone)]
 pub struct Search {
         pub pos: Position,
-        pub depth: u32,
-        pub time_limit: u128,
-        pub stop: sync::Arc<atomic::AtomicBool>,
+        pub params: SearchParams,
+        pub shared: sync::Arc<Shared>,
 }
 
 impl Search {
@@ -22,7 +46,7 @@ impl Search {
                 let mut alpha = -INF;
                 let start = time::Instant::now();
 
-                for depth in 1..=self.depth {
+                for depth in 1..=self.params.max_depth {
                         for &mv in &*self.pos.mvs() {
                                 self.pos.make_mv(mv);
                                 let eval = -self.minimax(depth, -INF, -alpha);
@@ -33,10 +57,10 @@ impl Search {
                                         best = Some(mv);
                                 }
 
-                                if self.stop.load(atomic::Ordering::Relaxed) {
+                                if self.shared.stop.load(atomic::Ordering::Relaxed) {
                                         break;
                                 }
-                                if start.elapsed().as_millis() > self.time_limit {
+                                if start.elapsed().as_millis() > self.params.max_time {
                                         break;
                                 }
                         }

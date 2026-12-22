@@ -28,19 +28,21 @@ use std::env;
 
 use clap::Parser;
 
-#[derive(Debug, Clone, clap::Parser)]
+use crate::consts::*;
+
+#[derive(Debug, Default, Clone, clap::Parser)]
 #[command(version, about)]
 pub struct Args {
         #[arg(short, long, default_value = "uci")]
         pub cmd: String,
-        #[arg(long, default_value_t)]
+        #[arg(long, default_value_t = 6)]
         pub max_depth: u32,
         #[arg(long, default_value_t)]
         pub min_depth: u32,
-        #[arg(long, default_value_t)]
-        pub max_time: f32,
-        #[arg(long, default_value_t)]
-        pub min_time: f32,
+        #[arg(long, default_value_t = 5 * MICROPSEC)]
+        pub max_time: u128,
+        #[arg(long, default_value_t = 1 * MICROPSEC)]
+        pub min_time: u128,
         #[arg(long, default_value_t = 5)]
         pub uci_delay: u64,
         #[arg(long, default_value_t = 10)]

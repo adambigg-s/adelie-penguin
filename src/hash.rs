@@ -15,6 +15,7 @@ pub fn stm_zobrist() -> &'static Zobrist {
         unsafe { ZOBRIST.assume_init_ref() }
 }
 
+// https://en.wikipedia.org/wiki/Zobrist_hashing
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Zobrist {
         pub pieces: EnumMap<UNIQUE_SIDES, [EnumMap<UNIQUE_CLASSES, u64, Class>; 64], Side>,

@@ -123,7 +123,7 @@ impl Position {
 
         fn in_check(&self, side: Side) -> bool {
                 let king_sq = self.board.king_sq(side);
-                self.mvgen().is_attacked(!side, king_sq)
+                self.mvgen().is_attacked_minus_king(!side, king_sq)
         }
 
         fn quiet_mv(&mut self, mv: Mv) {

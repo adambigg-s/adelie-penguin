@@ -90,6 +90,7 @@ pub enum Class {
 pub use Class::*;
 
 pub const CLASSES: [Class; 6] = [Pawn, Knight, Bishop, Rook, Queen, King];
+pub const CLASSES_NONKING: [Class; 5] = [Pawn, Knight, Bishop, Rook, Queen];
 pub const CLASSES_NONPAWN: [Class; 5] = [Knight, Bishop, Rook, Queen, King];
 pub const CLASSES_PROMO: [Class; 4] = [Knight, Bishop, Rook, Queen];
 

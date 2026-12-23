@@ -44,6 +44,12 @@ impl fmt::Display for Mv {
         }
 }
 
+impl From<CheckMask> for usize {
+        fn from(value: CheckMask) -> Self {
+                value as usize
+        }
+}
+
 impl FromStr for Mv {
         type Err = anyhow::Error;
 

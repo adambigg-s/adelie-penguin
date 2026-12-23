@@ -49,6 +49,9 @@ pub struct MvCache {
         pub castle_mask: EnumMap<4, Bitboard, CanCastle>,
 
         pub bnb: [[Bitboard; 64]; 64],
+
+        pub btwn: [[Bitboard; 64]; 64],
+        pub thrgh: [[Bitboard; 64]; 64],
 }
 
 impl Default for &'static MvCache {
@@ -71,6 +74,8 @@ impl MvCache {
                         MVCACHE.assume_init_mut().wpawn = wpawn_attack();
                         MVCACHE.assume_init_mut().castle_mask = castle_mask();
                         MVCACHE.assume_init_mut().bnb = bnb_boards();
+                        MVCACHE.assume_init_mut().btwn = btwn_boards();
+                        MVCACHE.assume_init_mut().thrgh = thrgh_boards();
                 }
 
                 log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
@@ -154,6 +159,41 @@ fn bnb_boards() -> [[Bitboard; 64]; 64] {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::NW);
                                 }
                         }
+                }
+        }
+        out
+}
+
+fn btwn_boards() -> [[Bitboard; 64]; 64] {
+        let mut out = [[Bitboard::NULL; 64]; 64];
+        for i in 0..64 {
+                let o = Tile::idx(i);
+                for j in 0..64 {
+                        let d = Tile::idx(j);
+                        out[i as usize][j as usize] = o.cast(d);
+                }
+        }
+        out
+}
+
+fn thrgh_boards() -> [[Bitboard; 64]; 64] {
+        let mut out = [[Bitboard::NULL; 64]; 64];
+        for i in 0..64 {
+                let o = Tile::idx(i);
+                let (ro, co) = o.row_col();
+                for j in 0..64 {
+                        let d = Tile::idx(j);
+
+                        if o == d {
+                                continue;
+                        }
+
+                        let Some(dir) = o.dir(d) else {
+                                continue;
+                        };
+
+                        out[i as usize][j as usize] =
+                                shift_off_board(co, ro, dir) | shift_off_board(co, ro, -dir) | o;
                 }
         }
         out
@@ -296,14 +336,9 @@ fn king_attack() -> [Bitboard; 64] {
 // https://peterellisjones.com/posts/generating-legal-chess-moves-efficiently/
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum CheckMask {
-        OppAttack,
+        Attack,
         Pinned,
-}
-
-impl From<CheckMask> for usize {
-        fn from(value: CheckMask) -> Self {
-                value as usize
-        }
+        Check,
 }
 
 pub use CheckMask::*;
@@ -316,7 +351,7 @@ pub struct MvGen<'r> {
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub ep: Option<Tile>,
 
-        pub masks: EnumMap<2, Bitboard, CheckMask>,
+        pub masks: EnumMap<3, Bitboard, CheckMask>,
 }
 
 impl<'r> MvGen<'r> {
@@ -354,6 +389,10 @@ impl<'r> MvGen<'r> {
                 false
         }
 
+        pub fn attacks_to(&self, s: Side, t: Tile, occ: Bitboard) -> Bitboard {
+                todo!()
+        }
+
         pub fn is_attacked_minus_king(&self, s: Side, t: Tile) -> bool {
                 for c in CLASSES_NONKING {
                         let p = Piece::new(!s, c);
@@ -373,15 +412,13 @@ impl<'r> MvGen<'r> {
                 false
         }
 
-        pub fn pawn_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
-                while ps > 0 {
-                        let f = ps.pop_end();
+        pub fn pawn_moves(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
+                for f in ps {
                         let mut q = self.cache.attacks(p, f) & !Bitboard::RANK1 & !Bitboard::RANK8;
                         q = self.blockers(q, f);
                         q &= !self.board.occupancy();
 
-                        while q > 0 {
-                                let t = q.pop_end();
+                        for t in q {
                                 mvset.push(Mv { from: f, to: t, kind: Quiet });
                         }
 
@@ -389,8 +426,7 @@ impl<'r> MvGen<'r> {
                         a &= !self.board.side[p.side];
                         a &= self.board.side[!p.side];
 
-                        while a > 0 {
-                                let t = a.pop_end();
+                        for t in a {
                                 mvset.push(Mv { from: f, to: t, kind: Capture });
                         }
 
@@ -401,15 +437,12 @@ impl<'r> MvGen<'r> {
                 }
         }
 
-        pub fn jump_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
-                while ps > 0 {
-                        let f = ps.pop_end();
+        pub fn jump_moves(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
+                for f in ps {
                         let mut a = self.cache.attacks(p, f);
                         a &= !self.board.side[p.side];
 
-                        while a > 0 {
-                                let t = a.pop_end();
-
+                        for t in a {
                                 let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
@@ -420,15 +453,12 @@ impl<'r> MvGen<'r> {
                 }
         }
 
-        pub fn king_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
-                while ps > 0 {
-                        let f = ps.pop_end();
+        pub fn king_moves(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
+                for f in ps {
                         let mut a = self.cache.attacks(p, f);
                         a &= !self.board.side[p.side];
 
-                        while a > 0 {
-                                let t = a.pop_end();
-
+                        for t in a {
                                 let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
@@ -441,16 +471,13 @@ impl<'r> MvGen<'r> {
                 }
         }
 
-        pub fn slide_moves(&self, mvset: &mut MvSet, mut ps: Bitboard, p: Piece) {
-                while ps > 0 {
-                        let f = ps.pop_end();
+        pub fn slide_moves(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
+                for f in ps {
                         let mut a = self.cache.attacks(p, f);
                         a = self.blockers(a, f);
                         a &= !self.board.side[p.side];
 
-                        while a > 0 {
-                                let t = a.pop_end();
-
+                        for t in a {
                                 let mt = match self.board.side[!p.side] & t {
                                         Bitboard::NULL => Quiet,
                                         _ => Capture,
@@ -464,8 +491,7 @@ impl<'r> MvGen<'r> {
         fn blockers(&self, mut bb: Bitboard, t: Tile) -> Bitboard {
                 let mut ts = bb;
                 bb &= self.board.occupancy();
-                while bb > 0 {
-                        let b = bb.pop_end();
+                for b in bb {
                         ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
                 }
                 ts
@@ -474,8 +500,7 @@ impl<'r> MvGen<'r> {
         fn blockers_ignore(&self, mut bb: Bitboard, t: Tile, i: Bitboard) -> Bitboard {
                 let mut ts = bb;
                 bb &= self.board.occupancy() & !i;
-                while bb > 0 {
-                        let b = bb.pop_end();
+                for b in bb {
                         ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
                 }
                 ts
@@ -566,8 +591,7 @@ impl<'r> MvGen<'r> {
 
                 let mut a = self.pawn_attacks(f, p);
                 a &= self.board.side[!p.side];
-                while a > 0 {
-                        let t = a.pop_end();
+                for t in a {
                         for c in CLASSES_PROMO {
                                 mvset.push(Mv { from: f, to: t, kind: CapturePromotion(c) });
                         }
@@ -575,8 +599,9 @@ impl<'r> MvGen<'r> {
         }
 
         fn fill_masks(&mut self) {
-                self.masks[OppAttack] = self.opponent_attacks();
+                self.masks[Attack] = self.opponent_attacks();
                 self.masks[Pinned] = self.pinned_pieces();
+                self.masks[Check] = self.check_mask();
         }
 
         fn opponent_attacks(&self) -> Bitboard {
@@ -584,9 +609,8 @@ impl<'r> MvGen<'r> {
                 let mut out = Bitboard::NULL;
 
                 for c in CLASSES {
-                        let mut ps = self.board.bb(s, c);
-                        while ps > 0 {
-                                let f = ps.pop_end();
+                        let ps = self.board.bb(s, c);
+                        for f in ps {
                                 let p = Piece::new(s, c);
                                 let a = match c {
                                         Pawn => self.pawn_attacks(f, p),
@@ -605,6 +629,10 @@ impl<'r> MvGen<'r> {
         }
 
         fn pinned_pieces(&self) -> Bitboard {
+                Bitboard::NULL
+        }
+
+        fn check_mask(&self) -> Bitboard {
                 Bitboard::NULL
         }
 }

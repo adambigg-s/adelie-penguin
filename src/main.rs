@@ -51,8 +51,9 @@ pub struct Args {
 
 fn main() -> anyhow::Result<()> {
         let args = Args::parse();
+        color_eyre::install().map_err(|err| anyhow::anyhow!(err))?;
         unsafe {
-                env::set_var("RUST_BACKTRACE", "1");
+                env::set_var("RUST_BACKTRACE", "full");
                 env::set_var("RUST_LOG", "debug");
                 log4rs::init_file("./log4rs.yml", Default::default())?;
         }

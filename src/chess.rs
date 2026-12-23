@@ -15,6 +15,7 @@ pub struct UndoState {
         castle: enumflags2::BitFlags<CanCastle>,
         side: Side,
         mv: Mv,
+        hash: u64,
 }
 
 #[derive(Debug, Default, Clone, Copy, PartialEq)]
@@ -29,6 +30,8 @@ pub struct Position {
 
         pub half_cloc: usize,
         pub full_cloc: usize,
+
+        pub hash: u64,
 }
 
 impl Position {
@@ -66,17 +69,15 @@ impl Position {
                         castle: self.castle,
                         side: self.side,
                         mv,
+                        hash: self.hash,
                 });
 
-                self.side = !self.side;
-                self.half_cloc += 1;
-                if self.side == Black {
-                        self.full_cloc += 1;
-                }
-
+                self.update_flmv();
                 self.ep = None;
+                self.side = !self.side;
                 self.update_en_passant(mv);
                 self.update_castle_rights(mv);
+                self.update_hfmv(mv);
 
                 match mv.kind {
                         Quiet => self.quiet_mv(mv),
@@ -98,6 +99,7 @@ impl Position {
                 self.half_cloc = us.hfmv;
                 self.ep = us.ep;
                 self.castle = us.castle;
+                self.hash = us.hash;
 
                 match us.mv.kind {
                         Quiet => self.undo_quiet_mv(mv),
@@ -311,6 +313,22 @@ impl Position {
                                 Tile::E8 => self.castle.remove(BlackKing | BlackQueen),
                                 _ => {}
                         }
+                }
+        }
+
+        fn update_hfmv(&mut self, mv: Mv) {
+                let Some(piece) = self.board.get(mv.from) else {
+                        log::error!("Move can't be completed, no piece here");
+                        return;
+                };
+                if piece.class == Pawn {
+                        self.half_cloc = 0;
+                }
+        }
+
+        fn update_flmv(&mut self) {
+                if self.side == Black {
+                        self.full_cloc += 1;
                 }
         }
 

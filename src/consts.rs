@@ -19,6 +19,6 @@ pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQk
 
 pub const ZOBRIST_SEED: u64 = 67;
 
-pub const MILLPSEC: u128 = 1e3 as u128;
+pub const MILLIPSEC: u128 = 1e3 as u128;
 pub const MICROPSEC: u128 = 1e6 as u128;
 pub const NANOPSEC: u128 = 1e9 as u128;

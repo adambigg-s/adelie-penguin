@@ -38,55 +38,18 @@ pub struct Search {
         pub pos: Position,
         pub params: SearchParams,
         pub shared: sync::Arc<Shared>,
+
+        pub nodes: u32,
 }
 
 impl Search {
         pub fn go(&mut self) -> Option<Mv> {
-                let mut best = None;
-                let mut alpha = -INF;
-                let start = time::Instant::now();
-
-                for depth in 1..=self.params.max_depth {
-                        for &mv in &*self.pos.mvs() {
-                                self.pos.make_mv(mv);
-                                let eval = -self.minimax(depth, -INF, -alpha);
-                                self.pos.un_mv(mv);
-
-                                if eval >= alpha {
-                                        alpha = eval;
-                                        best = Some(mv);
-                                }
-
-                                if self.shared.stop.load(atomic::Ordering::Relaxed) {
-                                        break;
-                                }
-                                if start.elapsed().as_millis() > self.params.max_time {
-                                        break;
-                                }
-                        }
-                }
-
-                best
+                todo!()
         }
 
         fn minimax(&mut self, depth: u32, mut alpha: i32, beta: i32) -> i32 {
-                if depth == 0 {
-                        return Eval { pos: &self.pos, side: self.pos.side }.eval();
-                }
-
-                let mut best = -INF;
-                for &mv in &*self.pos.mvs() {
-                        self.pos.make_mv(mv);
-                        let eval = -self.minimax(depth - 1, -beta, -alpha);
-                        self.pos.un_mv(mv);
-
-                        best = best.max(eval);
-                        alpha = alpha.max(eval);
-                        if eval >= beta {
-                                break;
-                        }
-                }
-
-                best
+                todo!()
         }
+
+        fn order_moves(&self, mvs: &mut MvCache) {}
 }

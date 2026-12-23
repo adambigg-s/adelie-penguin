@@ -4,6 +4,7 @@ use std::io::BufRead;
 use std::io::Write;
 use std::sync::mpsc;
 use std::thread;
+use std::time;
 
 use crate::chess::*;
 use crate::engine::*;
@@ -155,6 +156,13 @@ where
                                                 let depth = if len < 3 { 1 } else { toks[2].parse()? };
                                                 perft_divide(chess, depth, Some(w))?;
                                         }
+                                        "bench" => {
+                                                let start = time::Instant::now();
+                                                let depth = if len < 3 { 1 } else { toks[2].parse()? };
+                                                let res = perft_divide(chess, depth, Some(w))?;
+                                                let nps = res.nodes as f64 / start.elapsed().as_secs_f64();
+                                                println!("NPS: {:.3}", nps);
+                                        }
                                         _ => {
                                                 spawn_search(
                                                         chess.get_sender(),
@@ -167,12 +175,15 @@ where
                                                                         min_time: chess.options.min_time,
                                                                 },
                                                                 shared: chess.shared.clone(),
+                                                                ..Default::default()
                                                         },
                                                 );
                                         }
                                 }
                         }
-                        "stop" => {}
+                        "stop" => {
+                                return Ok(true);
+                        }
                         "display" | "d" | "ls" => {
                                 println!("{}", chess.pos);
                         }

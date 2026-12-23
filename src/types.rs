@@ -137,6 +137,42 @@ pub enum Dir {
 
 pub const DIRS: [Dir; 8] = [Dir::N, Dir::S, Dir::E, Dir::W, Dir::NW, Dir::NE, Dir::SE, Dir::SW];
 
+impl ops::Neg for Dir {
+        type Output = Self;
+
+        fn neg(self) -> Self::Output {
+                match self {
+                        Dir::N => Dir::S,
+                        Dir::S => Dir::N,
+                        Dir::E => Dir::W,
+                        Dir::W => Dir::E,
+                        Dir::NW => Dir::SE,
+                        Dir::NE => Dir::SW,
+                        Dir::SE => Dir::NW,
+                        Dir::SW => Dir::NE,
+                }
+        }
+}
+
+impl Dir {
+        pub const fn construct(dx: i8, dy: i8) -> Option<Self> {
+                if dy != 0 && dx != 0 && dy.abs() != dx.abs() {
+                        return None;
+                }
+                Some(match (dx.signum(), dy.signum()) {
+                        (0, 1) => Dir::S,
+                        (0, -1) => Dir::N,
+                        (1, 0) => Dir::E,
+                        (-1, 0) => Dir::W,
+                        (1, 1) => Dir::SE,
+                        (1, -1) => Dir::NE,
+                        (-1, 1) => Dir::SW,
+                        (-1, -1) => Dir::NW,
+                        _ => return None,
+                })
+        }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Bit(Board);
 
@@ -234,6 +270,30 @@ impl Tile {
 
         pub const fn col(self) -> u8 {
                 self.0 % 8
+        }
+
+        pub const fn dir(self, other: Self) -> Option<Dir> {
+                let dx = other.col() as i8 - self.col() as i8;
+                let dy = other.row() as i8 - self.row() as i8;
+                Dir::construct(dx, dy)
+        }
+
+        pub const fn dist(self, other: Self) -> u8 {
+                let a = self.row().abs_diff(other.row());
+                let b = self.col().abs_diff(other.col());
+                if a > b { a } else { b }
+        }
+
+        pub fn cast(self, other: Self) -> Bitboard {
+                let mut out = Bitboard::NULL;
+                let mut o = Bitboard::from_tile(self);
+                if let Some(dir) = self.dir(other) {
+                        for _ in 1..self.dist(other) {
+                                o = o.shift(dir);
+                                out |= o;
+                        }
+                }
+                out
         }
 
         pub fn shift(self, dir: Dir) -> Self {
@@ -758,6 +818,17 @@ impl From<Bit> for Bitboard {
 impl From<Tile> for Bitboard {
         fn from(value: Tile) -> Self {
                 Self(*value.as_bit())
+        }
+}
+
+impl Iterator for Bitboard {
+        type Item = Tile;
+
+        fn next(&mut self) -> Option<Self::Item> {
+                if self == &0 {
+                        return None;
+                }
+                Some(self.pop_end())
         }
 }
 

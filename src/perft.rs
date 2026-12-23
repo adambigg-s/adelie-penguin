@@ -2,7 +2,7 @@ use std::io;
 use std::io::Write;
 
 use crate::chess::*;
-use crate::engine::Engine;
+use crate::engine::*;
 use crate::fen::*;
 use crate::moves::*;
 

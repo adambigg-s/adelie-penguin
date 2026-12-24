@@ -2,6 +2,7 @@ use std::fs;
 use std::io;
 use std::io::BufRead;
 use std::io::Write;
+use std::sync::atomic;
 use std::sync::mpsc;
 use std::thread;
 use std::time;
@@ -63,6 +64,17 @@ fn handle_response(
                         } else {
                                 write(writer, "bestmove 0000")?;
                         }
+
+                        log::debug!(
+                                "Searched {} nodes in {} ms",
+                                response.telem.nodes,
+                                if let (Some(start), Some(end)) = (response.telem.start, response.telem.stop)
+                                {
+                                        (end - start).as_millis().to_string()
+                                } else {
+                                        "UNDEF".to_string()
+                                }
+                        );
                 }
         }
 
@@ -164,6 +176,7 @@ where
                                                 println!("NPS: {:.3}", nps);
                                         }
                                         _ => {
+                                                chess.shared.stop.store(false, atomic::Ordering::Relaxed);
                                                 spawn_search(
                                                         chess.get_sender(),
                                                         Search {
@@ -182,7 +195,7 @@ where
                                 }
                         }
                         "stop" => {
-                                return Ok(true);
+                                chess.shared.stop.store(true, atomic::Ordering::Relaxed);
                         }
                         "display" | "d" | "ls" => {
                                 println!("{}", chess.pos);
@@ -248,12 +261,7 @@ fn spawn_search(
         mut search: Search,
 ) -> thread::JoinHandle<Result<(), anyhow::Error>> {
         thread::spawn(move || -> anyhow::Result<()> {
-                let res = search.go();
-                tx.send(EngineArg::Internal(Response {
-                        bestmove: res,
-                        flags: enumflags2::BitFlags::empty(),
-                }))?;
-                println!("searhcing thread got spawned");
+                tx.send(EngineArg::Internal(search.go()))?;
                 Ok(())
         })
 }

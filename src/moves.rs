@@ -52,6 +52,7 @@ pub struct MvCache {
 
         pub btwn: [[Bitboard; 64]; 64],
         pub thrgh: [[Bitboard; 64]; 64],
+        pub mnht_dist: [u8; 64],
 }
 
 impl Default for &'static MvCache {
@@ -76,6 +77,7 @@ impl MvCache {
                         MVCACHE.assume_init_mut().bnb = bnb_boards();
                         MVCACHE.assume_init_mut().btwn = btwn_boards();
                         MVCACHE.assume_init_mut().thrgh = thrgh_boards();
+                        MVCACHE.assume_init_mut().mnht_dist = mnht_dist();
                 }
 
                 log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
@@ -195,6 +197,18 @@ fn thrgh_boards() -> [[Bitboard; 64]; 64] {
                         out[i as usize][j as usize] =
                                 shift_off_board(co, ro, dir) | shift_off_board(co, ro, -dir) | o;
                 }
+        }
+        out
+}
+
+fn mnht_dist() -> [u8; 64] {
+        let mut out = [0; 64];
+        for i in 0..64 {
+                let t = Tile::idx(i);
+                let r = t.row() as i8;
+                let c = t.col() as i8;
+
+                out[i as usize] = ((3 - r).max(r - 4) + (3 - c).max(c - 4)) as u8;
         }
         out
 }
@@ -336,9 +350,10 @@ fn king_attack() -> [Bitboard; 64] {
 // https://peterellisjones.com/posts/generating-legal-chess-moves-efficiently/
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum CheckMask {
-        Attack,
+        Danger,
         Pinned,
         Check,
+        Push,
 }
 
 pub use CheckMask::*;
@@ -351,13 +366,24 @@ pub struct MvGen<'r> {
         pub castle: enumflags2::BitFlags<CanCastle>,
         pub ep: Option<Tile>,
 
-        pub masks: EnumMap<3, Bitboard, CheckMask>,
+        pub masks: EnumMap<4, Bitboard, CheckMask>,
 }
 
 impl<'r> MvGen<'r> {
         pub fn generate(&mut self, mvset: &mut MvSet) {
                 let s = self.side;
                 self.fill_masks();
+
+                // double check situation
+                if self.masks[Check].count_ones() > 1 {
+                        self.king_moves(mvset, self.board.bb(s, King), Piece::new(s, King));
+                        return;
+                }
+
+                if self.masks[Check].count_ones() > 1 {
+                        return;
+                }
+
                 for c in CLASSES {
                         let ps = self.board.bb(s, c);
                         let p = Piece::new(s, c);
@@ -455,8 +481,8 @@ impl<'r> MvGen<'r> {
 
         pub fn king_moves(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
                 for f in ps {
-                        let mut a = self.cache.attacks(p, f);
-                        a &= !self.board.side[p.side];
+                        let a = self.cache.attacks(p, f) & !self.masks[Danger] & !self.board.side[p.side];
+                        // a &= !self.board.side[p.side];
 
                         for t in a {
                                 let mt = match self.board.side[!p.side] & t {
@@ -599,7 +625,7 @@ impl<'r> MvGen<'r> {
         }
 
         fn fill_masks(&mut self) {
-                self.masks[Attack] = self.opponent_attacks();
+                self.masks[Danger] = self.opponent_attacks();
                 self.masks[Pinned] = self.pinned_pieces();
                 self.masks[Check] = self.check_mask();
         }

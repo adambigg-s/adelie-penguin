@@ -1,4 +1,5 @@
 use crate::chess::*;
+use crate::moves::stm_mvcache;
 use crate::types::*;
 
 #[derive(Debug)]
@@ -10,10 +11,9 @@ pub struct Eval<'r> {
 impl<'r> Eval<'r> {
         pub fn eval(&self) -> i32 {
                 let mut score = 0;
-                let mut bb = self.pos.board.occupancy();
+                let bb = self.pos.board.occupancy();
 
-                while bb > 0 {
-                        let t = bb.pop_end();
+                for t in bb {
                         let Some(p) = self.pos.board.pieces[t.as_offset()] else {
                                 unreachable!("The occ bitboard is synced with pieces board");
                         };
@@ -47,7 +47,7 @@ impl<'r> Eval<'r> {
 
         fn pen(&self, p: Piece) -> i32 {
                 match p.class {
-                        Pawn => 10,
+                        Pawn => 25,
                         Knight => 60,
                         Bishop => 40,
                         Rook => 20,
@@ -57,8 +57,6 @@ impl<'r> Eval<'r> {
         }
 
         fn dist(&self, t: Tile) -> i32 {
-                const CENTER: nalgebra::Vector2<i8> = nalgebra::Vector2::new(4, 4);
-                let pos = nalgebra::Vector2::new(t.col() as i8, t.row() as i8);
-                (CENTER - pos).max() as i32
+                stm_mvcache().mnht_dist[t.as_offset()] as i32
         }
 }

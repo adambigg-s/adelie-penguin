@@ -96,6 +96,20 @@ impl<const N: usize, T> ops::IndexMut<usize> for Stack<N, T> {
         }
 }
 
+impl<const N: usize, T> ops::Deref for Stack<N, T> {
+        type Target = [mem::MaybeUninit<T>];
+
+        fn deref(&self) -> &Self::Target {
+                &self.items[..self.len]
+        }
+}
+
+impl<const N: usize, T> ops::DerefMut for Stack<N, T> {
+        fn deref_mut(&mut self) -> &mut Self::Target {
+                &mut self.items[..self.len]
+        }
+}
+
 impl<const N: usize, T> Clone for Stack<N, T>
 where
         T: Copy,

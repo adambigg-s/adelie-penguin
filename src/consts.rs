@@ -1,3 +1,5 @@
+pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
 pub const BOARD_RANK: usize = 8;
 pub const BOARD_FILE: usize = 8;
 pub const BOARD_SIZE: usize = 64;
@@ -15,10 +17,10 @@ pub const UNIQUE_CLASSES: usize = 6;
 pub const UNIQUE_SIDES: usize = 2;
 pub const UNIQUE_CASTLES: usize = 4;
 
-pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-
 pub const ZOBRIST_SEED: u64 = 67;
 
-pub const MILLIPSEC: u128 = 1e3 as u128;
-pub const MICROPSEC: u128 = 1e6 as u128;
-pub const NANOPSEC: u128 = 1e9 as u128;
+pub const MILLIPSEC: u64 = 1_000;
+pub const MICROPSEC: u64 = 1_000_000;
+pub const NANOPSEC: u64 = 1_000_000_000;
+
+pub const SEARCH_STOP_CHECK: u32 = 1 << 12;

@@ -28,21 +28,21 @@ use std::env;
 
 use clap::Parser;
 
-use crate::consts::*;
+use crate::{consts::*, moves::stm_mvcache};
 
 #[derive(Debug, Default, Clone, clap::Parser)]
 #[command(version, about)]
 pub struct Args {
         #[arg(short, long, default_value = "uci")]
         pub cmd: String,
-        #[arg(long, default_value_t = 6)]
+        #[arg(long, default_value_t = 64)]
         pub max_depth: u32,
         #[arg(long, default_value_t)]
         pub min_depth: u32,
         #[arg(long, default_value_t = 5 * MICROPSEC)]
-        pub max_time: u128,
+        pub max_time: u64,
         #[arg(long, default_value_t = 1 * MICROPSEC)]
-        pub min_time: u128,
+        pub min_time: u64,
         #[arg(long, default_value_t = 5)]
         pub uci_delay: u64,
         #[arg(long, default_value_t = 10)]
@@ -63,6 +63,8 @@ fn main() -> anyhow::Result<()> {
                 "uci" => uci::uci(args)?,
                 _ => {}
         }
+
+        dbg!(stm_mvcache().mnht_dist);
 
         Ok(())
 }

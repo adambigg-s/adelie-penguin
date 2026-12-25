@@ -47,7 +47,7 @@ impl Position {
                 let mut mvs = MvSet::default();
                 let mut mvgen = self.mvgen();
                 mvgen.generate(&mut mvs);
-                self.filter_legal(mvs)
+                mvs
         }
 
         pub fn mvs_at(&mut self, tile: Tile) -> MvSet {
@@ -109,23 +109,6 @@ impl Position {
                         QuietPromotion(class) => self.undo_quiet_promo(mv, class),
                         CapturePromotion(class) => self.undo_capture_promo(mv, class),
                 }
-        }
-
-        fn filter_legal(&mut self, mvs: MvSet) -> MvSet {
-                let mut out = MvSet::default();
-                for &mv in &*mvs {
-                        self.make_mv(mv);
-                        if !self.in_check(!self.side) {
-                                out.push(mv);
-                        }
-                        self.un_mv(mv);
-                }
-                out
-        }
-
-        fn in_check(&self, side: Side) -> bool {
-                let king_sq = self.board.king_sq(side);
-                self.mvgen().is_attacked_minus_king(!side, king_sq)
         }
 
         fn quiet_mv(&mut self, mv: Mv) {

@@ -11,7 +11,7 @@ pub struct Stack<const N: usize, T> {
 
 impl<const N: usize, T> Stack<N, T> {
         pub const fn new() -> Self {
-                Self { len: 0, cap: N, items: [const { mem::MaybeUninit::uninit() }; N] }
+                Self { len: 0, cap: N, items: [const { mem::MaybeUninit::zeroed() }; N] }
         }
 
         pub const fn filled(value: T) -> Self
@@ -32,7 +32,7 @@ impl<const N: usize, T> Stack<N, T> {
                 T: Copy,
         {
                 debug_assert!(len <= N);
-                let mut wrapped_items = [mem::MaybeUninit::uninit(); N];
+                let mut wrapped_items = [mem::MaybeUninit::zeroed(); N];
                 let mut idx = 0;
                 while idx < N {
                         wrapped_items[idx] = mem::MaybeUninit::new(items[idx]);

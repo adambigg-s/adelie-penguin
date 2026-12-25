@@ -145,7 +145,7 @@ impl Search {
                 alpha
         }
 
-        fn quiescence_minimax(&mut self, depth: u32, ply: i32, mut alpha: i32, beta: i32) -> i32 {
+        fn quiescence_go(&mut self, depth: u32, ply: i32, mut alpha: i32, beta: i32) -> i32 {
                 todo!()
         }
 

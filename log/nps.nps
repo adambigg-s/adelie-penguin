@@ -64,3 +64,15 @@ Total nodes: 304,018,862
 Total time: 28.993
 NPS score: 10,485,821
 
+=====    NPS BENCHMARK    =====
+2026-12-24 16:39:37 - .\target\release\chessbot.exe
+Total nodes: 304,018,862
+Total time: 12.058
+NPS score: 25,212,781
+
+=====    NPS BENCHMARK    =====
+2026-12-24 16:47:09 - .\target\release\chessbot.exe
+Total nodes: 11,397,761,133
+Total time: 446.144
+NPS score: 25,547,243
+

@@ -6,6 +6,7 @@ use crate::chess::*;
 use crate::hash::*;
 use crate::moves::*;
 use crate::search::*;
+use crate::ttable::TTable;
 use crate::*;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -34,7 +35,7 @@ pub struct Engine {
 
         pub __precomp: &'static MvCache,
         pub __zobrist: &'static Zobrist,
-        /* pub tt: TTable, */
+        pub __ttable: &'static TTable,
 }
 
 impl Engine {

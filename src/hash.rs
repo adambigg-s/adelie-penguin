@@ -20,8 +20,8 @@ pub fn stm_zobrist() -> &'static Zobrist {
 pub struct Zobrist {
         pub pieces: EnumMap<UNIQUE_SIDES, [EnumMap<UNIQUE_CLASSES, u64, Class>; 64], Side>,
         pub castle: EnumMap<UNIQUE_CASTLES, u64, CanCastle>,
+        pub side: EnumMap<UNIQUE_SIDES, u64, Side>,
         pub ep: [u64; 64],
-        pub side: u64,
 }
 
 impl Zobrist {
@@ -36,6 +36,7 @@ impl Zobrist {
                                                 ZOBRIST.assume_init_mut().pieces[s][i][c] = rng.next_u64();
                                         }
                                 }
+                                ZOBRIST.assume_init_mut().side[s] = rng.next_u64();
                         }
 
                         for c in CAN_CASTLE {
@@ -45,8 +46,6 @@ impl Zobrist {
                         for i in 0..64 {
                                 ZOBRIST.assume_init_mut().ep[i] = rng.next_u64();
                         }
-
-                        ZOBRIST.assume_init_mut().side = rng.next_u64();
                 }
 
                 log::debug!("Zobrist::gen took {} us", start.elapsed().as_micros());

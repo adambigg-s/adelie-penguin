@@ -1,5 +1,3 @@
-pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-
 pub const BOARD_RANK: usize = 8;
 pub const BOARD_FILE: usize = 8;
 pub const BOARD_SIZE: usize = 64;
@@ -24,3 +22,11 @@ pub const MICROPSEC: u64 = 1_000_000;
 pub const NANOPSEC: u64 = 1_000_000_000;
 
 pub const SEARCH_STOP_CHECK: u32 = 1 << 12;
+
+pub const BPKBYTE: u64 = 1 << 10;
+pub const BPMBYTE: u64 = 1 << 20;
+pub const BPGBYTE: u64 = 1 << 30;
+
+pub const TTABLE_SIZE: u64 = 8 * BPMBYTE;
+
+pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

@@ -20,6 +20,7 @@ pub mod perft;
 pub mod ringbuf;
 pub mod search;
 pub mod stack;
+pub mod ttable;
 pub mod types;
 pub mod types_impl;
 pub mod uci;
@@ -28,14 +29,14 @@ use std::env;
 
 use clap::Parser;
 
-use crate::{consts::*, moves::stm_mvcache};
+use crate::consts::*;
 
 #[derive(Debug, Default, Clone, clap::Parser)]
 #[command(version, about)]
 pub struct Args {
         #[arg(short, long, default_value = "uci")]
         pub cmd: String,
-        #[arg(long, default_value_t = 64)]
+        #[arg(long, default_value_t = 7)]
         pub max_depth: u32,
         #[arg(long, default_value_t)]
         pub min_depth: u32,
@@ -63,8 +64,6 @@ fn main() -> anyhow::Result<()> {
                 "uci" => uci::uci(args)?,
                 _ => {}
         }
-
-        dbg!(stm_mvcache().mnht_dist);
 
         Ok(())
 }

@@ -10,7 +10,7 @@ pub struct RingBuf<const N: usize, T> {
 
 impl<const N: usize, T> RingBuf<N, T> {
         pub const fn new() -> Self {
-                Self { idx: 0, cap: N, ucount: 0, items: [const { mem::MaybeUninit::uninit() }; N] }
+                Self { idx: 0, cap: N, ucount: 0, items: [const { mem::MaybeUninit::zeroed() }; N] }
         }
 
         pub const fn cap(&self) -> usize {

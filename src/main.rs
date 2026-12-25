@@ -60,9 +60,9 @@ fn main() -> anyhow::Result<()> {
         }
 
         match args.cmd.as_str() {
-                "tui" => todo!(),
-                "uci" => uci::uci(args)?,
-                _ => {}
+                | "tui" => todo!(),
+                | "uci" => uci::uci(args)?,
+                | _ => {}
         }
 
         Ok(())

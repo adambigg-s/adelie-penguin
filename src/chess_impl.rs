@@ -11,8 +11,8 @@ impl fmt::Display for Position {
                                         fmt,
                                         "{}",
                                         match self.board.pieces[rc(i, j).as_offset()] {
-                                                Some(piece) => format!("{} ", piece),
-                                                None => "  ".to_string(),
+                                                | Some(piece) => format!("{} ", piece),
+                                                | None => "  ".to_string(),
                                         }
                                 )?;
                         }

@@ -20,8 +20,8 @@ impl Board {
                 self.class[piece.class] ^= tile;
                 self.side[piece.side] ^= tile;
                 match self.pieces[tile.as_offset()] {
-                        Some(_) => self.pieces[tile.as_offset()] = None,
-                        None => self.pieces[tile.as_offset()] = Some(piece),
+                        | Some(_) => self.pieces[tile.as_offset()] = None,
+                        | None => self.pieces[tile.as_offset()] = Some(piece),
                 }
         }
 

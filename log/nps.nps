@@ -76,3 +76,15 @@ Total nodes: 11,397,761,133
 Total time: 446.144
 NPS score: 25,547,243
 
+=====    NPS BENCHMARK    =====
+2026-12-25 00:47:45 - .\target\release\chessbot.exe
+Total nodes: 11,397,761,133
+Total time: 463.680
+NPS score: 24,581,095
+
+=====    NPS BENCHMARK    =====
+2026-12-25 00:49:48 - .\res\benchmark\binaries\stockfish\stockfish-windows-x86-64-universal.exe
+Total nodes: 11,397,761,133
+Total time: 99.649
+NPS score: 114,379,183
+

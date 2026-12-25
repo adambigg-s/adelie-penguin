@@ -68,8 +68,8 @@ impl ops::Not for Side {
 
         fn not(self) -> Self::Output {
                 match self {
-                        Black => White,
-                        White => Black,
+                        | Black => White,
+                        | White => Black,
                 }
         }
 }
@@ -142,14 +142,14 @@ impl ops::Neg for Dir {
 
         fn neg(self) -> Self::Output {
                 match self {
-                        Dir::N => Dir::S,
-                        Dir::S => Dir::N,
-                        Dir::E => Dir::W,
-                        Dir::W => Dir::E,
-                        Dir::NW => Dir::SE,
-                        Dir::NE => Dir::SW,
-                        Dir::SE => Dir::NW,
-                        Dir::SW => Dir::NE,
+                        | Dir::N => Dir::S,
+                        | Dir::S => Dir::N,
+                        | Dir::E => Dir::W,
+                        | Dir::W => Dir::E,
+                        | Dir::NW => Dir::SE,
+                        | Dir::NE => Dir::SW,
+                        | Dir::SE => Dir::NW,
+                        | Dir::SW => Dir::NE,
                 }
         }
 }
@@ -160,15 +160,15 @@ impl Dir {
                         return None;
                 }
                 Some(match (dx.signum(), dy.signum()) {
-                        (0, 1) => Dir::S,
-                        (0, -1) => Dir::N,
-                        (1, 0) => Dir::E,
-                        (-1, 0) => Dir::W,
-                        (1, 1) => Dir::SE,
-                        (1, -1) => Dir::NE,
-                        (-1, 1) => Dir::SW,
-                        (-1, -1) => Dir::NW,
-                        _ => return None,
+                        | (0, 1) => Dir::S,
+                        | (0, -1) => Dir::N,
+                        | (1, 0) => Dir::E,
+                        | (-1, 0) => Dir::W,
+                        | (1, 1) => Dir::SE,
+                        | (1, -1) => Dir::NE,
+                        | (-1, 1) => Dir::SW,
+                        | (-1, -1) => Dir::NW,
+                        | _ => return None,
                 })
         }
 }
@@ -535,14 +535,14 @@ impl Bitboard {
 
         pub fn shift(self, dir: Dir) -> Self {
                 match dir {
-                        Dir::N => self >> 8_u64,
-                        Dir::S => self << 8_u64,
-                        Dir::E => (self & !Self::FILEH) << 1_u64,
-                        Dir::W => (self & !Self::FILEA) >> 1_u64,
-                        Dir::NW => (self & !Self::FILEA) >> (9_u64),
-                        Dir::NE => (self & !Self::FILEH) >> (7_u64),
-                        Dir::SE => (self & !Self::FILEH) << (9_u64),
-                        Dir::SW => (self & !Self::FILEA) << (7_u64),
+                        | Dir::N => self >> 8_u64,
+                        | Dir::S => self << 8_u64,
+                        | Dir::E => (self & !Self::FILEH) << 1_u64,
+                        | Dir::W => (self & !Self::FILEA) >> 1_u64,
+                        | Dir::NW => (self & !Self::FILEA) >> (9_u64),
+                        | Dir::NE => (self & !Self::FILEH) >> (7_u64),
+                        | Dir::SE => (self & !Self::FILEH) << (9_u64),
+                        | Dir::SW => (self & !Self::FILEA) << (7_u64),
                 }
         }
 

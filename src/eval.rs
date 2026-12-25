@@ -23,36 +23,36 @@ impl<'r> Eval<'r> {
                         let total = wt - pen;
 
                         match p.side {
-                                Black => score -= total,
-                                White => score += total,
+                                | Black => score -= total,
+                                | White => score += total,
                         };
                 }
 
                 match self.side {
-                        Black => -score,
-                        White => score,
+                        | Black => -score,
+                        | White => score,
                 }
         }
 
         fn wt(&self, p: Piece) -> i32 {
                 match p.class {
-                        Pawn => 1000,
-                        Knight => 2000,
-                        Bishop => 3000,
-                        Rook => 3500,
-                        Queen => 9000,
-                        King => 0,
+                        | Pawn => 1000,
+                        | Knight => 2000,
+                        | Bishop => 3000,
+                        | Rook => 3500,
+                        | Queen => 9000,
+                        | King => 0,
                 }
         }
 
         fn pen(&self, p: Piece) -> i32 {
                 match p.class {
-                        Pawn => 25,
-                        Knight => 60,
-                        Bishop => 40,
-                        Rook => 20,
-                        Queen => 40,
-                        King => 0,
+                        | Pawn => 25,
+                        | Knight => 60,
+                        | Bishop => 40,
+                        | Rook => 20,
+                        | Queen => 40,
+                        | King => 0,
                 }
         }
 

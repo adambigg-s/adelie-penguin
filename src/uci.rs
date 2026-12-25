@@ -43,7 +43,7 @@ fn handle_response(
         chess: &mut Engine,
 ) -> Result<bool, anyhow::Error> {
         match chess.get_recver().recv()? {
-                EngineArg::External(line) => {
+                | EngineArg::External(line) => {
                         let toks = line.split_whitespace().collect::<Vec<&str>>();
                         if toks.is_empty() {
                                 return Ok(false);
@@ -58,7 +58,7 @@ fn handle_response(
                                 return Ok(true);
                         }
                 }
-                EngineArg::Internal(response) => {
+                | EngineArg::Internal(response) => {
                         if let Some(mv) = response.bestmove {
                                 write(writer, &format!("bestmove {}", mv))?;
                         } else {
@@ -90,26 +90,26 @@ where
         let len = toks.len();
         for _ in 0..1 {
                 match toks[0] {
-                        "quit" | "exit" | "q" => {
+                        | "quit" | "exit" | "q" => {
                                 write(w, "Quit")?;
                                 return Ok(true);
                         }
-                        "uci" => {
+                        | "uci" => {
                                 write(w, "id name Adelie 2.0")?;
                                 write(w, "id author Adam Biggs")?;
                                 write(w, "uciok")?;
                         }
-                        "position" => {
+                        | "position" => {
                                 if len < 2 {
                                         break;
                                 }
                                 let t = toks[1];
                                 match t {
-                                        "fen" => {
+                                        | "fen" => {
                                                 let fen = toks[2..].join(" ");
                                                 chess.pos = Position::from_fen(&fen)?;
                                         }
-                                        "startpos" => {
+                                        | "startpos" => {
                                                 chess.pos = Position::start_pos();
                                                 if len < 3 {
                                                         break;
@@ -120,10 +120,10 @@ where
                                                         chess.pos.make_mv(mv);
                                                 }
                                         }
-                                        _ => {}
+                                        | _ => {}
                                 }
                         }
-                        "setoption" => {
+                        | "setoption" => {
                                 if len < 4 {
                                         break;
                                 }
@@ -132,50 +132,52 @@ where
                                 }
                                 let val = toks[3];
                                 match toks[2] {
-                                        "min_depth" => {
+                                        | "min_depth" => {
                                                 chess.options.min_depth = val.parse()?;
                                         }
-                                        "max_depth" => {
+                                        | "max_depth" => {
                                                 chess.options.max_depth = val.parse()?;
                                         }
-                                        "min_time" => {
+                                        | "min_time" => {
                                                 chess.options.min_time = val.parse()?;
                                         }
-                                        "max_time" => {
+                                        | "max_time" => {
                                                 chess.options.max_time = val.parse()?;
                                         }
-                                        "uci_delay" => {
+                                        | "uci_delay" => {
                                                 chess.options.uci_delay = val.parse()?;
                                         }
-                                        _ => {
+                                        | _ => {
                                                 write(w, &format!("Optoin '{}' not recognized", toks[2]))?;
                                         }
                                 }
                                 println!("Options: {:?}", chess.options);
                         }
-                        "ucinewgame" => {
+                        | "ucinewgame" => {
                                 chess.pos = Position::start_pos();
                         }
-                        "isready" => {
+                        | "isready" => {
                                 write(w, "readyok")?;
                         }
-                        "go" => {
+                        | "go" => {
                                 if len < 2 {
                                         break;
                                 }
                                 match toks[1] {
-                                        "perft" => {
+                                        | "perft" => {
                                                 let depth = if len < 3 { 1 } else { toks[2].parse()? };
                                                 perft_divide(chess, depth, Some(w))?;
                                         }
-                                        "bench" => {
+                                        | "bench" => {
                                                 let start = time::Instant::now();
                                                 let depth = if len < 3 { 1 } else { toks[2].parse()? };
                                                 let res = perft_divide(chess, depth, Some(w))?;
                                                 let nps = res.nodes as f64 / start.elapsed().as_secs_f64();
                                                 println!("NPS: {:.3}", nps);
                                         }
-                                        _ => {
+                                        | _ => {
+                                                let col = chess.pos.side;
+                                                // match col
                                                 chess.shared.stop.store(false, atomic::Ordering::Relaxed);
                                                 spawn_search(
                                                         chess.get_sender(),
@@ -194,18 +196,18 @@ where
                                         }
                                 }
                         }
-                        "stop" => {
+                        | "stop" => {
                                 chess.shared.stop.store(true, atomic::Ordering::Relaxed);
                         }
-                        "display" | "d" | "ls" => {
+                        | "display" | "d" | "ls" => {
                                 println!("{}", chess.pos);
                         }
-                        "save" | "s" | "w" => {
+                        | "save" | "s" | "w" => {
                                 let path = "./saves/game.fen";
                                 fs::write(path, chess.pos.to_fen()?)?;
                                 write(w, &format!("Game saved to {}", path))?;
                         }
-                        "move" | "mv" => {
+                        | "move" | "mv" => {
                                 if len < 2 {
                                         break;
                                 }
@@ -214,7 +216,7 @@ where
                                         chess.pos.make_mv(mv);
                                 }
                         }
-                        "movecount" | "mvcount" | "mc" => {
+                        | "movecount" | "mvcount" | "mc" => {
                                 for i in 0..8 {
                                         for j in 0..8 {
                                                 let mc = chess.pos.mvs_at(rc(i, j)).len();
@@ -223,7 +225,7 @@ where
                                         println!();
                                 }
                         }
-                        _ => {
+                        | _ => {
                                 write(w, &format!("Unrecognized command: {:?}", toks))?;
                         }
                 }

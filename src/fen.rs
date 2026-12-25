@@ -42,26 +42,26 @@ impl FenSerializable for Position {
 
                 for chr in parts.next().ok_or_else(parse_error)?.chars() {
                         out.side = match chr {
-                                'w' => White,
-                                'b' => Black,
-                                _ => continue,
+                                | 'w' => White,
+                                | 'b' => Black,
+                                | _ => continue,
                         };
                 }
 
                 for chr in parts.next().ok_or_else(parse_error)?.chars() {
                         out.castle |= match chr {
-                                'q' => enumflags2::BitFlags::from_flag(BlackQueen),
-                                'k' => enumflags2::BitFlags::from_flag(BlackKing),
-                                'Q' => enumflags2::BitFlags::from_flag(WhiteQueen),
-                                'K' => enumflags2::BitFlags::from_flag(WhiteKing),
-                                _ => continue,
+                                | 'q' => enumflags2::BitFlags::from_flag(BlackQueen),
+                                | 'k' => enumflags2::BitFlags::from_flag(BlackKing),
+                                | 'Q' => enumflags2::BitFlags::from_flag(WhiteQueen),
+                                | 'K' => enumflags2::BitFlags::from_flag(WhiteKing),
+                                | _ => continue,
                         }
                 }
 
                 match parts.next().ok_or_else(parse_error)? {
-                        "-" => {}
-                        "" => {}
-                        en_passant => {
+                        | "-" => {}
+                        | "" => {}
+                        | en_passant => {
                                 out.ep = Some(Tile::from_str(en_passant)?);
                         }
                 }
@@ -84,14 +84,14 @@ impl FenSerializable for Position {
                         let mut e = 0;
                         for j in 0..8 {
                                 match self.board.get(rc(i, j)) {
-                                        Some(piece) => {
+                                        | Some(piece) => {
                                                 if e != 0 {
                                                         out.push_str(&e.to_string());
                                                         e = 0;
                                                 }
                                                 out.push(piece.try_into()?);
                                         }
-                                        None => {
+                                        | None => {
                                                 e += 1;
                                                 continue;
                                         }
@@ -107,18 +107,18 @@ impl FenSerializable for Position {
                 out.push(' ');
 
                 match self.side {
-                        Black => out.push('b'),
-                        White => out.push('w'),
+                        | Black => out.push('b'),
+                        | White => out.push('w'),
                 }
                 out.push(' ');
 
                 let castle = self.castle.into_iter().collect::<Vec<_>>();
                 for c in castle.iter().rev() {
                         match c {
-                                BlackQueen => out.push('q'),
-                                BlackKing => out.push('k'),
-                                WhiteQueen => out.push('Q'),
-                                WhiteKing => out.push('K'),
+                                | BlackQueen => out.push('q'),
+                                | BlackKing => out.push('k'),
+                                | WhiteQueen => out.push('Q'),
+                                | WhiteKing => out.push('K'),
                         }
                 }
                 if self.castle.is_empty() {

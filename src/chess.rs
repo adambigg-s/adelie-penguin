@@ -46,7 +46,26 @@ impl Position {
         pub fn mvs(&mut self) -> MvSet {
                 let mut mvs = MvSet::default();
                 let mut mvgen = self.mvgen();
-                mvgen.generate(&mut mvs);
+                mvgen.generate::<true>(&mut mvs);
+                mvs
+        }
+
+        pub fn mvs_loud(&mut self) -> MvSet {
+                let mut mvs = MvSet::default();
+                let mut mvgen = self.mvgen();
+                mvgen.generate::<false>(&mut mvs);
+
+                debug_assert!(
+                        &(*mvs).iter().all(|mv| {
+                                matches!(
+                                        unsafe { mv.assume_init_read().kind },
+                                        Capture | EnPassant | CapturePromotion(_)
+                                )
+                        }),
+                        "Quiet move found in loud mvset: {:?}",
+                        mvs,
+                );
+
                 mvs
         }
 
@@ -80,12 +99,12 @@ impl Position {
                 self.update_hfmv(mv);
 
                 match mv.kind {
-                        Quiet => self.quiet_mv(mv),
-                        Capture => self.capture_mv(mv),
-                        EnPassant => self.en_passant_mv(mv),
-                        Castle => self.castle_mv(mv),
-                        QuietPromotion(class) => self.quiet_promo(mv, class),
-                        CapturePromotion(class) => self.capture_promo(mv, class),
+                        | Quiet => self.quiet_mv(mv),
+                        | Capture => self.capture_mv(mv),
+                        | EnPassant => self.en_passant_mv(mv),
+                        | Castle => self.castle_mv(mv),
+                        | QuietPromotion(class) => self.quiet_promo(mv, class),
+                        | CapturePromotion(class) => self.capture_promo(mv, class),
                 }
         }
 
@@ -102,19 +121,19 @@ impl Position {
                 self.hash = us.hash;
 
                 match us.mv.kind {
-                        Quiet => self.undo_quiet_mv(mv),
-                        Capture => self.undo_capture_mv(mv),
-                        EnPassant => self.undo_en_passant_mv(mv),
-                        Castle => self.undo_caslte_mv(mv),
-                        QuietPromotion(class) => self.undo_quiet_promo(mv, class),
-                        CapturePromotion(class) => self.undo_capture_promo(mv, class),
+                        | Quiet => self.undo_quiet_mv(mv),
+                        | Capture => self.undo_capture_mv(mv),
+                        | EnPassant => self.undo_en_passant_mv(mv),
+                        | Castle => self.undo_caslte_mv(mv),
+                        | QuietPromotion(class) => self.undo_quiet_promo(mv, class),
+                        | CapturePromotion(class) => self.undo_capture_promo(mv, class),
                 }
         }
 
         fn quiet_mv(&mut self, mv: Mv) {
                 let Some(piece) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(piece, mv.from);
                 self.board.put(piece, mv.to);
@@ -123,7 +142,7 @@ impl Position {
         fn capture_mv(&mut self, mv: Mv) {
                 let (Some(from), Some(to)) = (self.board.get(mv.from), self.board.get(mv.to)) else {
                         log::error!("Move can't be completed, capture piece missing");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(from, mv.from);
                 self.board.remove(to, mv.to);
@@ -134,15 +153,15 @@ impl Position {
         fn en_passant_mv(&mut self, mv: Mv) {
                 let Some(pawn) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 let ep_pos = match self.side {
-                        Black => mv.to.shift(Dir::S),
-                        White => mv.to.shift(Dir::N),
+                        | Black => mv.to.shift(Dir::S),
+                        | White => mv.to.shift(Dir::N),
                 };
                 let Some(ep_victim) = self.board.get(ep_pos) else {
                         log::error!("Move can't be completed, en passant victim missing");
-                        return;
+                        unreachable!();
                 };
 
                 self.board.remove(ep_victim, ep_pos);
@@ -154,19 +173,19 @@ impl Position {
         fn castle_mv(&mut self, mv: Mv) {
                 let Some(king) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 let (rook_from, rook_to) = match mv.to.col() {
-                        6 => (mv.to.shift(Dir::E), mv.to.shift(Dir::W)),
-                        2 => (mv.to.shift(Dir::W).shift(Dir::W), mv.to.shift(Dir::E)),
-                        _ => {
+                        | 6 => (mv.to.shift(Dir::E), mv.to.shift(Dir::W)),
+                        | 2 => (mv.to.shift(Dir::W).shift(Dir::W), mv.to.shift(Dir::E)),
+                        | _ => {
                                 log::error!("This castling location is invalid");
-                                return;
+                                unreachable!();
                         }
                 };
                 let Some(rook) = self.board.get(rook_from) else {
                         log::error!("Move can't be completed, castling rook missing");
-                        return;
+                        unreachable!();
                 };
 
                 self.board.remove(king, mv.from);
@@ -178,7 +197,7 @@ impl Position {
         fn quiet_promo(&mut self, mv: Mv, class: Class) {
                 let Some(pawn) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(pawn, mv.from);
                 self.board.put(Piece::new(pawn.side, class), mv.to);
@@ -187,7 +206,7 @@ impl Position {
         fn capture_promo(&mut self, mv: Mv, class: Class) {
                 let (Some(pawn), Some(victim)) = (self.board.get(mv.from), self.board.get(mv.to)) else {
                         log::error!("Move can't be completed, capture piece missing");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(pawn, mv.from);
                 self.board.remove(victim, mv.to);
@@ -198,7 +217,7 @@ impl Position {
         fn undo_quiet_mv(&mut self, mv: Mv) {
                 let Some(piece) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(piece, mv.to);
                 self.board.put(piece, mv.from);
@@ -207,7 +226,7 @@ impl Position {
         fn undo_capture_mv(&mut self, mv: Mv) {
                 let Some(piece) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, capture piece missing");
-                        return;
+                        unreachable!();
                 };
                 let victim = self.captures[!self.side].pop();
                 self.board.remove(piece, mv.to);
@@ -218,11 +237,11 @@ impl Position {
         fn undo_en_passant_mv(&mut self, mv: Mv) {
                 let Some(pawn) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 let ep_pos = match self.side {
-                        Black => mv.to.shift(Dir::N),
-                        White => mv.to.shift(Dir::S),
+                        | Black => mv.to.shift(Dir::N),
+                        | White => mv.to.shift(Dir::S),
                 };
                 let ep_victim = self.captures[!self.side].pop();
 
@@ -234,19 +253,19 @@ impl Position {
         fn undo_caslte_mv(&mut self, mv: Mv) {
                 let Some(king) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 let (rook_from, rook_to) = match mv.to.col() {
-                        6 => (mv.to.shift(Dir::E), mv.to.shift(Dir::W)),
-                        2 => (mv.to.shift(Dir::W).shift(Dir::W), mv.to.shift(Dir::E)),
-                        _ => {
+                        | 6 => (mv.to.shift(Dir::E), mv.to.shift(Dir::W)),
+                        | 2 => (mv.to.shift(Dir::W).shift(Dir::W), mv.to.shift(Dir::E)),
+                        | _ => {
                                 log::error!("This castling location is invalid");
-                                return;
+                                unreachable!();
                         }
                 };
                 let Some(rook) = self.board.get(rook_to) else {
                         log::error!("Undo can't be completed, castling rook missing");
-                        return;
+                        unreachable!();
                 };
 
                 self.board.remove(king, mv.to);
@@ -258,7 +277,7 @@ impl Position {
         fn undo_quiet_promo(&mut self, mv: Mv, _: Class) {
                 let Some(promo) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 self.board.remove(promo, mv.to);
                 self.board.put(Piece::new(promo.side, Pawn), mv.from);
@@ -267,7 +286,7 @@ impl Position {
         fn undo_capture_promo(&mut self, mv: Mv, _: Class) {
                 let Some(promo) = self.board.get(mv.to) else {
                         log::error!("Undo can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 let victim = self.captures[!self.side].pop();
                 self.board.remove(promo, mv.to);
@@ -288,13 +307,13 @@ impl Position {
         fn update_castle_rights(&mut self, mv: Mv) {
                 for tile in [mv.from, mv.to] {
                         match tile {
-                                Tile::A1 => self.castle.remove(WhiteQueen),
-                                Tile::H1 => self.castle.remove(WhiteKing),
-                                Tile::A8 => self.castle.remove(BlackQueen),
-                                Tile::H8 => self.castle.remove(BlackKing),
-                                Tile::E1 => self.castle.remove(WhiteKing | WhiteQueen),
-                                Tile::E8 => self.castle.remove(BlackKing | BlackQueen),
-                                _ => {}
+                                | Tile::A1 => self.castle.remove(WhiteQueen),
+                                | Tile::H1 => self.castle.remove(WhiteKing),
+                                | Tile::A8 => self.castle.remove(BlackQueen),
+                                | Tile::H8 => self.castle.remove(BlackKing),
+                                | Tile::E1 => self.castle.remove(WhiteKing | WhiteQueen),
+                                | Tile::E8 => self.castle.remove(BlackKing | BlackQueen),
+                                | _ => {}
                         }
                 }
         }
@@ -302,7 +321,7 @@ impl Position {
         fn update_hfmv(&mut self, mv: Mv) {
                 let Some(piece) = self.board.get(mv.from) else {
                         log::error!("Move can't be completed, no piece here");
-                        return;
+                        unreachable!();
                 };
                 if piece.class == Pawn {
                         self.half_cloc = 0;

@@ -1,29 +1,344 @@
-2026-12-24T22:39:19.206825500-05:00 [WARN] - + ================ +
-2026-12-24T22:39:19.207620900-05:00 [WARN] -       UCI LOOP      
-2026-12-24T22:39:19.208237500-05:00 [WARN] - + ================ +
-2026-12-24T22:39:19.209312900-05:00 [DEBUG] - MvCache::gen took 843 us
-2026-12-24T22:39:19.209414500-05:00 [DEBUG] - Zobrist::gen took 1 us
-2026-12-24T22:39:19.215381-05:00 [DEBUG] - TTable::init took 5801 us
-2026-12-24T22:39:21.932378-05:00 [INFO] - UCI RECV: go - ["bench", "7"]
-2026-12-24T22:39:26.130671500-05:00 [DEBUG] - a2a3: 106743106
-2026-12-24T22:39:31.352083300-05:00 [DEBUG] - a2a4: 137077337
-2026-12-24T22:39:35.935129400-05:00 [DEBUG] - b1a3: 120142144
-2026-12-24T22:39:41.518490500-05:00 [DEBUG] - b1c3: 148527161
-2026-12-24T22:39:46.595888600-05:00 [DEBUG] - b2b3: 133233975
-2026-12-24T22:39:51.925926800-05:00 [DEBUG] - b2b4: 134087476
-2026-12-24T22:39:57.404399900-05:00 [DEBUG] - c2c3: 144074944
-2026-12-24T22:40:03.336676400-05:00 [DEBUG] - c2c4: 157756443
-2026-12-24T22:40:11.815179100-05:00 [DEBUG] - d2d3: 227598692
-2026-12-24T22:40:21.627113100-05:00 [DEBUG] - d2d4: 269605599
-2026-12-24T22:40:32.548670100-05:00 [DEBUG] - e2e3: 306138410
-2026-12-24T22:40:43.743098700-05:00 [DEBUG] - e2e4: 309478263
-2026-12-24T22:40:47.836321100-05:00 [DEBUG] - f2f3: 102021008
-2026-12-24T22:40:52.554978400-05:00 [DEBUG] - f2f4: 119614841
-2026-12-24T22:40:58.239247600-05:00 [DEBUG] - g1f3: 147678554
-2026-12-24T22:41:03.064242500-05:00 [DEBUG] - g1h3: 120669525
-2026-12-24T22:41:08.312244400-05:00 [DEBUG] - g2g3: 135987651
-2026-12-24T22:41:13.272967300-05:00 [DEBUG] - g2g4: 130293018
-2026-12-24T22:41:17.399035700-05:00 [DEBUG] - h2h3: 106678423
-2026-12-24T22:41:22.630628500-05:00 [DEBUG] - h2h4: 138495290
-2026-12-24T22:41:25.101627200-05:00 [INFO] - UCI RECV: q - []
-2026-12-24T22:41:25.101959400-05:00 [INFO] - UCI SEND: Quit
+14:07:10.834-05:00 - [WARN] chessbot::uci - + ================ +
+14:07:10.834-05:00 - [WARN] chessbot::uci -       UCI LOOP      
+14:07:10.834-05:00 - [WARN] chessbot::uci - + ================ +
+14:07:10.835-05:00 - [DEBUG] chessbot::moves - MvCache::gen took 292 us
+14:07:10.835-05:00 - [DEBUG] chessbot::hash - Zobrist::gen took 6 us
+14:07:10.841-05:00 - [DEBUG] chessbot::ttable - TTable::init took 5951 us
+14:07:10.841-05:00 - [INFO] chessbot::uci - UCI RECV: setoption - ["name", "max_depth", "7"]
+14:07:10.841-05:00 - [INFO] chessbot::uci - UCI RECV: setoption - ["name", "max_time", "5000000"]
+14:07:10.842-05:00 - [INFO] chessbot::uci - UCI RECV: uci - []
+14:07:10.842-05:00 - [INFO] chessbot::uci - UCI SEND: id name Adelie 2.0
+14:07:10.842-05:00 - [INFO] chessbot::uci - UCI SEND: id author Adam Biggs
+14:07:10.842-05:00 - [INFO] chessbot::uci - UCI SEND: uciok
+14:07:10.842-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:10.843-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI RECV: debug - ["on"]
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI SEND: Unrecognized command: ["debug", "on"]
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI RECV: ucinewgame - []
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos"]
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:11.790-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:11.791-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "300000", "btime", "300000", "movestogo", "40"]
+14:07:11.791-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 20 nodes after 0 ms
+14:07:11.791-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 136 nodes after 0 ms
+14:07:11.792-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 2148 nodes after 1 ms
+14:07:11.797-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 25944 nodes after 5 ms
+14:07:12.632-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 1091716 nodes after 841 ms
+14:07:13.052-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 3040232 nodes after 1260 ms
+14:07:16.800-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b1c3
+14:07:16.800-05:00 - [DEBUG] chessbot::uci - Searched 6451234 nodes in 5008 ms
+14:07:23.608-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5"]
+14:07:23.608-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:23.608-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:23.609-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "294990", "btime", "293196", "movestogo", "39"]
+14:07:23.610-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 22 nodes after 0 ms
+14:07:23.610-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 116 nodes after 0 ms
+14:07:23.630-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 6016 nodes after 20 ms
+14:07:23.663-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 79161 nodes after 53 ms
+14:07:24.650-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 707859 nodes after 1040 ms
+14:07:26.437-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 5357288 nodes after 2827 ms
+14:07:28.617-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove g1f3
+14:07:28.617-05:00 - [DEBUG] chessbot::uci - Searched 6606906 nodes in 5006 ms
+14:07:34.986-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6"]
+14:07:34.986-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:34.987-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:34.987-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "289982", "btime", "286828", "movestogo", "38"]
+14:07:34.988-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 24 nodes after 0 ms
+14:07:34.988-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 316 nodes after 0 ms
+14:07:35.006-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 5265 nodes after 18 ms
+14:07:35.037-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 52040 nodes after 49 ms
+14:07:35.451-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 282099 nodes after 463 ms
+14:07:36.340-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 2022370 nodes after 1352 ms
+14:07:39.992-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d2d4
+14:07:39.992-05:00 - [DEBUG] chessbot::uci - Searched 3084352 nodes in 5004 ms
+14:07:42.374-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5"]
+14:07:42.374-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:42.374-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:42.374-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "284977", "btime", "284449", "movestogo", "37"]
+14:07:42.375-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 31 nodes after 0 ms
+14:07:42.375-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 123 nodes after 0 ms
+14:07:42.428-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 6542 nodes after 53 ms
+14:07:42.453-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 28998 nodes after 78 ms
+14:07:45.426-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 526806 nodes after 3051 ms
+14:07:47.282-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 2789634 nodes after 4907 ms
+14:07:47.378-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d4c5
+14:07:47.378-05:00 - [DEBUG] chessbot::uci - Searched 2818143 nodes in 5003 ms
+14:07:50.597-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:07:50.597-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:50.597-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:50.598-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "279973", "btime", "281232", "movestogo", "36"]
+14:07:50.598-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 33 nodes after 0 ms
+14:07:50.600-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 202 nodes after 1 ms
+14:07:50.606-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 3703 nodes after 7 ms
+14:07:50.628-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 52516 nodes after 29 ms
+14:07:51.354-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 336522 nodes after 756 ms
+14:07:52.996-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 4413285 nodes after 2398 ms
+14:07:55.601-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove f3d4
+14:07:55.601-05:00 - [DEBUG] chessbot::uci - Searched 5304395 nodes in 5002 ms
+14:07:58.928-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:07:58.928-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:07:58.928-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:07:58.929-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "274970", "btime", "277907", "movestogo", "35"]
+14:07:58.929-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 33 nodes after 0 ms
+14:07:58.930-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 136 nodes after 0 ms
+14:07:58.938-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1319 nodes after 8 ms
+14:07:58.961-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 6854 nodes after 31 ms
+14:07:59.465-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 94649 nodes after 535 ms
+14:08:00.408-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 1069573 nodes after 1478 ms
+14:08:03.935-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d4c6
+14:08:03.936-05:00 - [DEBUG] chessbot::uci - Searched 2084966 nodes in 5005 ms
+14:08:07.629-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:07.630-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:07.630-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:07.630-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "269963", "btime", "274215", "movestogo", "34"]
+14:08:07.631-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 29 nodes after 0 ms
+14:08:07.632-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 263 nodes after 1 ms
+14:08:07.655-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 3253 nodes after 24 ms
+14:08:07.708-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 50616 nodes after 77 ms
+14:08:08.334-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 225769 nodes after 703 ms
+14:08:09.395-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 2703537 nodes after 1763 ms
+14:08:12.643-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b2b4
+14:08:12.643-05:00 - [DEBUG] chessbot::uci - Searched 3788825 nodes in 5011 ms
+14:08:16.702-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:16.702-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:16.702-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:16.703-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "264950", "btime", "270158", "movestogo", "33"]
+14:08:16.703-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 31 nodes after 0 ms
+14:08:16.704-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 195 nodes after 1 ms
+14:08:16.725-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 2490 nodes after 21 ms
+14:08:16.747-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 15884 nodes after 44 ms
+14:08:17.142-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 142143 nodes after 439 ms
+14:08:17.682-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 801383 nodes after 978 ms
+14:08:21.725-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c3a4
+14:08:21.725-05:00 - [DEBUG] chessbot::uci - Searched 2318391 nodes in 5021 ms
+14:08:26.105-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:26.105-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:26.105-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:26.106-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "259928", "btime", "265780", "movestogo", "32"]
+14:08:26.106-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 28 nodes after 0 ms
+14:08:26.107-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 119 nodes after 1 ms
+14:08:26.121-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1193 nodes after 14 ms
+14:08:26.140-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 4528 nodes after 32 ms
+14:08:26.330-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 44770 nodes after 223 ms
+14:08:26.585-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 245828 nodes after 478 ms
+14:08:31.120-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove a4b6
+14:08:31.120-05:00 - [DEBUG] chessbot::uci - Searched 1601570 nodes in 5013 ms
+14:08:36.663-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:36.663-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:36.664-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:36.664-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "254913", "btime", "260239", "movestogo", "31"]
+14:08:36.665-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 32 nodes after 0 ms
+14:08:36.666-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 147 nodes after 1 ms
+14:08:36.704-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 2471 nodes after 39 ms
+14:08:36.716-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 11155 nodes after 51 ms
+14:08:37.408-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 153700 nodes after 743 ms
+14:08:41.331-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 1273469 nodes after 4666 ms
+14:08:41.666-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b6c8
+14:08:41.666-05:00 - [DEBUG] chessbot::uci - Searched 1392754 nodes in 5000 ms
+14:08:47.952-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:47.952-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:47.952-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:47.953-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "249911", "btime", "253955", "movestogo", "30"]
+14:08:47.953-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 30 nodes after 0 ms
+14:08:47.955-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 129 nodes after 1 ms
+14:08:47.965-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1399 nodes after 12 ms
+14:08:47.982-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 5466 nodes after 28 ms
+14:08:48.122-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 48471 nodes after 168 ms
+14:08:49.150-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 292642 nodes after 1197 ms
+14:08:52.963-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c1b2
+14:08:52.963-05:00 - [DEBUG] chessbot::uci - Searched 1630280 nodes in 5009 ms
+14:08:57.632-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:08:57.632-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:08:57.633-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:08:57.633-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "244901", "btime", "249288", "movestogo", "29"]
+14:08:57.634-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 31 nodes after 0 ms
+14:08:57.634-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 126 nodes after 0 ms
+14:08:57.650-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1190 nodes after 16 ms
+14:08:57.666-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 5133 nodes after 32 ms
+14:08:57.823-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 46238 nodes after 189 ms
+14:08:58.123-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 253834 nodes after 489 ms
+14:09:02.640-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b2e5
+14:09:02.640-05:00 - [DEBUG] chessbot::uci - Searched 1568824 nodes in 5006 ms
+14:09:09.351-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:09.352-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:09.352-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:09.352-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "239894", "btime", "242579", "movestogo", "28"]
+14:09:09.353-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 35 nodes after 0 ms
+14:09:09.353-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 142 nodes after 0 ms
+14:09:09.357-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1518 nodes after 4 ms
+14:09:09.368-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 5302 nodes after 15 ms
+14:09:09.481-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 39931 nodes after 128 ms
+14:09:09.917-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 187594 nodes after 564 ms
+14:09:13.358-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 1229234 nodes after 4005 ms
+14:09:13.358-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove e5d4
+14:09:13.358-05:00 - [DEBUG] chessbot::uci - Searched 1229234 nodes in 4005 ms
+14:09:17.275-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:17.275-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:17.275-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:17.276-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "235888", "btime", "238664", "movestogo", "27"]
+14:09:17.277-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 25 nodes after 0 ms
+14:09:17.278-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 107 nodes after 1 ms
+14:09:17.292-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 999 nodes after 16 ms
+14:09:17.318-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 5168 nodes after 41 ms
+14:09:17.404-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 38947 nodes after 128 ms
+14:09:17.796-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 401554 nodes after 520 ms
+14:09:21.101-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 2045927 nodes after 3825 ms
+14:09:21.102-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d1d4
+14:09:21.102-05:00 - [DEBUG] chessbot::uci - Searched 2045927 nodes in 3825 ms
+14:09:25.755-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:25.755-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:25.755-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:25.756-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "232062", "btime", "234013", "movestogo", "26"]
+14:09:25.756-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 37 nodes after 0 ms
+14:09:25.756-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 148 nodes after 0 ms
+14:09:25.759-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1895 nodes after 2 ms
+14:09:25.764-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 6763 nodes after 7 ms
+14:09:25.990-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 203634 nodes after 233 ms
+14:09:26.292-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 722841 nodes after 535 ms
+14:09:30.762-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d4b4
+14:09:30.762-05:00 - [DEBUG] chessbot::uci - Searched 5390384 nodes in 5005 ms
+14:09:35.322-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:35.323-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:35.323-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:35.323-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "227056", "btime", "229454", "movestogo", "25"]
+14:09:35.324-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 40 nodes after 0 ms
+14:09:35.324-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 157 nodes after 0 ms
+14:09:35.331-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1833 nodes after 7 ms
+14:09:35.341-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 8046 nodes after 16 ms
+14:09:35.376-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 26131 nodes after 52 ms
+14:09:35.429-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 134065 nodes after 105 ms
+14:09:38.458-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 3151932 nodes after 3133 ms
+14:09:38.458-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c8e7
+14:09:38.458-05:00 - [DEBUG] chessbot::uci - Searched 3151932 nodes in 3133 ms
+14:09:42.731-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:42.731-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:42.732-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:42.732-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "223921", "btime", "225183", "movestogo", "24"]
+14:09:42.733-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 40 nodes after 0 ms
+14:09:42.733-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 155 nodes after 1 ms
+14:09:42.744-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 2657 nodes after 11 ms
+14:09:42.757-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 14637 nodes after 24 ms
+14:09:42.949-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 165462 nodes after 216 ms
+14:09:43.522-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 2160344 nodes after 789 ms
+14:09:47.735-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c2c3
+14:09:47.736-05:00 - [DEBUG] chessbot::uci - Searched 6426701 nodes in 5002 ms
+14:09:52.919-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:09:52.920-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:09:52.920-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:09:52.920-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "218917", "btime", "220001", "movestogo", "23"]
+14:09:52.921-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 1 nodes after 0 ms
+14:09:52.922-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 48 nodes after 1 ms
+14:09:52.924-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 313 nodes after 3 ms
+14:09:52.952-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 2917 nodes after 31 ms
+14:09:52.992-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 32534 nodes after 71 ms
+14:09:53.303-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 282975 nodes after 382 ms
+14:09:56.033-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 2481372 nodes after 3112 ms
+14:09:56.033-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove e1d1
+14:09:56.034-05:00 - [DEBUG] chessbot::uci - Searched 2481372 nodes in 3112 ms
+14:10:01.080-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:01.080-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:01.080-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:01.081-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "215804", "btime", "214957", "movestogo", "22"]
+14:10:01.082-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 33 nodes after 0 ms
+14:10:01.083-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 138 nodes after 1 ms
+14:10:01.096-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 2730 nodes after 14 ms
+14:10:01.105-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 10513 nodes after 23 ms
+14:10:01.531-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 348744 nodes after 449 ms
+14:10:02.489-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 3071805 nodes after 1407 ms
+14:10:06.084-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c3c4
+14:10:06.084-05:00 - [DEBUG] chessbot::uci - Searched 6410328 nodes in 5001 ms
+14:10:11.304-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:11.305-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:11.305-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:11.305-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "210801", "btime", "209739", "movestogo", "21"]
+14:10:11.306-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 4 nodes after 0 ms
+14:10:11.307-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 57 nodes after 0 ms
+14:10:11.308-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 327 nodes after 2 ms
+14:10:11.323-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 2746 nodes after 16 ms
+14:10:11.379-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 14065 nodes after 72 ms
+14:10:11.733-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 138727 nodes after 427 ms
+14:10:13.262-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 1022463 nodes after 1956 ms
+14:10:13.263-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove d1c2
+14:10:13.263-05:00 - [DEBUG] chessbot::uci - Searched 1022463 nodes in 1956 ms
+14:10:18.654-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:18.654-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:18.654-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:18.655-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "208844", "btime", "204350", "movestogo", "20"]
+14:10:18.656-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 37 nodes after 0 ms
+14:10:18.658-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 148 nodes after 2 ms
+14:10:18.675-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1205 nodes after 19 ms
+14:10:18.711-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 5497 nodes after 55 ms
+14:10:18.818-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 45169 nodes after 163 ms
+14:10:18.945-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 138597 nodes after 290 ms
+14:10:23.370-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 3184953 nodes after 4714 ms
+14:10:23.370-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove e2e3
+14:10:23.370-05:00 - [DEBUG] chessbot::uci - Searched 3184953 nodes in 4714 ms
+14:10:28.968-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:28.968-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:28.968-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:28.969-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "204128", "btime", "198755", "movestogo", "19"]
+14:10:28.970-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 33 nodes after 1 ms
+14:10:28.973-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 136 nodes after 3 ms
+14:10:28.988-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1032 nodes after 19 ms
+14:10:29.011-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 4248 nodes after 41 ms
+14:10:29.137-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 59713 nodes after 167 ms
+14:10:29.282-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 243314 nodes after 313 ms
+14:10:33.971-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove e7g6
+14:10:33.971-05:00 - [DEBUG] chessbot::uci - Searched 3981394 nodes in 5000 ms
+14:10:37.554-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:37.555-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:37.555-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:37.555-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "199126", "btime", "195173", "movestogo", "18"]
+14:10:37.556-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 29 nodes after 0 ms
+14:10:37.557-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 125 nodes after 1 ms
+14:10:37.564-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 948 nodes after 8 ms
+14:10:37.586-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 4418 nodes after 30 ms
+14:10:37.699-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 78207 nodes after 143 ms
+14:10:39.021-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 1029468 nodes after 1465 ms
+14:10:41.862-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 4456780 nodes after 4306 ms
+14:10:41.863-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove a2a3
+14:10:41.863-05:00 - [DEBUG] chessbot::uci - Searched 4456780 nodes in 4306 ms
+14:10:44.383-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:44.384-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:44.384-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:44.384-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "194818", "btime", "192654", "movestogo", "17"]
+14:10:44.385-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 12 nodes after 0 ms
+14:10:44.386-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 137 nodes after 0 ms
+14:10:44.387-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 740 nodes after 2 ms
+14:10:44.397-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 6349 nodes after 11 ms
+14:10:44.423-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 31111 nodes after 37 ms
+14:10:44.519-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 220054 nodes after 134 ms
+14:10:45.033-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 1967672 nodes after 648 ms
+14:10:45.034-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove a3b4
+14:10:45.034-05:00 - [DEBUG] chessbot::uci - Searched 1967672 nodes in 648 ms
+14:10:45.130-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:45.130-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:45.130-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:45.131-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "194169", "btime", "192560", "movestogo", "16"]
+14:10:45.131-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 2 nodes after 0 ms
+14:10:45.131-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 82 nodes after 0 ms
+14:10:45.132-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 289 nodes after 0 ms
+14:10:45.135-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 3226 nodes after 4 ms
+14:10:45.138-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 12612 nodes after 6 ms
+14:10:45.196-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 158360 nodes after 64 ms
+14:10:45.299-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 583663 nodes after 168 ms
+14:10:45.300-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove c2b1
+14:10:45.300-05:00 - [DEBUG] chessbot::uci - Searched 583663 nodes in 168 ms
+14:10:45.303-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:45.303-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:45.303-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:10:45.304-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["wtime", "194000", "btime", "192559", "movestogo", "15"]
+14:10:45.304-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 1 nodes after 0 ms
+14:10:45.304-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 40 nodes after 0 ms
+14:10:45.304-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 126 nodes after 0 ms
+14:10:45.305-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 1620 nodes after 0 ms
+14:10:45.307-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 5258 nodes after 2 ms
+14:10:45.335-05:00 - [DEBUG] chessbot::search - Search to 6 depth w/ 70760 nodes after 31 ms
+14:10:45.419-05:00 - [DEBUG] chessbot::search - Search to 7 depth w/ 198543 nodes after 115 ms
+14:10:45.419-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b1a2
+14:10:45.419-05:00 - [DEBUG] chessbot::uci - Searched 198543 nodes in 115 ms
+14:10:45.422-05:00 - [INFO] chessbot::uci - UCI RECV: position - ["startpos", "moves", "b1c3", "d7d5", "g1f3", "g8f6", "d2d4", "c7c5", "d4c5"]
+14:10:45.423-05:00 - [INFO] chessbot::uci - UCI RECV: isready - []
+14:10:45.423-05:00 - [INFO] chessbot::uci - UCI SEND: readyok
+14:14:36.622-05:00 - [INFO] chessbot::uci - UCI RECV: quit - []
+14:14:36.622-05:00 - [INFO] chessbot::uci - UCI SEND: Quit

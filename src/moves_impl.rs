@@ -18,6 +18,18 @@ impl fmt::Display for MvSet {
         }
 }
 
+impl fmt::Debug for MvSet {
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+                writeln!(fmt, "Stack <len: {}, cap: {}>", self.inner.len(), self.inner.cap())?;
+                write!(fmt, "[")?;
+                for ele in &*self.inner {
+                        write!(fmt, "{:?},", unsafe { ele.assume_init_read() })?;
+                }
+                write!(fmt, "]")?;
+                Ok(())
+        }
+}
+
 impl ops::Deref for MvSet {
         type Target = Stack<MAX_MOVES, Mv>;
 
@@ -32,21 +44,21 @@ impl ops::DerefMut for MvSet {
         }
 }
 
+impl From<CheckMask> for usize {
+        fn from(value: CheckMask) -> Self {
+                value as usize
+        }
+}
+
 impl fmt::Display for Mv {
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
                 write!(fmt, "{}{}", self.from, self.to)?;
                 match self.kind {
-                        QuietPromotion(class) => write!(fmt, "{}", class)?,
-                        CapturePromotion(class) => write!(fmt, "{}", class)?,
-                        _ => {}
+                        | QuietPromotion(class) => write!(fmt, "{}", class)?,
+                        | CapturePromotion(class) => write!(fmt, "{}", class)?,
+                        | _ => {}
                 }
                 Ok(())
-        }
-}
-
-impl From<CheckMask> for usize {
-        fn from(value: CheckMask) -> Self {
-                value as usize
         }
 }
 
@@ -94,8 +106,8 @@ impl Mv {
                                 .ok_or(anyhow::anyhow!("Promotion tag is missing"))?;
                         let class = Class::try_from(promo as char)?;
                         match base.kind {
-                                Capture => base.kind = CapturePromotion(class),
-                                _ => base.kind = QuietPromotion(class),
+                                | Capture => base.kind = CapturePromotion(class),
+                                | _ => base.kind = QuietPromotion(class),
                         }
                 }
 

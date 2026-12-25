@@ -3,14 +3,14 @@ appenders:
     kind: console
     target: stderr
     encoder:
-      pattern: "{d(%H:%M:%S)} - [{h({l})}] {M} - {m}{n}"
+      pattern: "{d(%H:%M:%S%.3f%:z)} - [{h({l})}] {M} - {m}{n}"
 
   requests:
     kind: file
     path: "./log/output.log"
     append: false
     encoder:
-      pattern: "{d} [{h({l})}] - {m}{n}"
+      pattern: "{d(%H:%M:%S%.3f%:z)} - [{h({l})}] {M} - {m}{n}"
 
 root:
   level: debug

@@ -33,7 +33,60 @@ pub fn perft(chess: &mut Engine, depth: u32) -> PerftRes {
         let mut res = PerftRes::default();
         for &mv in &*chess.pos.mvs() {
                 chess.pos.make_mv(mv);
-                res.merge(perft(chess, depth - 1));
+
+                if depth == 1 {
+                        let mut stats = PerftRes { nodes: 1, ..Default::default() };
+                        match mv.kind {
+                                | Castle => stats.castles += 1,
+                                | Capture => stats.captures += 1,
+                                | CapturePromotion(_) => {
+                                        stats.captures += 1;
+                                }
+                                | EnPassant => {
+                                        stats.en_passant += 1;
+                                        stats.captures += 1;
+                                }
+                                | Quiet | QuietPromotion(_) => {}
+                        }
+                        res.merge(stats);
+                } else {
+                        res.merge(perft(chess, depth - 1));
+                }
+
+                chess.pos.un_mv(mv);
+        }
+
+        res
+}
+
+pub fn q_perft(chess: &mut Engine, depth: u32) -> PerftRes {
+        if depth == 0 {
+                return PerftRes { nodes: 1, ..Default::default() };
+        }
+
+        let mut res = PerftRes::default();
+        for &mv in &*chess.pos.mvs_loud() {
+                chess.pos.make_mv(mv);
+
+                if depth == 1 {
+                        let mut stats = PerftRes { nodes: 1, ..Default::default() };
+                        match mv.kind {
+                                | Castle => stats.castles += 1,
+                                | Capture => stats.captures += 1,
+                                | CapturePromotion(_) => {
+                                        stats.captures += 1;
+                                }
+                                | EnPassant => {
+                                        stats.en_passant += 1;
+                                        stats.captures += 1;
+                                }
+                                | Quiet | QuietPromotion(_) => {}
+                        }
+                        res.merge(stats);
+                } else {
+                        res.merge(q_perft(chess, depth - 1));
+                }
+
                 chess.pos.un_mv(mv);
         }
 
@@ -70,8 +123,46 @@ where
         Ok(res)
 }
 
+pub fn q_perft_divide<W>(
+        chess: &mut Engine,
+        depth: u32,
+        mut writer: Option<&mut W>,
+) -> anyhow::Result<PerftRes>
+where
+        W: Write,
+{
+        if depth == 0 {
+                return Ok(PerftRes { nodes: 1, ..Default::default() });
+        }
+
+        let mut res = PerftRes::default();
+        let mut mvs = chess.pos.mvs_loud().into_iter().copied().collect::<Vec<Mv>>();
+        mvs.sort_by_key(|mv| mv.to_string());
+
+        for &mv in &mvs {
+                chess.pos.make_mv(mv);
+                let leaf_res = perft(chess, depth - 1);
+                res.merge(leaf_res);
+                chess.pos.un_mv(mv);
+
+                if let Some(wr) = &mut writer {
+                        writeln!(wr, "{}: {}", mv, leaf_res.nodes)?;
+                }
+                log::debug!("{}: {}", mv, leaf_res.nodes);
+                println!("{}: {}", mv, leaf_res.nodes);
+        }
+        println!("Nodes searched: {}", res.nodes);
+        io::stdout().flush()?;
+
+        Ok(res)
+}
+
 pub fn perft_fen(fen: &str, depth: u32) -> anyhow::Result<PerftRes> {
         Ok(perft(&mut Engine::from_pos(Position::from_fen(fen)?), depth))
+}
+
+pub fn q_perft_fen(fen: &str, depth: u32) -> anyhow::Result<PerftRes> {
+        Ok(q_perft(&mut Engine::from_pos(Position::from_fen(fen)?), depth))
 }
 
 #[cfg(test)]

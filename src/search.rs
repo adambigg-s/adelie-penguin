@@ -118,7 +118,11 @@ impl Search {
                 }
 
                 if depth == 0 || self.stopped {
-                        return Eval { pos: &self.pos, side: self.pos.side }.eval();
+                        return self.quiescence_go(depth, ply + 1, -beta, -alpha);
+                }
+
+                if self.stopped {
+                        return 0;
                 }
 
                 let mut moves = self.pos.mvs();
@@ -146,7 +150,34 @@ impl Search {
         }
 
         fn quiescence_go(&mut self, depth: u32, ply: i32, mut alpha: i32, beta: i32) -> i32 {
-                todo!()
+                let mut best = Eval { pos: &self.pos, side: self.pos.side }.eval();
+                if best >= beta {
+                        return best;
+                }
+                if best > alpha {
+                        alpha = best;
+                }
+
+                let mut mvs = self.pos.mvs_loud();
+                self.order_moves(&mut mvs, None);
+
+                for &mv in &*mvs {
+                        self.pos.make_mv(mv);
+                        let score = -self.quiescence_go(depth, ply + 1, -beta, -alpha);
+                        self.pos.un_mv(mv);
+
+                        if score >= beta {
+                                return score;
+                        }
+                        if score > best {
+                                best = score;
+                        }
+                        if score > alpha {
+                                alpha = score;
+                        }
+                }
+
+                best
         }
 
         // https://chessprogramming.org/MVV-LVA
@@ -162,10 +193,10 @@ impl Search {
                         let v = self.pos.board.pieces[mv.to.as_offset()];
 
                         match (a, v) {
-                                (Some(a), Some(v)) => {
+                                | (Some(a), Some(v)) => {
                                         -(10 * v.class as usize as i32 - a.class as usize as i32)
                                 }
-                                _ => 0,
+                                | _ => 0,
                         }
                 });
         }

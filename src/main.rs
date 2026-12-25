@@ -3,6 +3,7 @@
 #![feature(uint_gather_scatter_bits)]
 #![feature(try_trait_v2)]
 #![feature(adt_const_params)]
+#![feature(stmt_expr_attributes)]
 #![allow(static_mut_refs)]
 
 pub mod board;
@@ -33,7 +34,8 @@ use crate::consts::*;
 
 #[derive(Debug, Default, Clone, clap::Parser)]
 #[command(version, about)]
-pub struct Args {
+pub struct Args
+{
         #[arg(short, long, default_value = "uci")]
         pub cmd: String,
         #[arg(long, default_value_t = 7)]
@@ -50,7 +52,8 @@ pub struct Args {
         pub log_len: u64,
 }
 
-fn main() -> anyhow::Result<()> {
+fn main() -> anyhow::Result<()>
+{
         let args = Args::parse();
         color_eyre::install().map_err(|err| anyhow::anyhow!(err))?;
         unsafe {
@@ -59,10 +62,12 @@ fn main() -> anyhow::Result<()> {
                 log4rs::init_file("./log4rs.yml", Default::default())?;
         }
 
-        match args.cmd.as_str() {
+        match args.cmd.as_str()
+        {
                 | "tui" => todo!(),
                 | "uci" => uci::uci(args)?,
-                | _ => {}
+                | _ =>
+                {}
         }
 
         Ok(())

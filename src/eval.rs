@@ -3,18 +3,24 @@ use crate::moves::stm_mvcache;
 use crate::types::*;
 
 #[derive(Debug)]
-pub struct Eval<'r> {
+pub struct Eval<'r>
+{
         pub pos: &'r Position,
         pub side: Side,
 }
 
-impl<'r> Eval<'r> {
-        pub fn eval(&self) -> i32 {
+impl<'r> Eval<'r>
+{
+        pub fn eval(&self) -> i32
+        {
                 let mut score = 0;
                 let bb = self.pos.board.occupancy();
 
-                for t in bb {
-                        let Some(p) = self.pos.board.pieces[t.as_offset()] else {
+                for t in bb
+                {
+                        let Some(p) = self.pos.board.pieces[t.as_offset()]
+                        else
+                        {
                                 unreachable!("The occ bitboard is synced with pieces board");
                         };
 
@@ -22,20 +28,24 @@ impl<'r> Eval<'r> {
                         let pen = self.pen(p) * self.dist(t);
                         let total = wt - pen;
 
-                        match p.side {
+                        match p.side
+                        {
                                 | Black => score -= total,
                                 | White => score += total,
                         };
                 }
 
-                match self.side {
+                match self.side
+                {
                         | Black => -score,
                         | White => score,
                 }
         }
 
-        fn wt(&self, p: Piece) -> i32 {
-                match p.class {
+        fn wt(&self, p: Piece) -> i32
+        {
+                match p.class
+                {
                         | Pawn => 1000,
                         | Knight => 2000,
                         | Bishop => 3000,
@@ -45,8 +55,10 @@ impl<'r> Eval<'r> {
                 }
         }
 
-        fn pen(&self, p: Piece) -> i32 {
-                match p.class {
+        fn pen(&self, p: Piece) -> i32
+        {
+                match p.class
+                {
                         | Pawn => 25,
                         | Knight => 60,
                         | Bishop => 40,
@@ -56,7 +68,8 @@ impl<'r> Eval<'r> {
                 }
         }
 
-        fn dist(&self, t: Tile) -> i32 {
+        fn dist(&self, t: Tile) -> i32
+        {
                 stm_mvcache().mnht_dist[t.as_offset()] as i32
         }
 }

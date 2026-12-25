@@ -8,7 +8,8 @@ use crate::stack::*;
 use crate::types::*;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum MvKind {
+pub enum MvKind
+{
         #[default]
         Quiet,
         Capture,
@@ -21,25 +22,29 @@ pub enum MvKind {
 pub use MvKind::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Mv {
+pub struct Mv
+{
         pub from: Tile,
         pub to: Tile,
         pub kind: MvKind,
 }
 
 #[derive(Default, Clone, Copy)]
-pub struct MvSet {
+pub struct MvSet
+{
         pub inner: Stack<MAX_MOVES, Mv>,
 }
 
 static mut MVCACHE: mem::MaybeUninit<MvCache> = mem::MaybeUninit::zeroed();
 
-pub fn stm_mvcache() -> &'static MvCache {
+pub fn stm_mvcache() -> &'static MvCache
+{
         unsafe { MVCACHE.assume_init_ref() }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct MvCache {
+pub struct MvCache
+{
         pub rook: [Bitboard; 64],
         pub bishop: [Bitboard; 64],
         pub knight: [Bitboard; 64],
@@ -57,15 +62,19 @@ pub struct MvCache {
         pub mnht_dist: [u8; 64],
 }
 
-impl Default for &'static MvCache {
-        fn default() -> Self {
+impl Default for &'static MvCache
+{
+        fn default() -> Self
+        {
                 MvCache::generate();
                 stm_mvcache()
         }
 }
 
-impl MvCache {
-        pub fn generate() {
+impl MvCache
+{
+        pub fn generate()
+        {
                 let start = time::Instant::now();
 
                 unsafe {
@@ -85,31 +94,42 @@ impl MvCache {
                 log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
         }
 
-        pub fn attacks(&self, p: Piece, t: Tile) -> Bitboard {
-                match p.class {
-                        | Pawn => match p.side {
-                                | Black => self.bpawn[t.as_offset()],
-                                | White => self.wpawn[t.as_offset()],
-                        },
+        #[inline]
+        pub fn attacks(&self, p: Piece, t: Tile) -> Bitboard
+        {
+                #[rustfmt::skip]
+                match p.class
+                {
+                        | Pawn =>
+                        {
+                                match p.side
+                                {
+                                        | Black => self.bpawn[t.as_offset()],
+                                        | White => self.wpawn[t.as_offset()],
+                                }
+                        }
                         | Knight => self.knight[t.as_offset()],
                         | Bishop => self.bishop[t.as_offset()],
-                        | Rook => self.rook[t.as_offset()],
-                        | King => self.king[t.as_offset()],
-                        | Queen => self.rook[t.as_offset()] | self.bishop[t.as_offset()],
+                        | Rook   => self.rook[t.as_offset()],
+                        | King   => self.king[t.as_offset()],
+                        | Queen  => self.rook[t.as_offset()] | self.bishop[t.as_offset()],
                 }
         }
 }
 
-fn shift_off_board(x: u8, y: u8, dir: Dir) -> Bitboard {
+fn shift_off_board(x: u8, y: u8, dir: Dir) -> Bitboard
+{
         let mut s = Bitboard::rc(y, x);
         let mut bb = Bitboard::NULL;
-        loop {
+        loop
+        {
                 let prev = bb;
 
                 s = s.shift(dir);
                 bb |= s;
 
-                if bb == prev {
+                if bb == prev
+                {
                         break;
                 }
         }
@@ -117,49 +137,66 @@ fn shift_off_board(x: u8, y: u8, dir: Dir) -> Bitboard {
 }
 
 /// https://chessprogramming.org/Blockers_and_Beyond
-fn bnb_boards() -> [[Bitboard; 64]; 64] {
+fn bnb_boards() -> [[Bitboard; 64]; 64]
+{
         let mut out = [[Bitboard::NULL; 64]; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Tile::idx(i);
                 let (ro, co) = o.row_col();
-                for j in 0..64 {
+                for j in 0 .. 64
+                {
                         let d = Tile::idx(j);
                         let (ri, ci) = d.row_col();
 
                         let dy = ri as i8 - ro as i8;
                         let dx = ci as i8 - co as i8;
 
-                        if dy != 0 && dx != 0 && dy.abs() != dx.abs() {
+                        if dy != 0 && dx != 0 && dy.abs() != dx.abs()
+                        {
                                 continue;
                         }
 
-                        if dy == 0 {
-                                if dx > 0 {
+                        if dy == 0
+                        {
+                                if dx > 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::E);
-                                } else {
+                                }
+                                else
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::W);
                                 }
                         }
 
-                        if dx == 0 {
-                                if dy > 0 {
+                        if dx == 0
+                        {
+                                if dy > 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::S);
-                                } else {
+                                }
+                                else
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::N);
                                 }
                         }
 
-                        if dy.abs() == dx.abs() {
-                                if dy > 0 && dx > 0 {
+                        if dy.abs() == dx.abs()
+                        {
+                                if dy > 0 && dx > 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::SE);
                                 }
-                                if dy > 0 && dx < 0 {
+                                if dy > 0 && dx < 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::SW);
                                 }
-                                if dy < 0 && dx > 0 {
+                                if dy < 0 && dx > 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::NE);
                                 }
-                                if dy < 0 && dx < 0 {
+                                if dy < 0 && dx < 0
+                                {
                                         out[i as usize][j as usize] = shift_off_board(ci, ri, Dir::NW);
                                 }
                         }
@@ -168,11 +205,14 @@ fn bnb_boards() -> [[Bitboard; 64]; 64] {
         out
 }
 
-fn btwn_boards() -> [[Bitboard; 64]; 64] {
+fn btwn_boards() -> [[Bitboard; 64]; 64]
+{
         let mut out = [[Bitboard::NULL; 64]; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Tile::idx(i);
-                for j in 0..64 {
+                for j in 0 .. 64
+                {
                         let d = Tile::idx(j);
                         out[i as usize][j as usize] = o.cast(d);
                 }
@@ -180,19 +220,25 @@ fn btwn_boards() -> [[Bitboard; 64]; 64] {
         out
 }
 
-fn thrgh_boards() -> [[Bitboard; 64]; 64] {
+fn thrgh_boards() -> [[Bitboard; 64]; 64]
+{
         let mut out = [[Bitboard::NULL; 64]; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Tile::idx(i);
                 let (ro, co) = o.row_col();
-                for j in 0..64 {
+                for j in 0 .. 64
+                {
                         let d = Tile::idx(j);
 
-                        if o == d {
+                        if o == d
+                        {
                                 continue;
                         }
 
-                        let Some(dir) = o.dir(d) else {
+                        let Some(dir) = o.dir(d)
+                        else
+                        {
                                 continue;
                         };
 
@@ -203,9 +249,11 @@ fn thrgh_boards() -> [[Bitboard; 64]; 64] {
         out
 }
 
-fn mnht_dist() -> [u8; 64] {
+fn mnht_dist() -> [u8; 64]
+{
         let mut out = [0; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let t = Tile::idx(i);
                 let r = t.row() as i8;
                 let c = t.col() as i8;
@@ -215,10 +263,14 @@ fn mnht_dist() -> [u8; 64] {
         out
 }
 
-fn castle_mask() -> EnumMap<4, Bitboard, CanCastle> {
+fn castle_mask() -> EnumMap<4, Bitboard, CanCastle>
+{
         let mut out = EnumMap::default();
-        for cc in CAN_CASTLE {
-                out[cc] = match cc {
+        for cc in CAN_CASTLE
+        {
+                #[rustfmt::skip]
+                out[cc] = match cc
+                {
                         | BlackQueen => Bitboard::NULL | Tile::D8 | Tile::C8 | Tile::B8,
                         | BlackKing => Bitboard::NULL | Tile::F8 | Tile::G8,
                         | WhiteQueen => Bitboard::NULL | Tile::D1 | Tile::C1 | Tile::B1,
@@ -228,14 +280,17 @@ fn castle_mask() -> EnumMap<4, Bitboard, CanCastle> {
         out
 }
 
-fn bpawn_attack() -> [Bitboard; 64] {
+fn bpawn_attack() -> [Bitboard; 64]
+{
         let mut pawn = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
 
                 bb |= o.shift(Dir::S);
-                if o & Bitboard::RANK7 > 0 {
+                if o & Bitboard::RANK7 > 0
+                {
                         bb |= o.shift(Dir::S).shift(Dir::S);
                 }
 
@@ -244,14 +299,17 @@ fn bpawn_attack() -> [Bitboard; 64] {
         pawn
 }
 
-fn wpawn_attack() -> [Bitboard; 64] {
+fn wpawn_attack() -> [Bitboard; 64]
+{
         let mut pawn = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
 
                 bb |= o.shift(Dir::N);
-                if o & Bitboard::RANK2 > 0 {
+                if o & Bitboard::RANK2 > 0
+                {
                         bb |= o.shift(Dir::N).shift(Dir::N);
                 }
 
@@ -260,14 +318,17 @@ fn wpawn_attack() -> [Bitboard; 64] {
         pawn
 }
 
-fn rook_attack() -> [Bitboard; 64] {
+fn rook_attack() -> [Bitboard; 64]
+{
         let mut rook = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
                 let (mut n, mut s, mut e, mut w) = (o, o, o, o);
 
-                loop {
+                loop
+                {
                         let prev = bb;
 
                         n = n.shift(Dir::N);
@@ -277,7 +338,8 @@ fn rook_attack() -> [Bitboard; 64] {
 
                         bb |= n | s | e | w;
 
-                        if bb == prev {
+                        if bb == prev
+                        {
                                 break;
                         }
                 }
@@ -287,14 +349,17 @@ fn rook_attack() -> [Bitboard; 64] {
         rook
 }
 
-fn bisohp_attack() -> [Bitboard; 64] {
+fn bisohp_attack() -> [Bitboard; 64]
+{
         let mut bishop = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
                 let (mut ne, mut se, mut nw, mut sw) = (o, o, o, o);
 
-                loop {
+                loop
+                {
                         let prev = bb;
 
                         ne = ne.shift(Dir::N).shift(Dir::E);
@@ -304,7 +369,8 @@ fn bisohp_attack() -> [Bitboard; 64] {
 
                         bb |= ne | se | nw | sw;
 
-                        if bb == prev {
+                        if bb == prev
+                        {
                                 break;
                         }
                 }
@@ -314,9 +380,11 @@ fn bisohp_attack() -> [Bitboard; 64] {
         bishop
 }
 
-fn knight_attack() -> [Bitboard; 64] {
+fn knight_attack() -> [Bitboard; 64]
+{
         let mut knight = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
 
@@ -334,13 +402,16 @@ fn knight_attack() -> [Bitboard; 64] {
         knight
 }
 
-fn king_attack() -> [Bitboard; 64] {
+fn king_attack() -> [Bitboard; 64]
+{
         let mut king = [Bitboard::NULL; 64];
-        for i in 0..64 {
+        for i in 0 .. 64
+        {
                 let o = Bitboard::idx(i);
                 let mut bb = Bitboard::NULL;
 
-                for d in DIRS {
+                for d in DIRS
+                {
                         bb |= o.shift(d);
                 }
 
@@ -351,7 +422,8 @@ fn king_attack() -> [Bitboard; 64] {
 
 // https://peterellisjones.com/posts/generating-legal-chess-moves-efficiently/
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum CheckMask {
+pub enum CheckMask
+{
         Danger,
         Check,
         Push,
@@ -361,7 +433,8 @@ pub enum CheckMask {
 pub use CheckMask::*;
 
 #[derive(Debug)]
-pub struct MvGen<'r> {
+pub struct MvGen<'r>
+{
         pub cache: &'r MvCache,
         pub board: &'r Board,
         pub side: Side,
@@ -371,48 +444,66 @@ pub struct MvGen<'r> {
         pub masks: EnumMap<4, Bitboard, CheckMask>,
 }
 
-impl<'r> MvGen<'r> {
-        pub fn generate<const Q: bool>(&mut self, mvset: &mut MvSet) {
+impl<'r> MvGen<'r>
+{
+        pub fn generate<const Q: bool>(&mut self, mvset: &mut MvSet)
+        {
                 let s = self.side;
                 self.fill_masks();
 
-                if self.masks[Check].count_ones() > 1 {
+                if self.masks[Check].count_ones() > 1
+                {
                         self.king_moves::<Q>(mvset, self.board.bb(s, King), Piece::new(s, King));
                         return;
                 }
 
-                for c in CLASSES {
+                for c in CLASSES
+                {
                         let ps = self.board.bb(s, c);
                         let p = Piece::new(s, c);
-                        match c {
-                                | Pawn => self.pawn_moves::<Q>(mvset, ps, p),
+                        #[rustfmt::skip]
+                        match c
+                        {
+                                | Pawn   => self.pawn_moves::<Q>(mvset, ps, p),
                                 | Knight => self.jump_moves::<Q>(mvset, ps, p),
-                                | King => self.king_moves::<Q>(mvset, ps, p),
+                                | King   => self.king_moves::<Q>(mvset, ps, p),
                                 | Bishop | Rook | Queen => self.slide_moves::<Q>(mvset, ps, p),
                         }
                 }
         }
 
-        pub fn pawn_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
-                for f in ps {
+        pub fn pawn_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece)
+        {
+                for f in ps
+                {
                         let legal = self.legal_mask(f);
 
                         let mut a = self.pawn_attacks(f, p) & !Bitboard::RANK1 & !Bitboard::RANK8;
                         a &= !self.board.side[p.side];
                         a &= self.board.side[!p.side] & legal;
 
-                        for t in a {
-                                mvset.push(Mv { from: f, to: t, kind: Capture });
+                        for t in a
+                        {
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: Capture,
+                                });
                         }
 
                         self.apply_promotions::<Q>(f, p, mvset);
                         if let Some(ep) = self.is_en_passant(f, p)
                                 && self.is_en_passant_legal(f, ep)
                         {
-                                mvset.push(Mv { from: f, to: ep, kind: EnPassant });
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: ep,
+                                        kind: EnPassant,
+                                });
                         }
 
-                        if !Q {
+                        if !Q
+                        {
                                 continue;
                         }
 
@@ -420,87 +511,136 @@ impl<'r> MvGen<'r> {
                         q = self.blockers(q, f);
                         q &= !self.board.occupancy() & legal;
 
-                        for t in q {
-                                mvset.push(Mv { from: f, to: t, kind: Quiet });
+                        for t in q
+                        {
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: Quiet,
+                                });
                         }
                 }
         }
 
-        pub fn jump_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
-                for f in ps {
+        pub fn jump_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece)
+        {
+                for f in ps
+                {
                         let mut a = self.cache.attacks(p, f);
                         a &= !self.board.side[p.side] & self.legal_mask(f);
 
-                        for t in a {
-                                let mt = if self.board.side[!p.side] & t > 0 {
+                        for t in a
+                        {
+                                let mt = if self.board.side[!p.side] & t > 0
+                                {
                                         Capture
-                                } else {
-                                        if !Q {
+                                }
+                                else
+                                {
+                                        if !Q
+                                        {
                                                 continue;
-                                        } else {
+                                        }
+                                        else
+                                        {
                                                 Quiet
                                         }
                                 };
 
-                                mvset.push(Mv { from: f, to: t, kind: mt });
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: mt,
+                                });
                         }
                 }
         }
 
-        pub fn king_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
-                for f in ps {
+        pub fn king_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece)
+        {
+                for f in ps
+                {
                         let a = self.cache.attacks(p, f) & !self.masks[Danger] & !self.board.side[p.side];
 
-                        for t in a {
-                                let mt = if self.board.side[!p.side] & t > 0 {
+                        for t in a
+                        {
+                                let mt = if self.board.side[!p.side] & t > 0
+                                {
                                         Capture
-                                } else {
-                                        if !Q {
+                                }
+                                else
+                                {
+                                        if !Q
+                                        {
                                                 continue;
-                                        } else {
+                                        }
+                                        else
+                                        {
                                                 Quiet
                                         }
                                 };
 
-                                mvset.push(Mv { from: f, to: t, kind: mt });
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: mt,
+                                });
                         }
 
-                        if Q {
+                        if Q
+                        {
                                 self.apply_castles(f, p, mvset);
                         }
                 }
         }
 
-        pub fn slide_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece) {
-                for f in ps {
+        pub fn slide_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece)
+        {
+                for f in ps
+                {
                         let mut a = self.cache.attacks(p, f);
                         a = self.blockers(a, f);
                         a &= !self.board.side[p.side] & self.legal_mask(f);
 
-                        for t in a {
-                                let mt = if self.board.side[!p.side] & t > 0 {
+                        for t in a
+                        {
+                                let mt = if self.board.side[!p.side] & t > 0
+                                {
                                         Capture
-                                } else {
-                                        if !Q {
+                                }
+                                else
+                                {
+                                        if !Q
+                                        {
                                                 continue;
-                                        } else {
+                                        }
+                                        else
+                                        {
                                                 Quiet
                                         }
                                 };
 
-                                mvset.push(Mv { from: f, to: t, kind: mt });
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: mt,
+                                });
                         }
                 }
         }
 
-        fn legal_mask(&self, f: Tile) -> Bitboard {
+        #[inline]
+        fn legal_mask(&self, f: Tile) -> Bitboard
+        {
                 let mut out = Bitboard::ALL;
 
-                if self.masks[Check] > 0 {
+                if self.masks[Check] > 0
+                {
                         out &= self.masks[Check] | self.masks[Push];
                 }
 
-                if self.masks[Pinned] & f > 0 {
+                if self.masks[Pinned] & f > 0
+                {
                         let k = self.board.king_sq(self.side);
                         out &= self.cache.thrgh[k.as_offset()][f.as_offset()];
                 }
@@ -508,66 +648,86 @@ impl<'r> MvGen<'r> {
                 out
         }
 
-        fn blockers(&self, mut bb: Bitboard, t: Tile) -> Bitboard {
+        #[inline]
+        fn blockers(&self, mut bb: Bitboard, t: Tile) -> Bitboard
+        {
                 let mut ts = bb;
                 bb &= self.board.occupancy();
-                for b in bb {
+                for b in bb
+                {
                         ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
                 }
                 ts
         }
 
-        fn blockers_ignore(&self, mut bb: Bitboard, t: Tile, i: Bitboard) -> Bitboard {
+        #[inline]
+        fn blockers_ignore(&self, mut bb: Bitboard, t: Tile, i: Bitboard) -> Bitboard
+        {
                 let mut ts = bb;
                 bb &= self.board.occupancy() & !i;
-                for b in bb {
+                for b in bb
+                {
                         ts &= !self.cache.bnb[t.as_offset()][b.as_offset()];
                 }
                 ts
         }
 
-        fn pawn_attacks(&self, f: Tile, p: Piece) -> Bitboard {
-                match p.side {
-                        | Black => {
+        #[inline]
+        fn pawn_attacks(&self, f: Tile, p: Piece) -> Bitboard
+        {
+                match p.side
+                {
+                        | Black =>
+                        {
                                 Bitboard::from_tile(f).shift(Dir::SE) | Bitboard::from_tile(f).shift(Dir::SW)
                         }
 
-                        | White => {
+                        | White =>
+                        {
                                 Bitboard::from_tile(f).shift(Dir::NE) | Bitboard::from_tile(f).shift(Dir::NW)
                         }
                 }
         }
 
         // rnbqkbnr/p1pp1ppp/1p6/3Pp3/8/8/PPP1PPPP/RNBQKBNR w KQkq e6 0 3
-        fn is_en_passant(&self, f: Tile, p: Piece) -> Option<Tile> {
+        #[inline]
+        fn is_en_passant(&self, f: Tile, p: Piece) -> Option<Tile>
+        {
                 let ep = self.ep?;
 
                 let mut a = self.pawn_attacks(f, p);
                 a &= ep;
 
-                if a > 0 {
+                if a > 0
+                {
                         return Some(ep);
                 }
 
                 None
         }
 
-        fn is_en_passant_legal(&self, f: Tile, t: Tile) -> bool {
+        #[inline]
+        fn is_en_passant_legal(&self, f: Tile, t: Tile) -> bool
+        {
                 let k = self.board.king_sq(self.side);
-                let d = match self.side {
+                let d = match self.side
+                {
                         | Black => Dir::N,
                         | White => Dir::S,
                 };
                 let v = t.shift(d);
 
-                if self.masks[Check] & v == 0 && self.masks[Check].count_ones() > 0 {
+                if self.masks[Check] & v == 0 && self.masks[Check].count_ones() > 0
+                {
                         return false;
                 }
 
                 let occ = (self.board.occupancy() & !Bitboard::from_tile(f) & !Bitboard::from_tile(v)) | t;
 
-                for s in self.snipe_mask(k) {
-                        if self.cache.btwn[k.as_offset()][s.as_offset()] & occ == 0 {
+                for s in self.snipe_mask(k)
+                {
+                        if self.cache.btwn[k.as_offset()][s.as_offset()] & occ == 0
+                        {
                                 return false;
                         }
                 }
@@ -576,92 +736,137 @@ impl<'r> MvGen<'r> {
         }
 
         // rnbqkbnr/pp4pp/3ppp2/2p5/5P2/3P1NP1/PPP1P1BP/RNBQK2R w KQkq - 0 6
-        fn can_castle(&self, f: Tile, r: CanCastle, dir: Dir) -> Option<Tile> {
-                if !self.castle.contains(r) {
+        #[inline]
+        fn can_castle(&self, f: Tile, r: CanCastle, dir: Dir) -> Option<Tile>
+        {
+                if !self.castle.contains(r)
+                {
                         return None;
                 }
 
-                if self.cache.castle_mask[r] & self.board.occupancy() > 0 {
+                if self.cache.castle_mask[r] & self.board.occupancy() > 0
+                {
                         return None;
                 }
 
                 let c = f.shift(dir);
                 let t = c.shift(dir);
-                if self.masks[Danger] & (Bitboard::NULL | f | c | t) > 0 {
+                if self.masks[Danger] & (Bitboard::NULL | f | c | t) > 0
+                {
                         return None;
                 }
 
                 Some(t)
         }
 
-        fn apply_castles(&self, f: Tile, p: Piece, mvset: &mut MvSet) {
-                let (h, k, q) = match p.side {
+        #[inline]
+        fn apply_castles(&self, f: Tile, p: Piece, mvset: &mut MvSet)
+        {
+                let (h, k, q) = match p.side
+                {
                         | Black => (Tile::E8, BlackKing, BlackQueen),
                         | White => (Tile::E1, WhiteKing, WhiteQueen),
                 };
 
-                if f != h {
+                if f != h
+                {
                         return;
                 }
 
-                if let Some(t) = self.can_castle(f, k, Dir::E) {
-                        mvset.push(Mv { from: f, to: t, kind: Castle });
+                if let Some(t) = self.can_castle(f, k, Dir::E)
+                {
+                        mvset.push(Mv {
+                                from: f,
+                                to: t,
+                                kind: Castle,
+                        });
                 }
-                if let Some(t) = self.can_castle(f, q, Dir::W) {
-                        mvset.push(Mv { from: f, to: t, kind: Castle });
+                if let Some(t) = self.can_castle(f, q, Dir::W)
+                {
+                        mvset.push(Mv {
+                                from: f,
+                                to: t,
+                                kind: Castle,
+                        });
                 }
         }
 
-        fn apply_promotions<const Q: bool>(&self, f: Tile, p: Piece, mvset: &mut MvSet) {
+        #[inline]
+        fn apply_promotions<const Q: bool>(&self, f: Tile, p: Piece, mvset: &mut MvSet)
+        {
                 let legal = self.legal_mask(f);
-                let (r, d) = match p.side {
+                let (r, d) = match p.side
+                {
                         | Black => (Bitboard::RANK2, Dir::S),
                         | White => (Bitboard::RANK7, Dir::N),
                 };
 
-                if r & f == 0 {
+                if r & f == 0
+                {
                         return;
                 }
 
                 let mut a = self.pawn_attacks(f, p);
                 a &= self.board.side[!p.side] & legal;
-                for t in a {
-                        for c in CLASSES_PROMO {
-                                mvset.push(Mv { from: f, to: t, kind: CapturePromotion(c) });
+                for t in a
+                {
+                        for c in CLASSES_PROMO
+                        {
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: CapturePromotion(c),
+                                });
                         }
                 }
 
-                if !Q {
+                if !Q
+                {
                         return;
                 }
 
                 let t = f.shift(d);
-                if self.board.occupancy() & t == 0 && legal & t > 0 {
-                        for c in CLASSES_PROMO {
-                                mvset.push(Mv { from: f, to: t, kind: QuietPromotion(c) });
+                if self.board.occupancy() & t == 0 && legal & t > 0
+                {
+                        for c in CLASSES_PROMO
+                        {
+                                mvset.push(Mv {
+                                        from: f,
+                                        to: t,
+                                        kind: QuietPromotion(c),
+                                });
                         }
                 }
         }
 
-        fn fill_masks(&mut self) {
+        #[inline]
+        #[rustfmt::skip]
+        fn fill_masks(&mut self)
+        {
                 self.masks[Danger] = self.attacked_mask();
-                self.masks[Check] = self.checked_mask();
-                self.masks[Push] = self.push_mask();
+                self.masks[Check]  = self.checked_mask();
+                self.masks[Push]   = self.push_mask();
                 self.masks[Pinned] = self.pinned_mask();
         }
 
-        fn attacked_mask(&self) -> Bitboard {
+        #[inline]
+        fn attacked_mask(&self) -> Bitboard
+        {
                 let s = !self.side;
                 let mut out = Bitboard::NULL;
 
-                for c in CLASSES {
+                for c in CLASSES
+                {
                         let ps = self.board.bb(s, c);
-                        for f in ps {
+                        for f in ps
+                        {
                                 let p = Piece::new(s, c);
-                                let a = match c {
+                                let a = match c
+                                {
                                         | Pawn => self.pawn_attacks(f, p),
                                         | Knight | King => self.cache.attacks(p, f),
-                                        | Bishop | Rook | Queen => {
+                                        | Bishop | Rook | Queen =>
+                                        {
                                                 let a = self.cache.attacks(p, f);
                                                 let k = self.board.class[King] & self.board.side[!s];
                                                 self.blockers_ignore(a, f, k)
@@ -674,24 +879,30 @@ impl<'r> MvGen<'r> {
                 out
         }
 
-        fn checked_mask(&self) -> Bitboard {
+        #[inline]
+        fn checked_mask(&self) -> Bitboard
+        {
                 let s = !self.side;
                 let t = self.board.king_sq(self.side);
                 let mut out = Bitboard::NULL;
 
-                for c in CLASSES_NONKING {
+                for c in CLASSES_NONKING
+                {
                         let p = Piece::new(s, c);
-                        let a = match c {
+                        let a = match c
+                        {
                                 | Pawn => self.pawn_attacks(t, Piece::new(self.side, Pawn)),
                                 | Knight | King => self.cache.attacks(p, t),
-                                | Bishop | Rook | Queen => {
+                                | Bishop | Rook | Queen =>
+                                {
                                         let a = self.cache.attacks(p, t);
                                         self.blockers(a, t)
                                 }
                         };
 
                         let check = a & self.board.bb(s, c);
-                        if check > 0 {
+                        if check > 0
+                        {
                                 out |= check;
                         }
                 }
@@ -699,24 +910,31 @@ impl<'r> MvGen<'r> {
                 out
         }
 
-        fn push_mask(&self) -> Bitboard {
+        #[inline]
+        fn push_mask(&self) -> Bitboard
+        {
                 let k = self.board.king_sq(self.side);
                 let mut out = Bitboard::NULL;
 
-                for c in self.masks[Check] {
+                for c in self.masks[Check]
+                {
                         out |= self.cache.btwn[k.as_offset()][c.as_offset()];
                 }
                 out
         }
 
-        fn pinned_mask(&self) -> Bitboard {
+        #[inline]
+        fn pinned_mask(&self) -> Bitboard
+        {
                 let k = self.board.king_sq(self.side);
                 let sn = self.snipe_mask(k);
                 let mut out = Bitboard::NULL;
 
-                for s in sn {
+                for s in sn
+                {
                         let btwn = self.cache.btwn[s.as_offset()][k.as_offset()] & self.board.occupancy();
-                        if btwn.count_ones() == 1 {
+                        if btwn.count_ones() == 1
+                        {
                                 out |= btwn & self.board.side[self.side];
                         }
                 }
@@ -724,7 +942,9 @@ impl<'r> MvGen<'r> {
                 out
         }
 
-        fn snipe_mask(&self, f: Tile) -> Bitboard {
+        #[inline]
+        fn snipe_mask(&self, f: Tile) -> Bitboard
+        {
                 let f = f.as_offset();
                 let e = !self.side;
 
@@ -737,7 +957,8 @@ impl<'r> MvGen<'r> {
 }
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
         use std::time;
 
         use super::*;
@@ -748,11 +969,17 @@ mod tests {
 
         type T = Tile;
 
-        fn from_board(board: Board, side: Side) -> Position {
-                Position { board, side, ..Default::default() }
+        fn from_board(board: Board, side: Side) -> Position
+        {
+                Position {
+                        board,
+                        side,
+                        ..Default::default()
+                }
         }
 
-        fn get_mvgen<'r>(chess: &'r Position) -> MvGen<'r> {
+        fn get_mvgen<'r>(chess: &'r Position) -> MvGen<'r>
+        {
                 MvCache::generate();
                 MvGen {
                         cache: stm_mvcache(),
@@ -765,14 +992,16 @@ mod tests {
         }
 
         #[test]
-        fn mvcache_is_quick() {
+        fn mvcache_is_quick()
+        {
                 let start = time::Instant::now();
                 MvCache::generate();
                 assert2::assert!(start.elapsed().as_millis() < 25);
         }
 
         #[test]
-        fn so_e() {
+        fn so_e()
+        {
                 assert2::assert!(
                         shift_off_board(0, 0, Dir::E)
                                 == bb!(
@@ -789,7 +1018,8 @@ mod tests {
         }
 
         #[test]
-        fn so_w() {
+        fn so_w()
+        {
                 assert2::assert!(
                         shift_off_board(7, 0, Dir::W)
                                 == bb!(
@@ -806,7 +1036,8 @@ mod tests {
         }
 
         #[test]
-        fn so_s() {
+        fn so_s()
+        {
                 assert2::assert!(
                         shift_off_board(0, 0, Dir::S)
                                 == bb!(
@@ -823,7 +1054,8 @@ mod tests {
         }
 
         #[test]
-        fn so_n() {
+        fn so_n()
+        {
                 assert2::assert!(
                         shift_off_board(0, 7, Dir::N)
                                 == bb!(
@@ -840,7 +1072,8 @@ mod tests {
         }
 
         #[test]
-        fn so_ne() {
+        fn so_ne()
+        {
                 assert2::assert!(
                         shift_off_board(0, 7, Dir::NE)
                                 == bb!(
@@ -857,7 +1090,8 @@ mod tests {
         }
 
         #[test]
-        fn so_nw() {
+        fn so_nw()
+        {
                 assert2::assert!(
                         shift_off_board(7, 7, Dir::NW)
                                 == bb!(
@@ -874,7 +1108,8 @@ mod tests {
         }
 
         #[test]
-        fn so_se() {
+        fn so_se()
+        {
                 assert2::assert!(
                         shift_off_board(0, 0, Dir::SE)
                                 == bb!(
@@ -891,7 +1126,8 @@ mod tests {
         }
 
         #[test]
-        fn so_sw() {
+        fn so_sw()
+        {
                 assert2::assert!(
                         shift_off_board(7, 0, Dir::SW)
                                 == bb!(
@@ -908,7 +1144,8 @@ mod tests {
         }
 
         #[test]
-        fn quiescence_gen() -> anyhow::Result<()> {
+        fn quiescence_gen() -> anyhow::Result<()>
+        {
                 let res =
                         q_perft_fen(" r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - ", 5)?;
                 assert2::assert!(res.nodes > 10);
@@ -917,7 +1154,8 @@ mod tests {
         }
 
         #[test]
-        fn control_gen() -> anyhow::Result<()> {
+        fn control_gen() -> anyhow::Result<()>
+        {
                 let res = perft_fen(" r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - ", 5)?;
                 assert2::assert!(res.nodes > 100);
                 assert2::assert!(res.nodes != res.captures);
@@ -925,7 +1163,8 @@ mod tests {
         }
 
         #[test]
-        fn opp_attacks_base() {
+        fn opp_attacks_base()
+        {
                 let mut board = Board::default();
                 board.put(Piece::new(Black, Rook), T::A1);
 
@@ -942,7 +1181,8 @@ mod tests {
         }
 
         #[test]
-        fn opp_attacks_ignore_king() {
+        fn opp_attacks_ignore_king()
+        {
                 let mut board = Board::default();
                 board.put(Piece::new(Black, Rook), T::A1);
                 board.put(Piece::new(White, King), T::A4);
@@ -961,7 +1201,8 @@ mod tests {
         }
 
         #[test]
-        fn pinned_rook() -> anyhow::Result<()> {
+        fn pinned_rook() -> anyhow::Result<()>
+        {
                 let pos = Position::from_fen("8/8/8/8/q7/R7/8/K7 w - - 0 1")?;
                 let mut mvset = MvSet::default();
                 get_mvgen(&pos).generate::<true>(&mut mvset);
@@ -985,7 +1226,8 @@ mod tests {
         }
 
         #[test]
-        fn pinned_bishop() -> anyhow::Result<()> {
+        fn pinned_bishop() -> anyhow::Result<()>
+        {
                 let pos = Position::from_fen("8/8/8/8/3q4/2B5/8/K7 w - - 0 1")?;
                 let mut mvset = MvSet::default();
                 get_mvgen(&pos).generate::<true>(&mut mvset);

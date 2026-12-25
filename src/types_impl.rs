@@ -5,21 +5,28 @@ use anyhow::anyhow;
 
 use crate::types::*;
 
-impl From<Side> for usize {
-        fn from(value: Side) -> Self {
+impl From<Side> for usize
+{
+        fn from(value: Side) -> Self
+        {
                 value as usize
         }
 }
 
-impl From<Class> for usize {
-        fn from(value: Class) -> Self {
+impl From<Class> for usize
+{
+        fn from(value: Class) -> Self
+        {
                 value as usize
         }
 }
 
-impl From<CanCastle> for usize {
-        fn from(value: CanCastle) -> Self {
-                match value {
+impl From<CanCastle> for usize
+{
+        fn from(value: CanCastle) -> Self
+        {
+                match value
+                {
                         | BlackQueen => 0,
                         | BlackKing => 1,
                         | WhiteQueen => 2,
@@ -28,11 +35,14 @@ impl From<CanCastle> for usize {
         }
 }
 
-impl TryFrom<char> for Class {
+impl TryFrom<char> for Class
+{
         type Error = anyhow::Error;
 
-        fn try_from(value: char) -> Result<Self, Self::Error> {
-                Ok(match value.to_ascii_lowercase() {
+        fn try_from(value: char) -> Result<Self, Self::Error>
+        {
+                Ok(match value.to_ascii_lowercase()
+                {
                         | 'p' => Pawn,
                         | 'r' => Rook,
                         | 'b' => Bishop,
@@ -44,12 +54,15 @@ impl TryFrom<char> for Class {
         }
 }
 
-impl fmt::Display for Class {
-        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+impl fmt::Display for Class
+{
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
+        {
                 write!(
                         fmt,
                         "{}",
-                        match self {
+                        match self
+                        {
                                 | Pawn => "p",
                                 | Knight => "n",
                                 | Bishop => "b",
@@ -61,12 +74,15 @@ impl fmt::Display for Class {
         }
 }
 
-impl TryFrom<char> for Piece {
+impl TryFrom<char> for Piece
+{
         type Error = anyhow::Error;
 
-        fn try_from(value: char) -> Result<Self, Self::Error> {
+        fn try_from(value: char) -> Result<Self, Self::Error>
+        {
                 Ok(Piece {
-                        side: match value.is_lowercase() {
+                        side: match value.is_lowercase()
+                        {
                                 | true => Black,
                                 | false => White,
                         },
@@ -75,11 +91,14 @@ impl TryFrom<char> for Piece {
         }
 }
 
-impl TryFrom<Piece> for char {
+impl TryFrom<Piece> for char
+{
         type Error = anyhow::Error;
 
-        fn try_from(value: Piece) -> Result<Self, Self::Error> {
-                let mut chr = match value.class {
+        fn try_from(value: Piece) -> Result<Self, Self::Error>
+        {
+                let mut chr = match value.class
+                {
                         | Pawn => 'p',
                         | Knight => 'n',
                         | Bishop => 'b',
@@ -87,7 +106,8 @@ impl TryFrom<Piece> for char {
                         | Queen => 'q',
                         | King => 'k',
                 };
-                match value.side {
+                match value.side
+                {
                         | Black => chr = chr.to_ascii_lowercase(),
                         | White => chr = chr.to_ascii_uppercase(),
                 }
@@ -95,37 +115,46 @@ impl TryFrom<Piece> for char {
         }
 }
 
-impl fmt::Display for Piece {
-        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+impl fmt::Display for Piece
+{
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
+        {
                 write!(
                         fmt,
                         "{}",
-                        match self.side {
-                                | Black => match self.class {
-                                        | Pawn => "\u{265F}",
-                                        | Rook => "\u{265C}",
-                                        | Bishop => "\u{265D}",
-                                        | Knight => "\u{265E}",
-                                        | Queen => "\u{265B}",
-                                        | King => "\u{265A}",
-                                },
-                                | White => match self.class {
-                                        | Pawn => "\u{2659}",
-                                        | Rook => "\u{2656}",
-                                        | Bishop => "\u{2657}",
-                                        | Knight => "\u{2658}",
-                                        | Queen => "\u{2655}",
-                                        | King => "\u{2654}",
-                                },
+                        match self.side
+                        {
+                                | Black =>
+                                        match self.class
+                                        {
+                                                | Pawn => "\u{265F}",
+                                                | Rook => "\u{265C}",
+                                                | Bishop => "\u{265D}",
+                                                | Knight => "\u{265E}",
+                                                | Queen => "\u{265B}",
+                                                | King => "\u{265A}",
+                                        },
+                                | White =>
+                                        match self.class
+                                        {
+                                                | Pawn => "\u{2659}",
+                                                | Rook => "\u{2656}",
+                                                | Bishop => "\u{2657}",
+                                                | Knight => "\u{2658}",
+                                                | Queen => "\u{2655}",
+                                                | King => "\u{2654}",
+                                        },
                         }
                 )
         }
 }
 
-impl str::FromStr for Tile {
+impl str::FromStr for Tile
+{
         type Err = anyhow::Error;
 
-        fn from_str(str: &str) -> Result<Self, Self::Err> {
+        fn from_str(str: &str) -> Result<Self, Self::Err>
+        {
                 let bytes = str.as_bytes();
                 let r = bytes[1] - b'0';
                 let f = bytes[0] as char;
@@ -133,24 +162,33 @@ impl str::FromStr for Tile {
         }
 }
 
-impl fmt::Display for Tile {
-        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+impl fmt::Display for Tile
+{
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
+        {
                 let (r, f) = self.rank_file();
                 write!(fmt, "{}{}", f, r)
         }
 }
 
-impl fmt::Debug for Bitboard {
-        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+impl fmt::Debug for Bitboard
+{
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
+        {
                 write!(fmt, "\n{}", self)
         }
 }
 
-impl fmt::Display for Bitboard {
-        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-                for row in 0..8 {
-                        for col in 0..8 {
-                                if col > 0 {
+impl fmt::Display for Bitboard
+{
+        fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
+        {
+                for row in 0 .. 8
+                {
+                        for col in 0 .. 8
+                        {
+                                if col > 0
+                                {
                                         write!(fmt, " ")?;
                                 }
                                 write!(fmt, "{}", if (*self & rc(row, col)).nonzero() { '1' } else { '0' })?;
@@ -162,13 +200,15 @@ impl fmt::Display for Bitboard {
 }
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
         use std::str::FromStr;
 
         use super::*;
 
         #[test]
-        fn tile_from_str() -> anyhow::Result<()> {
+        fn tile_from_str() -> anyhow::Result<()>
+        {
                 assert2::assert!(Tile::from_str("a1")? == Tile::A1);
                 assert2::assert!(Tile::from_str("a8")? == Tile::A8);
                 assert2::assert!(Tile::from_str("h1")? == Tile::H1);

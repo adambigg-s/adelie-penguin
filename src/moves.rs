@@ -1208,15 +1208,13 @@ mod tests
                 get_mvgen(&pos).generate::<true>(&mut mvset);
                 let rook_quiet = mvset
                         .iter()
-                        .filter(|mv| unsafe {
-                                let mv = mv.assume_init_read();
+                        .filter(|mv| {
                                 pos.board.get(mv.from).is_some_and(|f| f.class == Rook && mv.kind == Quiet)
                         })
                         .collect::<Vec<_>>();
                 let rook_capture = mvset
                         .iter()
-                        .filter(|mv| unsafe {
-                                let mv = mv.assume_init_read();
+                        .filter(|mv| {
                                 pos.board.get(mv.from).is_some_and(|f| f.class == Rook && mv.kind == Capture)
                         })
                         .collect::<Vec<_>>();
@@ -1233,15 +1231,13 @@ mod tests
                 get_mvgen(&pos).generate::<true>(&mut mvset);
                 let bishop_quiet = mvset
                         .iter()
-                        .filter(|mv| unsafe {
-                                let mv = mv.assume_init_read();
+                        .filter(|mv| {
                                 pos.board.get(mv.from).is_some_and(|f| f.class == Bishop && mv.kind == Quiet)
                         })
                         .collect::<Vec<_>>();
                 let bishop_capture = mvset
                         .iter()
-                        .filter(|mv| unsafe {
-                                let mv = mv.assume_init_read();
+                        .filter(|mv| {
                                 pos.board
                                         .get(mv.from)
                                         .is_some_and(|f| f.class == Bishop && mv.kind == Capture)

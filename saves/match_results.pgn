@@ -1,273 +1,802 @@
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
+[Date "2026.12.25"]
 [Round "1"]
-[White "Adelie"]
+[White "Adelie Hard"]
 [Black "Stockfish Easy"]
 [Result "0-1"]
 [ECO "A00"]
-[GameDuration "00:00:10"]
-[GameEndTime "2026-12-24T18:13:18.000 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:13:07.382 Eastern Standard Time"]
+[GameDuration "00:01:53"]
+[GameEndTime "2026-12-25T19:37:59.946 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:36:06.597 Eastern Standard Time"]
 [Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "4"]
-[Termination "time forfeit"]
-[TimeControl "10"]
+[PlyCount "54"]
+[TimeControl "100"]
 
-1. Nc3 {4.7s} d5 {+0.06/17 0.21s} 2. e3 {5.0s}
-Nf6 {+0.20/17 0.21s, White loses on time} 0-1
+1. Nc3 {5.0s} d5 {-0.04/23 2.4s} 2. Nf3 {4.8s} Nf6 {+0.10/25 2.5s} 3. d4 {4.5s}
+c5 {+0.13/29 4.7s} 4. dxc5 {4.3s} Nc6 {+0.13/22 0.74s} 5. Nd4 {4.1s}
+e5 {+1.14/22 1.2s} 6. Nxc6 {3.9s} bxc6 {+1.05/22 1.9s} 7. b4 {3.7s}
+a5 {+3.36/20 1.3s} 8. Na4 {3.5s} axb4 {+3.54/22 1.7s} 9. Nb6 {3.3s}
+Ra5 {+3.45/25 1.2s} 10. f4 {3.2s} Be6 {+7.65/26 2.1s} 11. c3 {3.0s}
+bxc3 {+7.68/26 2.7s} 12. fxe5 {2.8s} Ne4 {+9.06/24 0.90s} 13. Na4 {2.7s}
+Qh4+ {+9.19/29 1.5s} 14. g3 {2.6s} Nxg3 {+9.65/30 1.3s} 15. Bg5 {2.4s}
+Qxg5 {+9.75/26 1.2s} 16. Rg1 {2.3s} Qxe5 {+9.86/26 1.3s} 17. Rxg3 {2.2s}
+c2 {+9.93/25 1.4s} 18. Qc1 {2.1s} Rxa4 {+10.52/27 1.2s} 19. Re3 {2.0s}
+Re4 {+11.65/24 1.2s} 20. Rxe4 {1.9s} dxe4 {+11.75/31 1.1s} 21. Kd2 {1.8s}
+e3+ {+M13/59 1.2s} 22. Kxc2 {1.7s} Qxc5+ {+M11/66 1.3s} 23. Kb2 {1.6s}
+Qb4+ {+M9/119 1.2s} 24. Kc2 {1.5s} Bf5+ {+M7/245 0.84s} 25. Kd1 {1.5s}
+Qa4+ {+M5/245 0.081s} 26. Ke1 {1.4s} Bb4+ {+M3/1 0.001s} 27. Qc3 {1.3s}
+Bxc3# {+M1/1 0.001s, Black mates} 0-1
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
+[Date "2026.12.25"]
 [Round "1"]
 [White "Stockfish Easy"]
-[Black "Adelie"]
+[Black "Adelie Hard"]
 [Result "1-0"]
-[ECO "B00"]
-[GameDuration "00:00:10"]
-[GameEndTime "2026-12-24T18:13:28.730 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:13:18.014 Eastern Standard Time"]
-[Opening "King's pawn"]
-[PlyCount "5"]
-[Termination "time forfeit"]
-[TimeControl "10"]
-[Variation "Nimzowitsch defense"]
+[ECO "B03"]
+[GameDuration "00:01:19"]
+[GameEndTime "2026-12-25T19:39:19.757 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:37:59.959 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "57"]
+[TimeControl "100"]
 
-1. e4 {+0.25/17 0.23s} Nc6 {3.7s} 2. d4 {+0.42/13 0.10s} d5 {3.4s}
-3. e5 {+0.48/17 0.17s, Black loses on time} 1-0
+1. e4 {+0.30/30 2.3s} Nf6 {1.3s} 2. e5 {+0.86/21 0.98s} Nd5 {1.3s}
+3. d4 {+0.92/25 3.2s} c5 {1.3s} 4. dxc5 {+1.15/18 1.1s} Qa5+ {1.3s}
+5. c3 {+1.52/21 2.3s} Qxc5 {1.3s} 6. Nf3 {+1.62/21 1.4s} b5 {1.3s}
+7. b4 {+2.78/20 1.1s} Qc6 {1.3s} 8. a4 {+3.03/19 1.2s} bxa4 {1.3s}
+9. b5 {+3.69/19 1.3s} Qe6 {1.3s} 10. Bc4 {+5.36/20 3.8s} Bb7 {1.3s}
+11. O-O {+6.16/21 1.4s} Nxc3 {1.3s} 12. Qd3 {+6.20/20 2.1s} d5 {1.3s}
+13. exd6 {+6.46/19 2.8s} Bd5 {1.3s} 14. Qxc3 {+7.65/30 1.2s} Bxc4 {1.3s}
+15. Ng5 {+7.78/28 1.3s} Qe2 {1.3s} 16. Re1 {+8.12/31 1.4s} Qd3 {1.3s}
+17. dxe7 {+8.16/29 1.4s} Qxc3 {1.3s} 18. exf8=R+ {+7.91/35 3.1s} Kxf8 {1.3s}
+19. Nxc3 {+7.93/30 0.81s} Nd7 {1.3s} 20. Rxa4 {+7.81/28 1.4s} Bb3 {1.3s}
+21. Ba3+ {+9.40/27 1.3s} Kg8 {1.3s} 22. Rxa7 {+9.71/26 1.1s} Rc8 {1.3s}
+23. Rxd7 {+9.92/25 1.3s} h6 {1.3s} 24. Nge4 {+9.90/24 1.2s} f5 {1.3s}
+25. Nf6+ {+M11/69 1.1s} gxf6 {1.3s} 26. Ree7 {+M9/92 1.1s} Kf8 {1.3s}
+27. Re3+ {+M5/245 0.16s} Rc5 {1.3s} 28. Bxc5+ {+M3/3 0.002s} Kg8 {1.3s}
+29. Rg3# {+M1/1 0.001s, White mates} 1-0
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
+[Date "2026.12.25"]
 [Round "2"]
-[White "Adelie"]
-[Black "Stockfish Easy"]
-[Result "*"]
-[GameDuration "00:00:04"]
-[GameEndTime "2026-12-24T18:13:33.147 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:13:28.730 Eastern Standard Time"]
-[PlyCount "0"]
-[Termination "unterminated"]
-[TimeControl "10"]
-
-{No result} *
-
-[Event "?"]
-[Site "?"]
-[Date "2026.12.24"]
-[Round "1"]
-[White "Adelie"]
+[White "Adelie Hard"]
 [Black "Stockfish Easy"]
 [Result "0-1"]
 [ECO "A00"]
-[GameDuration "00:03:32"]
-[GameEndTime "2026-12-24T18:17:41.726 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:14:09.405 Eastern Standard Time"]
+[GameDuration "00:01:13"]
+[GameEndTime "2026-12-25T19:40:33.524 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:39:19.764 Eastern Standard Time"]
 [Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "60"]
-[TimeControl "300"]
+[PlyCount "54"]
+[TimeControl "100"]
 
-1. Nc3 {4.5s} d5 {+0.02/31 9.2s} 2. e3 {5.0s} c5 {+0.15/36 16s} 3. Qf3 {5.0s}
-e6 {+0.79/27 2.6s} 4. e4 {5.0s} d4 {+1.07/27 3.8s} 5. Nce2 {4.7s}
-Nc6 {+1.80/26 4.7s} 6. Qd3 {5.0s} Nb4 {+6.39/21 3.7s} 7. Qb5+ {5.0s}
-Bd7 {+8.42/27 4.0s} 8. Qc4 {3.9s} b5 {+8.61/26 4.2s} 9. Qb3 {0.70s}
-c4 {+9.07/25 5.3s} 10. Qf3 {5.0s} Nxc2+ {+9.72/29 4.1s} 11. Kd1
-Nxa1 {+9.46/29 5.8s} 12. Nxd4 {3.4s} Qa5 {+9.13/30 6.3s} 13. b3 {5.0s}
-Qxa2 {+9.48/29 5.1s} 14. e5 {3.4s} Rc8 {+9.94/27 5.5s} 15. bxc4 {5.0s}
-Bc5 {+10.61/27 4.5s} 16. Qc3 {3.5s} Bxd4 {+11.55/29 4.1s} 17. Qxd4 {1.5s}
-Qc2+ {+11.64/28 4.3s} 18. Ke2 Nb3 {+11.68/29 5.0s} 19. Qc3 {0.88s}
-Nxc1+ {+12.21/30 4.0s} 20. Ke3 Qd1 {+12.52/27 4.5s} 21. Nf3 {0.81s}
-Ne7 {+12.80/26 4.2s} 22. Qa3 {3.7s} g5 {+14.19/27 4.4s} 23. Nxg5 {2.8s}
-Nf5+ {+M21/36 4.1s} 24. Kf4 {0.95s} Qxd2+ {+M19/36 4.0s} 25. Kf3 {0.60s}
-Bc6+ {+M11/62 4.1s} 26. Ne4 {0.56s} Bxe4+ {+M9/83 3.8s} 27. Kxe4 {0.62s}
-Qd4+ {+M7/245 2.3s} 28. Kf3 Nh4+ {+M5/245 0.089s} 29. Kg3 Rg8+ {+M3/2 0.001s}
-30. Kh3 {0.68s} Qg4# {+M1/1 0.001s, Black mates} 0-1
-
-[Event "?"]
-[Site "?"]
-[Date "2026.12.24"]
-[Round "1"]
-[White "Stockfish Easy"]
-[Black "Adelie"]
-[Result "1-0"]
-[ECO "A40"]
-[GameDuration "00:02:20"]
-[GameEndTime "2026-12-24T18:20:02.408 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:17:41.726 Eastern Standard Time"]
-[Opening "Queen's pawn"]
-[PlyCount "33"]
-[TimeControl "300"]
-
-1. d4 {+0.25/36 19s} c6 {5.0s} 2. e4 {+0.30/28 7.5s} d5 {5.0s}
-3. e5 {+0.28/26 2.7s} Be6 {5.0s} 4. Bd3 {+1.05/26 4.0s} Qa5+ {5.0s}
-5. Nd2 {+1.92/27 6.7s} c5 {2.8s} 6. c3 {+1.88/25 4.3s} cxd4 {1.5s}
-7. Nb3 {+1.97/23 3.8s} Qc7 {5.0s} 8. cxd4 {+2.29/23 4.5s} Nd7 {5.0s}
-9. Ne2 {+5.11/23 6.7s} Nxe5 {5.0s} 10. dxe5 {+7.23/27 3.0s} Qxe5 {5.0s}
-11. Nc5 {+8.19/31 11s} Bc8 {1.6s} 12. Bb5+ {+10.81/29 3.0s} Kd8 {0.69s}
-13. Bf4 {+10.93/28 4.3s} Qh5 {2.8s} 14. g4 {+11.54/28 4.2s} Bxg4 {5.0s}
-15. Nxb7+ {+M5/245 0.22s} Kc8 16. Qc1+ {+M3/2 0.001s} Kxb7 {1.0s}
-17. Qc7# {+M1/1 0.001s, White mates} 1-0
+1. Nc3 {1.3s} d5 {-0.04/23 2.5s} 2. Nf3 {1.3s} Nf6 {+0.12/24 2.6s} 3. d4 {1.3s}
+c5 {+0.18/22 0.77s} 4. dxc5 {1.3s} Nc6 {+0.21/24 1.3s} 5. Nd4 {1.3s}
+e5 {+1.07/20 1.1s} 6. Nxc6 {1.3s} bxc6 {+1.07/21 1.2s} 7. Na4 {1.3s}
+Ne4 {+1.10/19 1.3s} 8. b4 {1.3s} Qf6 {+4.89/18 1.7s} 9. Be3 {1.3s}
+d4 {+5.18/20 1.2s} 10. Qd3 {1.3s} dxe3 {+5.23/18 1.5s} 11. Qxe4 {1.3s}
+exf2+ {+5.83/18 2.7s} 12. Kd2 {1.3s} Bf5 {+5.84/20 3.9s} 13. Qe3 {1.3s}
+Rd8+ {+6.19/17 1.6s} 14. Kc1 {1.3s} e4 {+6.21/20 2.1s} 15. Rb1 {1.3s}
+g6 {+6.80/26 1.1s} 16. Qxf2 {1.3s} Bh6+ {+8.26/30 1.4s} 17. e3 {1.3s}
+Qd4 {+8.22/31 1.4s} 18. Rb3 {1.3s} Qa1+ {+9.47/27 1.4s} 19. Rb1 {1.3s}
+Qxa2 {+9.90/24 1.1s} 20. Nb2 {1.3s} Qa3 {+15.37/31 1.2s} 21. Bd3 {1.3s}
+exd3 {+M27/27 1.4s} 22. Qg3 {1.3s} O-O {+M15/46 1.2s} 23. Rf1 {1.3s}
+dxc2 {+M9/80 1.2s} 24. Rxf5 {1.3s} Bxe3+ {+M7/245 0.96s} 25. Qxe3 {1.3s}
+Qxe3+ {+M5/245 0.094s} 26. Kxc2 {1.3s} Rd2+ {+M3/3 0.002s} 27. Kc1 {1.3s}
+Qc3# {+M1/1 0.001s, Black mates} 0-1
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
-[Round "2"]
-[White "Adelie"]
-[Black "Stockfish Easy"]
-[Result "0-1"]
-[ECO "A00"]
-[GameDuration "00:03:10"]
-[GameEndTime "2026-12-24T18:23:12.791 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:20:02.424 Eastern Standard Time"]
-[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "48"]
-[TimeControl "300"]
-
-1. Nc3 {4.4s} d5 {+0.02/31 9.0s} 2. e3 {5.0s} c5 {+0.15/36 16s} 3. Qf3 {5.0s}
-e6 {+0.79/26 2.5s} 4. e4 {5.0s} d4 {+1.03/24 3.9s} 5. Nce2 {4.6s}
-Nc6 {+1.68/29 4.5s} 6. Qd3 {5.0s} Nb4 {+6.30/20 4.9s} 7. Qb5+ {5.0s}
-Bd7 {+8.75/26 4.3s} 8. Qc4 {3.8s} b5 {+8.39/29 12s} 9. Qb3 {0.72s}
-c4 {+9.05/24 4.2s} 10. Qf3 {5.0s} Nxc2+ {+9.61/29 4.2s} 11. Kd1
-Nxa1 {+9.55/29 4.5s} 12. Nxd4 {3.4s} Qa5 {+9.22/28 4.5s} 13. b3 {5.0s}
-Qxa2 {+9.52/28 5.8s} 14. e5 {3.3s} Rc8 {+10.14/26 3.2s} 15. bxc4 {5.0s}
-Bc5 {+10.46/27 4.2s} 16. Qc3 {3.3s} Bxd4 {+11.92/31 4.6s} 17. Qxd4 {1.5s}
-Qa4+ {+12.02/30 4.2s} 18. Ke2 {1.2s} Rxc4 {+12.23/29 4.4s} 19. Qb2
-Re4+ {+15.06/33 4.7s} 20. Kf3 {1.1s} Bc6 {+16.63/35 7.1s} 21. Bc4 {4.1s}
-Rxc4+ {+M7/245 2.0s} 22. Ke2 {0.70s} Re4+ {+M5/245 0.17s} 23. Kf3 {1.6s}
-Re3+ {+M3/7 0.004s} 24. Kxe3 Qe4# {+M1/1 0.001s, Black mates} 0-1
-
-[Event "?"]
-[Site "?"]
-[Date "2026.12.24"]
+[Date "2026.12.25"]
 [Round "2"]
 [White "Stockfish Easy"]
-[Black "Adelie"]
+[Black "Adelie Hard"]
 [Result "1-0"]
-[ECO "A40"]
-[GameDuration "00:02:22"]
-[GameEndTime "2026-12-24T18:25:35.336 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:23:12.807 Eastern Standard Time"]
-[Opening "Queen's pawn"]
-[PlyCount "37"]
-[TimeControl "300"]
+[ECO "B02"]
+[GameDuration "00:01:02"]
+[GameEndTime "2026-12-25T19:41:36.086 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:40:33.540 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "43"]
+[TimeControl "100"]
 
-1. d4 {+0.25/36 19s} c6 {5.0s} 2. e4 {+0.30/28 7.5s} d5 {5.0s}
-3. e5 {+0.28/26 2.7s} Be6 {5.0s} 4. Bd3 {+1.05/26 4.0s} Qa5+ {5.0s}
-5. Nd2 {+1.92/27 6.9s} c5 {3.0s} 6. c3 {+1.88/25 4.6s} cxd4 {1.5s}
-7. Nb3 {+2.06/22 3.7s} Qc7 {5.0s} 8. cxd4 {+2.23/26 3.9s} Nd7 {5.0s}
-9. Ne2 {+4.97/23 7.7s} Nxe5 {5.0s} 10. dxe5 {+7.31/26 3.0s} Qxe5 {5.0s}
-11. Bb5+ {+8.94/33 6.1s} Kd8 {0.98s} 12. Nc5 {+9.16/33 4.0s} b6 {3.1s}
-13. Nb7+ {+M25/28 8.8s} Kc8 {0.50s} 14. Bf4 {+M21/36 3.9s} Qxb2 {1.3s}
-15. Qc1+ {+M9/124 4.1s} Qxc1+ 16. Rxc1+ {+M7/245 0.24s} Kxb7
-17. Rc7+ {+M5/245 0.056s} Kb8 18. Ba6 {+M3/3 0.001s} Nf6 {0.95s}
-19. Rxe7# {+M1/1 0.001s, White mates} 1-0
+1. e4 {+0.30/30 2.3s} Nf6 {1.3s} 2. e5 {+0.86/21 1.00s} Nd5 {1.3s}
+3. c4 {+0.86/21 1.1s} Nf4 {1.3s} 4. d4 {+2.36/20 1.1s} Ng6 {1.3s}
+5. h4 {+2.45/23 1.5s} e6 {1.3s} 6. Nf3 {+2.41/24 1.9s} Nc6 {1.3s}
+7. h5 {+4.23/19 2.0s} Nge7 {1.3s} 8. d5 {+4.69/18 1.4s} exd5 {1.3s}
+9. cxd5 {+6.36/19 1.2s} Nb4 {1.3s} 10. Nc3 {+6.84/19 6.6s} c6 {1.3s}
+11. d6 {+7.71/23 1.1s} Ned5 {1.3s} 12. Bc4 {+7.81/25 3.5s} Qa5 {1.3s}
+13. O-O {+8.01/24 0.84s} Nxc3 {1.3s} 14. bxc3 {+7.85/23 1.3s} Nd5 {1.3s}
+15. Re1 {+7.93/25 4.0s} Qxc3 {1.3s} 16. Bxd5 {+8.80/25 0.77s} Qxa1 {1.3s}
+17. Ng5 {+11.10/26 1.3s} cxd5 {1.3s} 18. Qxd5 {+16.19/29 1.1s} Qc3 {1.3s}
+19. Qxf7+ {+M7/245 0.74s} Kd8 {1.3s} 20. Ne6+ {+M5/245 0.085s} dxe6 {1.3s}
+21. Bg5+ {+M3/1 0.001s} Be7 {1.3s} 22. Qxe7# {+M1/1 0.001s, White mates} 1-0
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
-[Round "3"]
-[White "Adelie"]
-[Black "Stockfish Easy"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
 [Result "0-1"]
 [ECO "A00"]
-[GameDuration "00:03:06"]
-[GameEndTime "2026-12-24T18:28:41.914 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:25:35.352 Eastern Standard Time"]
+[GameDuration "00:02:10"]
+[GameEndTime "2026-12-25T19:50:44.115 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:48:33.514 Eastern Standard Time"]
 [Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "48"]
-[TimeControl "300"]
+[PlyCount "52"]
+[TimeControl "120"]
 
-1. Nc3 {4.7s} d5 {+0.02/31 9.3s} 2. e3 {5.0s} c5 {+0.20/35 13s} 3. Qf3 {5.0s}
-e6 {+0.77/27 4.2s} 4. e4 {5.0s} d4 {+1.13/26 3.5s} 5. Nce2 {4.9s}
-Nc6 {+1.64/25 4.4s} 6. Qd3 {5.0s} Nb4 {+6.44/22 4.8s} 7. Qb5+ {5.0s}
-Bd7 {+8.83/25 4.1s} 8. Qc4 {3.8s} b5 {+8.43/30 13s} 9. Qb3 {0.75s}
-c4 {+9.04/25 3.8s} 10. Qf3 {5.0s} Nxc2+ {+9.56/29 4.0s} 11. Kd1
-Nxa1 {+9.49/29 4.2s} 12. Nxd4 {3.1s} Qa5 {+9.40/27 4.3s} 13. b3 {5.0s}
-Qxa2 {+9.43/29 4.7s} 14. e5 {3.3s} Rc8 {+10.31/28 4.7s} 15. bxc4 {5.0s}
-Bc5 {+10.58/28 4.6s} 16. Qc3 {3.2s} Bxd4 {+12.15/30 4.5s} 17. Qxd4 {1.4s}
-Qa4+ {+11.95/31 4.7s} 18. Ke2 {1.2s} Rxc4 {+12.41/29 3.9s} 19. Qb2
-Re4+ {+15.11/33 4.8s} 20. Kf3 {1.2s} Bc6 {+16.07/34 4.9s} 21. Bc4 {4.1s}
-Rxc4+ {+M7/245 2.2s} 22. Ke2 {0.69s} Re4+ {+M5/245 0.13s} 23. Kf3 {1.6s}
-Re3+ {+M3/7 0.004s} 24. Kxe3 Qe4# {+M1/1 0.001s, Black mates} 0-1
+1. Nc3 {5.0s} d5 {-0.07/20 2.3s} 2. Nf3 {5.0s} Nf6 {+0.14/20 2.5s} 3. d4 {5.0s}
+c5 {+0.07/19 0.93s} 4. dxc5 {5.0s} Nc6 {+0.45/19 1.4s} 5. Nd4 {5.0s}
+e5 {+1.41/19 1.1s} 6. Nxc6 {4.8s} bxc6 {+0.92/23 3.6s} 7. b4 {4.5s}
+a5 {+2.38/19 1.3s} 8. Na4 {4.3s} axb4 {+2.68/21 1.1s} 9. Nb6 {4.1s}
+Ra7 {+2.75/26 6.1s} 10. f4 {3.9s} Be6 {+7.84/20 2.6s} 11. c3 {3.7s}
+bxc3 {+8.36/19 1.2s} 12. fxe5 {3.5s} Ne4 {+9.13/20 1.4s} 13. Qb3 {3.3s}
+Bxc5 {+10.61/17 1.3s} 14. Na4 {3.2s} c2 {+12.69/23 3.5s} 15. Qxc2 {3.0s}
+Bb4+ {+15.23/19 2.1s} 16. Bd2 {2.8s} Bxd2+ {+16.60/16 1.3s} 17. Kd1 {2.7s}
+Qa5 {+21.54/20 1.4s} 18. Qb3 {2.6s} Bf4 {+29.84/20 1.3s} 19. Nc3 {2.4s}
+Nxc3+ {+M17/30 1.2s} 20. Kc2 {2.3s} Nb1 {+M13/36 1.3s} 21. Qb8+ {2.2s}
+Bc8 {+M11/89 1.2s} 22. e3 {2.1s} Qd2+ {+M9/54 1.2s} 23. Kxb1 {2.0s}
+Rb7+ {+M7/131 1.2s} 24. Bb5 {1.9s} Rxb8 {+M5/245 0.18s} 25. a4 {1.8s}
+Bf5+ {+M3/245 0.042s} 26. e4 {1.7s} Bxe4# {+M1/245 0.024s, Black mates} 0-1
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
-[Round "3"]
-[White "Stockfish Easy"]
-[Black "Adelie"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
 [Result "1-0"]
-[ECO "A40"]
-[GameDuration "00:03:40"]
-[GameEndTime "2026-12-24T18:32:22.054 Eastern Standard Time"]
-[GameStartTime "2026-12-24T18:28:41.920 Eastern Standard Time"]
-[Opening "Queen's pawn"]
+[ECO "B02"]
+[GameDuration "00:01:36"]
+[GameEndTime "2026-12-25T19:52:21.678 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:50:44.931 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "51"]
+[TimeControl "120"]
+[Variation "Mokele Mbembe (Buecker) variation"]
+
+1. e4 {+0.60/23 4.1s} Nf6 {1.7s} 2. e5 {+1.23/18 0.69s} Ne4 {1.7s}
+3. d3 {+1.86/19 2.9s} Nc5 {1.7s} 4. d4 {+1.75/18 1.5s} Ne6 {1.7s}
+5. d5 {+1.75/19 1.5s} Nc5 {1.7s} 6. Nc3 {+1.61/23 9.4s} a5 {1.7s}
+7. Nf3 {+2.37/18 1.6s} d6 {1.7s} 8. Be3 {+2.23/20 7.5s} Nbd7 {1.7s}
+9. Bb5 {+3.42/18 0.73s} e6 {1.7s} 10. Ng5 {+3.57/21 2.8s} dxe5 {1.7s}
+11. Qh5 {+4.29/17 0.76s} g6 {1.7s} 12. Qf3 {+4.57/20 1.1s} Qe7 {1.7s}
+13. Rd1 {+4.84/22 2.0s} Rb8 {1.7s} 14. O-O {+5.93/24 5.2s} h5 {1.7s}
+15. h4 {+8.13/21 2.1s} Na6 {1.7s} 16. Nce4 {+10.47/22 2.3s} Bg7 {1.7s}
+17. d6 {+11.34/18 0.85s} Qf8 {1.7s} 18. dxc7 {+15.15/21 1.0s} Nxc7 {1.7s}
+19. Nd6+ {+M15/34 1.1s} Kd8 {1.7s} 20. Ngxf7+ {+M13/39 1.2s} Ke7 {1.7s}
+21. Nxc8+ {+M11/45 1.1s} Qxc8 {1.7s} 22. Rxd7+ {+M9/53 1.1s} Qxd7 {1.7s}
+23. Bg5+ {+M7/86 1.0s} Kf8 {1.7s} 24. Nh6+ {+M5/245 0.33s} Bf6 {1.7s}
+25. Qxf6+ {+M3/245 0.025s} Ke8 {1.7s} 26. Qxh8# {+M1/245 0.017s, White mates}
+1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:01:19"]
+[GameEndTime "2026-12-25T19:53:41.993 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:52:22.527 Eastern Standard Time"]
+[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
+[PlyCount "50"]
+[TimeControl "120"]
+
+1. Nc3 {1.7s} d5 {+0.05/25 1.9s} 2. Nf3 {1.7s} Nf6 {+0.22/21 2.6s} 3. d4 {1.7s}
+c5 {+0.23/18 0.69s} 4. dxc5 {1.7s} Nc6 {+0.52/20 1.3s} 5. Nd4 {1.7s}
+e5 {+1.00/20 1.5s} 6. Nxc6 {1.7s} bxc6 {+1.07/21 1.2s} 7. b4 {1.7s}
+a5 {+2.43/21 1.2s} 8. Na4 {1.7s} axb4 {+2.56/22 1.4s} 9. Nb6 {1.7s}
+Ra7 {+2.69/22 1.3s} 10. f4 {1.7s} Be6 {+7.46/22 5.1s} 11. c3 {1.7s}
+bxc3 {+8.61/16 0.91s} 12. fxe5 {1.7s} Ne4 {+9.07/20 1.5s} 13. Be3 {1.7s}
+Bxc5 {+9.23/20 1.5s} 14. Bxc5 {1.7s} Nxc5 {+9.28/20 1.7s} 15. Rb1 {1.7s}
+Qh4+ {+12.33/20 3.5s} 16. g3 {1.7s} Qe4 {+12.56/18 0.93s} 17. Nxd5 {1.7s}
+cxd5 {+14.30/18 1.5s} 18. Rb8+ {1.7s} Ke7 {+15.92/20 1.7s} 19. Rxh8 {1.7s}
+c2 {+19.61/18 1.3s} 20. Qxc2 {1.7s} Qxc2 {+M15/40 1.3s} 21. Bg2 {1.7s}
+Nd3+ {+M9/57 1.3s} 22. exd3 {1.7s} Rxa2 {+M7/145 1.3s} 23. Re8+ {1.7s}
+Kxe8 {+M5/245 0.053s} 24. Bf3 {1.7s} Ra1+ {+M3/245 0.043s} 25. Bd1 {1.7s}
+Rxd1# {+M1/245 0.025s, Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "1-0"]
+[ECO "B02"]
+[GameDuration "00:01:43"]
+[GameEndTime "2026-12-25T19:55:26.459 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:53:42.893 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
 [PlyCount "61"]
-[TimeControl "300"]
+[TimeControl "120"]
+[Variation "Mokele Mbembe (Buecker) variation"]
 
-1. d4 {+0.25/36 19s} c6 {5.0s} 2. e4 {+0.28/25 2.5s} d5 {5.0s}
-3. Nc3 {+0.32/35 11s} dxe4 {5.0s} 4. Nxe4 {+0.26/30 3.2s} Bf5 {3.0s}
-5. Ng3 {+0.23/32 5.2s} Bc8 {5.0s} 6. Bc4 {+1.18/25 4.1s} b5 {2.4s}
-7. Bd3 {+1.39/25 3.9s} Qxd4 {4.5s} 8. Nf3 {+1.27/27 8.6s} Qg4 {4.9s}
-9. O-O {+4.08/23 6.3s} Nf6 {5.0s} 10. Re1 {+4.19/22 4.2s} h6 {5.0s}
-11. a4 {+5.92/23 4.9s} bxa4 {4.6s} 12. c3 {+6.14/23 4.2s} Qd7 {5.0s}
-13. Rxa4 {+6.31/20 4.8s} c5 {5.0s} 14. Ne5 {+7.99/29 4.5s} Qb7 {3.6s}
-15. Ng6 {+8.02/29 4.6s} Rg8 {5.0s} 16. Ne4 {+8.68/29 4.0s} Nxe4 {0.96s}
-17. Bxe4 {+8.59/29 4.7s} Nc6 {1.0s} 18. Ne5 {+8.78/32 4.4s} Bd7 {2.1s}
-19. Nxd7 {+8.77/35 5.7s} Qxd7 20. Qxd7+ {+8.93/34 4.1s} Kxd7
-21. Rd1+ {+9.02/32 4.8s} Kc7 22. Ra6 {+9.26/35 3.9s} Nb8 23. Bf4+ {+M23/68 3.8s}
-e5 24. Bxe5+ {+M21/50 3.8s} Kc8 25. Bxb8 {+M19/52 3.8s} f5 {0.83s}
-26. Bf3 {+M17/57 3.9s} g5 27. Be5 {+M9/121 3.6s} Bd6 28. Raxd6 {+M7/245 2.0s}
-Rb8 {0.59s} 29. Rc6+ {+M5/245 0.15s} Kb7 30. Rg6+ {+M3/1 0.001s} Kc8
-31. Rxg8# {+M1/1 0.001s, White mates} 1-0
-
-[Event "?"]
-[Site "?"]
-[Date "2026.12.24"]
-[Round "1"]
-[White "Adelie"]
-[Black "Stockfish Easy"]
-[Result "*"]
-[BlackTimeControl "300"]
-[ECO "A00"]
-[GameDuration "00:00:47"]
-[GameEndTime "2026-12-24T22:22:21.351 Eastern Standard Time"]
-[GameStartTime "2026-12-24T22:21:34.061 Eastern Standard Time"]
-[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "24"]
-[Termination "unterminated"]
-[WhiteTimeControl "300"]
-
-1. Nc3 {4.7s} d5 {+0.01/8 0.016s} 2. e3 {5.0s} e5 {+0.24/10 0.016s}
-3. Qh5 {5.0s} Nc6 {+0.28/10 0.019s} 4. Bb5 {3.2s} Nf6 {+0.33/10 0.018s}
-5. Qxe5+ {0.62s} Be7 {+0.42/10 0.021s} 6. Nf3 {3.7s} O-O {+0.54/10 0.020s}
-7. Qf4 {1.3s} Nb4 {+1.20/9 0.019s} 8. Ba4 {5.0s} Nh5 {+1.75/10 0.019s}
-9. Qe5 {1.6s} g6 {+2.28/10 0.013s} 10. Nxd5 {4.6s} Nxd5 {+5.39/14 0.023s}
-11. Bb3 {5.0s} c6 {+5.40/13 0.021s} 12. Qd4 {5.0s}
-Re8 {+5.20/12 0.021s, No result} *
+1. e4 {+0.40/21 4.2s} Nf6 {1.7s} 2. e5 {+1.06/17 0.76s} Ne4 {1.7s}
+3. d3 {+1.61/19 2.1s} Nc5 {1.7s} 4. d4 {+1.50/19 1.7s} Ne6 {1.7s}
+5. d5 {+1.82/18 2.3s} Nc5 {1.7s} 6. Nc3 {+1.82/21 1.9s} a5 {1.7s}
+7. Be3 {+2.07/20 4.9s} d6 {1.7s} 8. Bxc5 {+2.30/18 0.84s} dxc5 {1.7s}
+9. Qf3 {+1.93/21 2.2s} Nd7 {1.7s} 10. e6 {+6.40/20 1.6s} Ne5 {1.7s}
+11. Bb5+ {+7.97/20 1.5s} c6 {1.7s} 12. exf7+ {+7.95/21 1.2s} Kd7 {1.7s}
+13. Qf5+ {+8.12/22 3.6s} Kc7 {1.7s} 14. Qxe5+ {+8.30/20 2.0s} Qd6 {1.7s}
+15. Qe4 {+8.20/22 1.3s} g6 {1.7s} 16. O-O-O {+8.59/21 4.3s} Bh6+ {1.7s}
+17. Kb1 {+8.75/18 1.3s} Rd8 {1.7s} 18. Nge2 {+9.53/21 2.3s} Qf6 {1.7s}
+19. dxc6 {+10.08/17 0.81s} Rxd1+ {1.7s} 20. Rxd1 {+10.74/19 1.3s} bxc6 {1.7s}
+21. Qc4 {+11.00/17 1.3s} cxb5 {1.7s} 22. Qxc5+ {+12.38/15 1.4s} Kb7 {1.7s}
+23. Nxb5 {+12.69/16 1.2s} Bg7 {1.7s} 24. Qc7+ {+M21/37 1.4s} Ka6 {1.7s}
+25. Rd6+ {+M19/41 1.2s} Qxd6 {1.7s} 26. Nxd6 {+M15/47 1.3s} exd6 {1.7s}
+27. Nd4 {+M13/49 1.2s} Bb7 {1.7s} 28. Qxd6+ {+M7/141 1.1s} Bc6 {1.7s}
+29. Qxc6+ {+M5/245 0.17s} Ka7 {1.7s} 30. Nb5+ {+M3/245 0.042s} Kb8 {1.7s}
+31. Qc7# {+M1/245 0.017s, White mates} 1-0
 
 [Event "?"]
 [Site "?"]
-[Date "2026.12.24"]
-[Round "1"]
-[White "Adelie"]
-[Black "Stockfish Easy"]
-[Result "*"]
-[BlackTimeControl "120"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "0-1"]
 [ECO "A00"]
-[GameDuration "00:00:42"]
-[GameEndTime "2026-12-24T22:23:06.684 Eastern Standard Time"]
-[GameStartTime "2026-12-24T22:22:24.538 Eastern Standard Time"]
+[GameDuration "00:01:16"]
+[GameEndTime "2026-12-25T19:56:43.692 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:55:27.397 Eastern Standard Time"]
 [Opening "Dunst (Sleipner, Heinrichsen) Opening"]
-[PlyCount "22"]
-[Termination "unterminated"]
-[WhiteTimeControl "120"]
+[PlyCount "46"]
+[TimeControl "120"]
 
-1. Nc3 {4.7s} d5 {+0.01/8 0.016s} 2. e3 {5.0s} e5 {+0.24/10 0.016s}
-3. Qh5 {5.0s} Nc6 {+0.28/10 0.019s} 4. Bb5 {3.1s} Nf6 {+0.33/10 0.020s}
-5. Qxe5+ {0.57s} Be7 {+0.42/10 0.021s} 6. Nf3 {3.6s} O-O {+0.54/10 0.020s}
-7. Qf4 {1.2s} Nb4 {+1.20/9 0.018s} 8. Ba4 {5.0s} Nh5 {+1.75/10 0.019s}
-9. Qe5 {1.5s} g6 {+2.28/10 0.019s} 10. Nxd5 {4.3s} Nxd5 {+5.39/14 0.024s}
-11. Bb3 {4.9s} c6 {+5.40/13 0.018s, No result} *
+1. Nc3 {1.7s} d5 {0.00/24 1.8s} 2. Nf3 {1.7s} Nf6 {+0.22/21 2.5s} 3. d4 {1.7s}
+c5 {+0.25/18 0.90s} 4. dxc5 {1.7s} Nc6 {+0.40/20 1.2s} 5. Nd4 {1.7s}
+e5 {+0.89/19 1.4s} 6. Nxc6 {1.7s} bxc6 {+0.82/21 2.6s} 7. b4 {1.7s}
+a5 {+2.23/20 1.6s} 8. Na4 {1.7s} axb4 {+2.74/23 1.5s} 9. Nb6 {1.7s}
+Ra7 {+2.58/26 8.6s} 10. f4 {1.7s} Be6 {+7.46/17 0.83s} 11. c3 {1.7s}
+bxc3 {+8.22/18 1.5s} 12. fxe5 {1.7s} Ne4 {+9.07/19 1.6s} 13. Be3 {1.7s}
+Bxc5 {+9.00/20 1.6s} 14. Bxc5 {1.7s} Nxc5 {+9.07/21 1.3s} 15. Rb1 {1.7s}
+Rxa2 {+12.38/19 2.0s} 16. Rb4 {1.7s} Qg5 {+16.30/18 1.2s} 17. Nxd5 {1.7s}
+Bxd5 {+21.15/18 1.4s} 18. Rb8+ {1.7s} Ke7 {+24.61/20 1.5s} 19. Rxh8 {1.7s}
+Ra1 {+M9/58 1.3s} 20. Re8+ {1.7s} Kxe8 {+M7/245 0.53s} 21. e3 {1.7s}
+Qxe3+ {+M5/245 0.049s} 22. Be2 {1.7s} Rxd1+ {+M3/245 0.035s} 23. Kxd1 {1.7s}
+Qd2# {+M1/245 0.025s, Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "1-0"]
+[ECO "B02"]
+[GameDuration "00:02:00"]
+[GameEndTime "2026-12-25T19:58:44.832 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:56:44.526 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "71"]
+[TimeControl "120"]
+[Variation "Mokele Mbembe (Buecker) variation"]
+
+1. e4 {+0.40/21 4.0s} Nf6 {1.7s} 2. e5 {+1.06/17 0.76s} Ne4 {1.7s}
+3. d3 {+1.61/19 2.1s} Nc5 {1.7s} 4. d4 {+1.50/19 1.7s} Ne6 {1.7s}
+5. d5 {+1.82/18 2.3s} Nc5 {1.7s} 6. Nc3 {+1.76/22 5.8s} a5 {1.7s}
+7. Be3 {+2.30/20 5.6s} d6 {1.7s} 8. Bxc5 {+2.29/20 3.3s} dxc5 {1.7s}
+9. Qf3 {+2.46/17 0.93s} Nd7 {1.7s} 10. e6 {+6.30/22 1.2s} Ne5 {1.7s}
+11. Bb5+ {+7.91/20 1.5s} c6 {1.7s} 12. exf7+ {+8.05/23 3.5s} Kd7 {1.7s}
+13. Qf5+ {+8.15/21 1.3s} Kc7 {1.7s} 14. Qxe5+ {+8.13/21 1.3s} Qd6 {1.7s}
+15. Qe4 {+8.37/22 1.4s} g6 {1.7s} 16. O-O-O {+8.53/19 1.1s} Bh6+ {1.7s}
+17. Kb1 {+8.84/19 1.4s} Rd8 {1.7s} 18. Nge2 {+9.44/21 3.0s} Qf6 {1.7s}
+19. dxc6 {+10.61/17 0.79s} Rxd1+ {1.7s} 20. Rxd1 {+10.92/19 1.3s} bxc6 {1.7s}
+21. Qc4 {+11.00/21 1.2s} cxb5 {1.7s} 22. Nd5+ {+12.69/19 1.3s} Kc6 {1.7s}
+23. Qe4 {+13.55/20 1.6s} Qe6 {1.7s} 24. Nxe7+ {+15.23/18 1.7s} Kc7 {1.7s}
+25. Qxa8 {+16.30/18 1.7s} Qxe7 {1.7s} 26. Nc3 {+16.75/17 1.3s} Bb7 {1.7s}
+27. Qxa5+ {+22.15/20 1.4s} Kc8 {1.7s} 28. Nxb5 {+M25/26 1.1s} Bc6 {1.7s}
+29. Nd6+ {+M17/32 1.2s} Kb8 {1.7s} 30. Qb6+ {+M13/43 1.2s} Bb7 {1.7s}
+31. f8=R+ {+M11/51 1.1s} Bxf8 {1.7s} 32. Nb5 {+M9/62 1.1s} Bg7 {1.7s}
+33. Rd8+ {+M7/105 1.0s} Qxd8 {1.1s} 34. Qxd8+ {+M5/245 0.10s} Bc8 {1.7s}
+35. Qc7+ {+M3/245 0.044s} Ka8 {1.7s} 36. Qxc8# {+M1/245 0.024s, White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:01:58"]
+[GameEndTime "2026-12-25T20:00:43.994 Eastern Standard Time"]
+[GameStartTime "2026-12-25T19:58:45.852 Eastern Standard Time"]
+[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
+[PlyCount "70"]
+[TimeControl "120"]
+
+1. Nc3 {1.7s} d5 {+0.07/19 1.8s} 2. Nf3 {1.7s} Nf6 {+0.23/21 2.0s} 3. d4 {1.7s}
+e6 {+0.14/20 0.93s} 4. Bf4 {1.7s} Bb4 {+0.46/19 1.2s} 5. a3 {1.7s}
+Bxc3+ {+0.68/18 1.1s} 6. bxc3 {1.7s} c5 {+0.60/21 1.9s} 7. dxc5 {1.7s}
+Qa5 {+0.69/23 7.9s} 8. Be5 {1.7s} Nc6 {+0.75/19 1.1s} 9. Bd4 {1.7s}
+O-O {+1.15/21 2.6s} 10. Nd2 {1.7s} e5 {+2.71/20 1.3s} 11. Nb3 {1.7s}
+Qd8 {+1.92/22 4.8s} 12. Be3 {1.7s} Ne4 {+1.81/19 1.8s} 13. Bd2 {1.7s}
+Qf6 {+3.92/21 1.2s} 14. Be3 {1.7s} Nxc3 {+4.22/21 1.4s} 15. Qc1 {1.7s}
+a5 {+4.26/21 1.9s} 16. Qd2 {1.7s} d4 {+5.57/21 1.2s} 17. Bg5 {1.7s}
+Qg6 {+5.61/21 2.0s} 18. f3 {1.7s} a4 {+6.46/22 2.6s} 19. Nc1 {1.7s}
+e4 {+6.46/19 0.84s} 20. Bf4 {1.7s} Qf6 {+6.76/22 1.9s} 21. Bd6 {1.7s}
+e3 {+8.28/21 1.5s} 22. Qd3 {1.7s} Re8 {+8.52/20 1.2s} 23. Bc7 {1.7s}
+Bf5 {+8.84/21 1.4s} 24. Qc4 {1.7s} Bxc2 {+10.46/18 1.2s} 25. Bg3 {1.7s}
+Qd8 {+12.10/20 1.4s} 26. Ra2 {1.7s} Bb3 {+12.86/20 1.3s} 27. Nxb3 {1.7s}
+Nxa2 {+13.30/18 1.6s} 28. Nd2 {1.7s} exd2+ {+13.32/18 1.2s} 29. Kxd2 {1.7s}
+Nc3 {+13.30/19 2.3s} 30. Kc2 {1.7s} b5 {+14.84/19 1.4s} 31. Qd3 {1.7s}
+Qd5 {+15.38/20 1.1s} 32. Bd6 {1.7s} Qa2+ {+M7/85 1.1s} 33. Kc1 {1.7s}
+Qa1+ {+M5/245 0.28s} 34. Kc2 {1.7s} Qb1+ {+M3/245 0.058s} 35. Kd2 {1.7s}
+Qd1# {+M1/245 0.026s, Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "1-0"]
+[ECO "B02"]
+[GameDuration "00:01:33"]
+[GameEndTime "2026-12-25T20:02:18.431 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:00:44.799 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "51"]
+[TimeControl "120"]
+[Variation "Mokele Mbembe (Buecker) variation"]
+
+1. e4 {+0.60/23 4.3s} Nf6 {1.7s} 2. e5 {+1.23/18 0.74s} Ne4 {1.7s}
+3. d3 {+1.86/19 2.9s} Nc5 {1.7s} 4. d4 {+1.75/18 1.6s} Ne6 {1.7s}
+5. d5 {+1.67/20 2.1s} Nc5 {1.7s} 6. Nc3 {+1.47/22 10s} a5 {1.7s}
+7. Nf3 {+2.03/17 1.8s} d6 {1.7s} 8. Be3 {+2.56/19 3.7s} Nbd7 {1.7s}
+9. Bb5 {+3.38/22 1.8s} e6 {1.7s} 10. Ng5 {+3.69/19 1.9s} dxe5 {1.7s}
+11. Qh5 {+4.11/20 1.3s} g6 {1.7s} 12. Qf3 {+4.53/22 1.3s} Qe7 {1.7s}
+13. Rd1 {+4.69/21 1.5s} Rb8 {1.7s} 14. h4 {+6.23/23 4.4s} Na6 {1.7s}
+15. dxe6 {+9.10/19 1.0s} fxe6 {1.7s} 16. Nce4 {+9.38/21 1.9s} Bg7 {1.7s}
+17. h5 {+9.42/20 1.5s} Rf8 {1.7s} 18. Qg4 {+9.47/19 1.4s} Qb4+ {1.7s}
+19. c3 {+14.51/16 1.1s} Qxb5 {1.7s} 20. Qxe6+ {+M13/43 1.2s} Kd8 {1.7s}
+21. Nf7+ {+M11/46 1.1s} Rxf7 {1.7s} 22. Bg5+ {+M9/52 1.1s} Rf6 {1.7s}
+23. Nxf6 {+M7/90 1.1s} Qe2+ {1.7s} 24. Kxe2 {+M5/245 0.060s} c5 {1.7s}
+25. Ne8+ {+M3/245 0.042s} Bf6 {1.7s} 26. Bxf6# {+M1/245 0.026s, White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:18"]
+[GameEndTime "2026-12-25T20:24:50.765 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:24:32.068 Eastern Standard Time"]
+[Opening "Dunst (Sleipner-Heinrichsen) Opening"]
+[PlyCount "25"]
+[TimeControl "10+0.2"]
+
+1. Nc3 {0.61s} e5 {-0.06/15 1.3s} 2. Nf3 {0.59s} Qf6 {-0.28/16 1.4s}
+3. e3 {0.57s} d6 {-1.27/15 1.3s} 4. Nd5 {0.55s} Qh6 {-0.76/14 0.68s}
+5. Nxc7+ {0.54s} Kd7 {-7.30/14 0.68s} 6. Nxa8 {0.52s} Qg6 {-8.61/15 1.8s}
+7. d4 {0.50s} Na6 {-8.05/13 0.65s} 8. dxe5 h6 {-9.38/16 1.8s} 9. exd6
+Rh7 {-11.00/17 1.7s} 10. Ne5+ Kd8 {-17.43/12 0.11s} 11. Nxg6
+Nc7 {-18.23/15 0.62s} 12. dxc7+ Ke8 {-M2/245 0.023s} 13. Qd8# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:28"]
+[GameEndTime "2026-12-25T20:25:18.925 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:24:50.775 Eastern Standard Time"]
+[Opening "Mieses Opening"]
+[PlyCount "64"]
+[TimeControl "10+0.2"]
+
+1. d3 {+0.67/15 1.2s} Nc6 2. e3 {-0.07/15 0.95s} Nf6 3. Ne2 {+0.07/12 0.29s} d5
+4. c3 {-0.74/17 1.7s} Bf5 5. h3 {-0.60/16 1.5s} h5 6. a4 {-0.46/13 0.26s} a5
+7. Ng3 {-0.51/16 0.83s} Be6 8. Na3 {-0.15/16 1.4s} g5 9. Ne2 {+0.07/15 1.1s} Bf5
+10. Nb5 {-0.38/16 1.8s} e5 11. b3 {+1.44/16 0.75s} Be7 12. Qd2 {-0.84/14 0.49s}
+Qd7 13. Qd1 {-1.84/12 0.26s} O-O-O 14. Bb2 {-1.92/12 0.11s} b6
+15. Rb1 {-1.75/12 0.28s} Bc5 16. Rc1 {-1.76/12 0.16s} Rhe8
+17. Ng3 {-0.84/11 0.10s} Bg6 18. Be2 {-0.91/12 0.18s} h4 19. d4 {-1.28/12 0.18s}
+hxg3 20. Kf1 {-3.31/13 0.36s} Ne4 21. h4 {-7.30/11 0.23s} Nxf2
+22. Na7+ {-10.00/12 0.21s} Nxa7 23. Qd2 {-12.02/12 0.14s} Nxh1
+24. hxg5 {-12.23/11 0.11s} Qf5+ 25. Bf3 {-15.46/13 0.087s} exd4
+26. Ra1 {-17.15/12 0.41s} dxe3 27. Qe1 {-21.61/11 0.095s} e2+
+28. Qxe2 {-M10/32 0.079s} Rxe2 29. Ba3 {-M8/23 0.050s} Rf2+
+30. Kg1 {-M6/48 0.058s} Ra2+ 31. Kxh1 {-M4/245 0.053s} Qxf3
+32. Bc1 {-M2/245 0.047s} Qxg2# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:16"]
+[GameEndTime "2026-12-25T20:25:35.117 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:25:18.930 Eastern Standard Time"]
+[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
+[PlyCount "27"]
+[TimeControl "10+0.2"]
+
+1. Nc3 d6 {-0.06/15 1.3s} 2. Nf3 Bg4 {-0.69/14 0.56s} 3. h3 Bf5 {-0.46/14 0.49s}
+4. e4 Bc8 {-1.38/14 0.79s} 5. Bc4 Bd7 {-1.53/14 0.53s} 6. Ng5
+Qc8 {-1.53/12 0.21s} 7. Nxf7 e6 {-7.13/14 0.77s} 8. Nxh8 Nf6 {-9.38/16 2.2s}
+9. d4 Be7 {-9.51/16 2.1s} 10. e5 Kf8 {-11.00/14 1.9s} 11. exf6
+gxf6 {-11.34/15 0.78s} 12. Qh5 Be8 {-M22/22 0.13s} 13. Qxh7
+Nd7 {-32.28/13 0.059s} 14. Bh6# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "B02"]
+[GameDuration "00:00:21"]
+[GameEndTime "2026-12-25T20:25:56.568 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:25:35.126 Eastern Standard Time"]
+[Opening "Alekhine's defense"]
+[PlyCount "46"]
+[TimeControl "10+0.2"]
+
+1. e4 {+0.67/15 1.2s} Nf6 2. Qf3 {+1.29/13 0.44s} Nc6 3. Nc3 {-0.91/15 1.5s} d6
+4. a3 {+0.07/14 0.76s} h5 5. b4 {+0.07/15 1.4s} a5 6. Na2 {-0.61/13 0.29s} Bg4
+7. Qc3 {-2.08/16 1.8s} Nxe4 8. Qe3 {-2.00/13 0.53s} Nf6 9. f3 {-1.65/16 1.2s}
+Nd5 10. Qf2 {-2.15/17 1.8s} Bf5 11. c4 {-2.38/15 0.93s} Nf4
+12. Qg3 {-3.57/11 0.19s} Nd3+ 13. Ke2 {-5.25/11 0.063s} e5
+14. h4 {-9.38/14 0.46s} axb4 15. Nh3 {-8.36/12 0.25s} b3
+16. Ke3 {-9.89/12 0.21s} Nxc1 17. Ng5 {-12.25/11 0.20s} Rxa3
+18. Bd3 {-13.89/11 0.20s} b2 19. Nc3 {-16.84/10 0.090s} bxa1=Q
+20. Nge4 {-25.03/12 0.29s} g6 21. Qf2 {-30.78/11 0.21s} Nb4
+22. Nxd6+ {-29.61/10 0.082s} Qxd6 23. g4 {-M2/152 0.032s} Qxd3# {Black mates}
+0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:20"]
+[GameEndTime "2026-12-25T20:26:17.069 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:25:56.583 Eastern Standard Time"]
+[Opening "Dunst (Sleipner-Heinrichsen) Opening"]
+[PlyCount "43"]
+[TimeControl "10+0.2"]
+
+1. Nc3 e5 {-0.06/15 1.3s} 2. Nf3 f6 {-0.53/16 1.4s} 3. d4 Bd6 {-1.71/14 0.93s}
+4. dxe5 Bc5 {-2.05/11 0.13s} 5. Ne4 Qe7 {-2.61/16 1.8s} 6. Qd5
+fxe5 {-1.92/15 0.80s} 7. Qxc5 d6 {-4.00/14 0.44s} 8. Qc4 Kf8 {-4.44/14 0.73s}
+9. Be3 Nc6 {-5.38/14 1.0s} 10. Rd1 Qe8 {-4.98/15 2.0s} 11. h4
+Be6 {-5.00/14 1.3s} 12. Qb5 Qc8 {-5.17/12 0.22s} 13. a4 Rb8 {-4.79/12 0.29s}
+14. Nfg5 Qe8 {-6.49/12 0.22s} 15. Nxe6+ Ke7 {-8.67/11 0.093s} 16. Nxc7
+Qf8 {-13.50/12 0.40s} 17. Nxd6 Rc8 {-16.52/11 0.24s} 18. Qxb7
+h6 {-24.28/10 0.21s} 19. Nxc8+ Kf6 {-27.11/10 0.042s} 20. Qxc6+
+Qd6 {-M4/245 0.033s} 21. Rxd6+ Kf7 {-M2/245 0.041s} 22. Qe8# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A40"]
+[GameDuration "00:00:15"]
+[GameEndTime "2026-12-25T20:26:32.903 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:26:17.081 Eastern Standard Time"]
+[Opening "Queen's pawn"]
+[PlyCount "26"]
+[TimeControl "10+0.2"]
+[Variation "Lundin (Kevitz-Mikenas) defense"]
+
+1. d4 {+0.67/15 1.2s} Nc6 2. e4 {+1.38/14 0.67s} Nf6 3. e5 {+1.69/16 1.5s} Nd5
+4. Ne2 {+1.98/17 1.6s} d6 5. Nec3 {+0.43/14 0.96s} dxe5 6. Nb5 {-0.45/13 0.23s}
+a6 7. c4 {-3.30/16 1.4s} axb5 8. dxe5 {-3.23/16 1.5s} bxc4
+9. Be2 {-5.69/17 1.7s} Nxe5 10. Qd4 {-6.48/13 0.29s} Nb4
+11. Qd2 {-6.54/13 0.44s} Qxd2+ 12. Kf1 {-9.38/13 0.27s} Qxc1+
+13. Bd1 {-M2/245 0.039s} Qxd1# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:14"]
+[GameEndTime "2026-12-25T20:26:47.815 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:26:32.913 Eastern Standard Time"]
+[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
+[PlyCount "25"]
+[TimeControl "10+0.2"]
+
+1. Nc3 e6 {-0.06/15 1.3s} 2. Nf3 h6 {-0.05/14 0.42s} 3. d4 a6 {-0.53/15 0.81s}
+4. Bf4 d6 {-0.52/14 0.77s} 5. e4 c5 {-0.76/13 0.61s} 6. dxc5
+dxc5 {-2.30/16 1.7s} 7. Qxd8+ Kxd8 {-2.15/15 0.13s} 8. Ne5 g5 {-2.25/14 0.50s}
+9. Nxf7+ Kd7 {-4.49/16 0.89s} 10. Rd1+ Kc6 {-5.10/15 0.53s} 11. Bxb8
+Be7 {-8.21/18 2.3s} 12. Nxh8 Bf6 {-8.63/15 0.89s} 13. Rd6# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:21"]
+[GameEndTime "2026-12-25T20:27:09.254 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:26:47.825 Eastern Standard Time"]
+[Opening "Mieses Opening"]
+[PlyCount "46"]
+[TimeControl "10+0.2"]
+
+1. d3 {+0.67/15 1.2s} Nc6 2. a3 {0.00/15 1.1s} Nf6 3. h4 {-0.15/15 0.72s} d5
+4. Bg5 {-0.83/15 1.3s} h6 5. Bxf6 {-0.80/12 0.35s} gxf6 6. c3 {-0.36/16 1.7s} e5
+7. Nd2 {-0.69/15 0.87s} Be6 8. g3 {-0.75/15 1.6s} Bd6 9. Qb3 {-0.61/15 1.4s} Qd7
+10. Qb5 {-0.69/14 0.80s} O-O-O 11. Ngf3 {-1.48/15 1.0s} a6
+12. Qb4 {-1.76/11 0.074s} Nxb4 13. O-O-O {-8.37/12 0.17s} Nc6
+14. Kb1 {-12.56/14 0.45s} Rhe8 15. Rc1 {-12.58/13 0.28s} f5
+16. Rh2 {-12.61/13 0.22s} b5 17. Rg2 {-12.30/12 0.15s} a5
+18. c4 {-12.21/10 0.080s} bxc4 19. Rc3 {-12.66/13 0.24s} e4
+20. Ne1 {-13.30/12 0.18s} Be5 21. a4 {-13.23/13 0.33s} Bxc3
+22. Kc2 {-14.62/10 0.070s} Nb4+ 23. Kxc3 {-22.76/12 0.10s} d4# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:34"]
+[GameEndTime "2026-12-25T20:36:36.885 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:36:02.375 Eastern Standard Time"]
+[Opening "Dunst (Sleipner-Heinrichsen) Opening"]
+[PlyCount "89"]
+[TimeControl "10+0.2"]
+
+1. Nc3 {0.61s} e5 {-0.06/15 1.3s} 2. Nf3 {0.59s} Qf6 {-0.38/15 1.4s}
+3. e3 {0.57s} Nc6 {-1.15/13 0.41s} 4. d4 {0.55s} Nh6 {-1.27/15 1.4s}
+5. d5 {0.54s} Ne7 {-1.76/15 1.4s} 6. Qd3 {0.52s} a6 {-1.90/17 1.4s}
+7. Bd2 {0.50s} Rb8 {-1.47/16 1.7s} 8. Be2 Nef5 {-1.75/15 0.93s} 9. Ne4
+Qe7 {-2.38/14 0.82s} 10. h3 Nd6 {-2.15/14 0.90s} 11. g4 Ng8 {-1.44/13 0.34s}
+12. g5 Nxe4 {-1.30/11 0.087s} 13. Qxe4 h6 {-0.98/13 0.32s} 14. gxh6
+Nf6 {-0.97/12 0.22s} 15. Qxe5 Qxe5 {-1.61/12 0.21s} 16. Nxe5
+Rxh6 {-1.61/11 0.11s} 17. Ng4 Rh8 {-1.44/13 0.18s} 18. Nxf6+
+gxf6 {-2.40/12 0.14s} 19. c4 b5 {-2.05/12 0.33s} 20. a4 b4 {-1.53/11 0.13s}
+21. h4 a5 {-1.99/14 0.28s} 22. Rd1 Rb6 {-2.01/13 0.22s} 23. f4
+f5 {-1.76/13 0.20s} 24. Bd3 Rf6 {-0.78/12 0.20s} 25. h5 c5 {-1.42/12 0.17s}
+26. b3 Rg8 {-1.80/13 0.12s} 27. Kf2 Rh6 {-2.34/15 0.27s} 28. Bxf5
+Bg7 {-3.50/13 0.22s} 29. Kf3 Bh8 {-3.54/14 0.22s} 30. Rh4 Bf6 {-3.42/13 0.20s}
+31. Rh3 Bc3 {-3.59/13 0.18s} 32. Bxc3 Bb7 {-3.97/12 0.11s} 33. Bd2
+Bc8 {-8.29/12 0.29s} 34. Rh4 Kf8 {-8.76/13 0.22s} 35. e4 Rgh8 {-8.96/12 0.20s}
+36. Be3 Ba6 {-9.21/12 0.20s} 37. Bxd7 R8h7 {-10.23/11 0.091s} 38. Bxc5+
+Kg8 {-13.17/13 0.11s} 39. Bf5 Kh8 {-13.92/14 0.36s} 40. Bd4+
+Rf6 {-13.30/10 0.042s} 41. Bxf6+ Kg8 {-M10/42 0.085s} 42. Rg4+
+Rg7 {-M8/40 0.052s} 43. Rxg7+ Kf8 {-M4/245 0.027s} 44. Rdg1 Bc8 {-M2/245 0.043s}
+45. Rg8# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:15"]
+[GameEndTime "2026-12-25T20:36:52.593 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:36:36.899 Eastern Standard Time"]
+[Opening "Mieses Opening"]
+[PlyCount "28"]
+[TimeControl "10+0.2"]
+
+1. d3 {+0.67/15 1.2s} Nc6 2. c4 {0.00/14 0.67s} Nf6 3. Nf3 {+0.07/14 0.43s} d5
+4. d4 {+0.69/14 1.1s} dxc4 5. Na3 {+0.15/16 1.5s} Qd5 6. Bf4 {-0.13/16 1.8s}
+Qa5+ 7. Nd2 {-0.22/11 0.14s} b5 8. e3 {-1.59/16 1.9s} Be6 9. h3 {-0.83/15 1.8s}
+c3 10. Nb3 {-0.38/13 0.21s} Bxb3 11. Nc4 {-7.38/13 0.20s} Bxc4
+12. b3 {-11.19/16 1.3s} Ne4 13. Rg1 {-10.53/11 0.11s} c2+
+14. Qd2 {-M4/245 0.071s} Qxd2# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1/2-1/2"]
+[ECO "A00"]
+[GameDuration "00:00:28"]
+[GameEndTime "2026-12-25T20:37:20.645 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:36:52.601 Eastern Standard Time"]
+[Opening "Dunst (Sleipner-Heinrichsen) Opening"]
+[PlyCount "85"]
+[TimeControl "10+0.2"]
+
+1. Nc3 e5 {-0.06/15 1.3s} 2. Nf3 Qf6 {-0.46/16 1.4s} 3. e3 h5 {-1.38/16 1.4s}
+4. d4 Nc6 {-1.53/13 0.71s} 5. d5 Nd8 {-1.61/15 0.96s} 6. Nb5 Rb8 {-2.31/17 1.7s}
+7. Nxa7 Qb6 {-1.92/16 1.5s} 8. Nxc8 Qc5 {-2.12/14 0.64s} 9. Na7
+c6 {-2.50/16 1.5s} 10. Nxe5 Nf6 {-2.96/14 0.70s} 11. Qd4 Qxd5 {-3.27/11 0.071s}
+12. Qxd5 cxd5 {-3.14/13 0.30s} 13. Nb5 Rc8 {-6.31/12 0.32s} 14. Bd3
+Nc6 {-5.96/11 0.16s} 15. Nxc6 Rxc6 {-5.76/13 0.26s} 16. Nd4 Rc8 {-6.92/12 0.21s}
+17. a3 Bd6 {-6.54/11 0.20s} 18. Nf5 Bc5 {-6.92/11 0.074s} 19. Nxg7+
+Kd8 {-7.91/14 0.24s} 20. Nf5 Ng4 {-8.14/13 0.27s} 21. b4 Be7 {-8.30/10 0.058s}
+22. Nxe7 Nxf2 {-7.83/13 0.25s} 23. Nxc8 Ng4 {-13.23/13 0.29s} 24. Nb6
+Ne5 {-18.53/11 0.22s} 25. Bf5 Rg8 {-18.61/12 0.20s} 26. O-O
+Kc7 {-19.10/11 0.20s} 27. Nxd5+ Kd8 {-18.73/11 0.17s} 28. Nf6
+Rf8 {-18.83/11 0.088s} 29. Nxd7 Re8 {-20.46/14 0.32s} 30. Rd1
+Nc4 {-21.32/13 0.22s} 31. Ne5+ Nd2 {-23.98/11 0.096s} 32. Bxd2
+Kc7 {-24.67/12 0.29s} 33. Nxf7 Kb8 {-24.79/11 0.22s} 34. e4
+Rf8 {-26.15/12 0.20s} 35. Ne5 Rd8 {-26.34/12 0.20s} 36. Nc6+
+bxc6 {-28.00/9 0.043s} 37. Bf4+ Ka7 {-M12/23 0.17s} 38. Rxd8 Kb6 {-M8/17 0.034s}
+39. c4 h4 {-M10/20 0.13s} 40. Rd7 c5 {-M6/21 0.055s} 41. Be3
+Ka6 {-M4/245 0.049s} 42. Bxc5 h3 {-M2/245 0.037s} 43. gxh3 {Draw by stalemate}
+1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:25"]
+[GameEndTime "2026-12-25T20:37:46.075 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:37:20.655 Eastern Standard Time"]
+[Opening "Mieses Opening"]
+[PlyCount "70"]
+[TimeControl "10+0.2"]
+
+1. d3 {+0.46/15 1.2s} Nc6 2. Nc3 {-0.07/14 0.49s} Nf6 3. e4 {-0.15/17 1.5s} d5
+4. Nge2 {-0.30/14 0.40s} d4 5. Nb5 {-1.00/14 0.59s} a6 6. Na3 {-1.31/14 0.70s}
+e5 7. c3 {-1.21/14 0.87s} Be6 8. Nc2 {-0.29/15 0.63s} dxc3 9. a3 {-0.58/17 2.1s}
+cxb2 10. Bxb2 {-3.07/14 0.84s} Bc5 11. h3 {-2.92/14 1.1s} Qd6
+12. Ng3 {-2.83/16 1.5s} g6 13. Be2 {-2.98/15 0.61s} h5 14. Nf1 {-2.74/12 0.19s}
+Nd4 15. Bxd4 {-0.99/13 0.20s} exd4 16. Bf3 {-2.01/12 0.29s} Nd7
+17. Qd2 {-2.57/12 0.22s} O-O-O 18. Qe2 {-3.62/11 0.20s} Ne5
+19. Rd1 {-4.46/11 0.20s} Nxf3+ 20. Qxf3 {-3.38/11 0.070s} Bxa3
+21. Rd2 {-2.61/13 0.30s} Bc5 22. Qe2 {-3.99/12 0.22s} f5
+23. Qd1 {-4.61/12 0.19s} fxe4 24. Nh2 {-7.15/11 0.17s} exd3
+25. Na1 {-6.76/13 0.23s} Bb4 26. O-O {-8.22/12 0.10s} Bxd2
+27. Nb3 {-8.38/13 0.28s} Bc3 28. g3 {-10.85/13 0.22s} Bxh3
+29. Qf3 {-13.61/13 0.20s} Bxf1 30. Nxf1 {-14.08/12 0.13s} Qd5
+31. Nfd2 {-14.61/14 0.26s} Rhe8 32. Qd1 {-15.00/13 0.21s} Re2
+33. g4 {-16.07/13 0.20s} hxg4 34. Kh2 {-25.00/11 0.20s} Rxf2+
+35. Kg1 {-M4/125 0.047s} Qg2# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:22"]
+[GameEndTime "2026-12-25T20:38:08.471 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:37:46.088 Eastern Standard Time"]
+[Opening "Dunst (Sleipner, Heinrichsen) Opening"]
+[PlyCount "59"]
+[TimeControl "10+0.2"]
+
+1. Nc3 d6 {-0.06/15 1.3s} 2. Nf3 Nd7 {-0.67/16 1.4s} 3. d4 Ndf6 {-0.84/14 0.43s}
+4. e4 c6 {-1.58/14 1.1s} 5. Bf4 Bg4 {-1.30/16 1.7s} 6. h3 Bh5 {-1.84/13 0.39s}
+7. g4 e5 {-1.37/15 1.2s} 8. dxe5 Nxg4 {-3.73/17 1.8s} 9. hxg4
+dxe5 {-6.15/15 1.3s} 10. Nxe5 f6 {-8.23/15 0.98s} 11. Rxh5
+Qxd1+ {-8.07/13 0.35s} 12. Rxd1 Ne7 {-8.50/13 0.23s} 13. Nc4
+Ng6 {-10.10/13 0.20s} 14. Nd6+ Ke7 {-10.20/12 0.14s} 15. Nf5+
+Kf7 {-10.15/13 0.14s} 16. Bc4+ Ke8 {-10.46/11 0.037s} 17. Nd6+
+Kd7 {-10.30/13 0.29s} 18. Nf7+ Ke7 {-11.90/13 0.16s} 19. Bd6+
+Kd7 {-14.62/14 0.14s} 20. Bxf8+ Ke8 {-20.07/16 0.41s} 21. Bxg7
+b5 {-18.88/13 0.27s} 22. Bxh8 bxc4 {-22.76/12 0.21s} 23. Rxh7
+a5 {-25.85/12 0.20s} 24. Nd6+ Kf8 {-26.23/12 0.036s} 25. Bxf6
+Rb8 {-M18/23 0.27s} 26. Rf7+ Kg8 {-M12/22 0.024s} 27. Rg7+ Kf8 {-M10/36 0.052s}
+28. Rxg6 Rb6 {-M8/36 0.058s} 29. Rh6 Rb3 {-M2/245 0.040s} 30. Rh8# {White mates}
+1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:19"]
+[GameEndTime "2026-12-25T20:38:28.174 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:38:08.481 Eastern Standard Time"]
+[Opening "Mieses Opening"]
+[PlyCount "46"]
+[TimeControl "10+0.2"]
+
+1. d3 {+0.67/15 1.2s} Nc6 2. a3 {0.00/14 0.49s} Nf6 3. Qd2 {-0.15/15 0.73s} d5
+4. h3 {-1.00/13 0.55s} Be6 5. Qg5 {-0.23/15 0.98s} h6 6. Qd2 {-1.24/14 0.65s} d4
+7. Nf3 {-0.58/14 0.61s} a5 8. Qd1 {+0.30/16 1.0s} Qd6 9. g3 {+0.45/14 0.56s} g5
+10. c3 {-0.14/13 0.55s} Rd8 11. cxd4 {+0.46/17 2.3s} Nxd4
+12. Bg2 {+0.22/14 0.38s} Bb3 13. Nxd4 {-5.33/16 0.97s} Bxd1
+14. Bxb7 {-7.00/18 1.4s} Qxd4 15. Kf1 {-7.61/12 0.21s} c5
+16. Bc6+ {-9.87/12 0.32s} Nd7 17. Bb5 {-9.92/12 0.24s} Bxe2+
+18. Ke1 {-7.76/12 0.24s} Bf3 19. Bxd7+ {-15.69/13 0.28s} Rxd7
+20. Be3 {-21.79/13 0.21s} Qxb2 21. Nd2 {-M10/24 0.019s} Qxa1+
+22. Nb1 {-M4/245 0.052s} Qxb1+ 23. Kd2 {-M2/245 0.019s} Rxd3# {Black mates} 0-1
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Adelie Hard"]
+[Black "Fairy Stockfish"]
+[Result "1-0"]
+[ECO "A00"]
+[GameDuration "00:00:16"]
+[GameEndTime "2026-12-25T20:38:44.646 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:38:28.185 Eastern Standard Time"]
+[Opening "Dunst (Sleipner-Heinrichsen) Opening"]
+[PlyCount "31"]
+[TimeControl "10+0.2"]
+
+1. Nc3 e5 {-0.06/15 1.3s} 2. Nf3 f6 {-0.47/16 1.4s} 3. d4 Nh6 {-1.51/15 1.5s}
+4. dxe5 Qe7 {-2.69/14 1.3s} 5. Nd5 Nf5 {-5.68/15 1.1s} 6. Nxe7
+Kxe7 {-9.52/15 0.76s} 7. e4 d6 {-12.69/17 1.7s} 8. exf5 dxe5 {-13.00/17 1.6s}
+9. Bd3 Na6 {-11.95/14 0.43s} 10. Be3 Kf7 {-12.15/15 0.68s} 11. Bxa6
+Bb4+ {-15.75/13 0.25s} 12. c3 Bd6 {-16.29/12 0.26s} 13. Qd5+
+Be6 {-15.84/13 0.12s} 14. Qxe6+ Kf8 {-M4/245 0.052s} 15. Bc4 c6 {-M2/245 0.037s}
+16. Qf7# {White mates} 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "Fairy Stockfish"]
+[Black "Adelie Hard"]
+[Result "0-1"]
+[ECO "A00"]
+[GameDuration "00:00:28"]
+[GameEndTime "2026-12-25T20:39:13.299 Eastern Standard Time"]
+[GameStartTime "2026-12-25T20:38:44.656 Eastern Standard Time"]
+[Opening "Van't Kruijs Opening"]
+[PlyCount "86"]
+[TimeControl "10+0.2"]
+
+1. e3 {+0.46/15 1.2s} Nc6 2. Qe2 {+0.61/14 0.50s} Nb4 3. Qd1 {+0.84/13 0.46s}
+Nf6 4. d3 {+0.73/14 0.76s} d6 5. Nf3 {+0.21/15 0.61s} Be6 6. c3 {+0.84/16 1.6s}
+Nc6 7. d4 {+0.92/19 1.7s} Qd7 8. e4 {+1.29/15 1.4s} d5 9. Ne5 {+0.69/16 1.8s}
+Nxe5 10. dxe5 {-0.68/15 0.64s} Nxe4 11. f3 {-0.87/14 1.2s} Nc5
+12. Na3 {-1.02/13 0.40s} a5 13. Bb5 {-0.83/11 0.23s} c6 14. Be3 {-1.50/12 0.19s}
+cxb5 15. Bxc5 {-0.97/11 0.22s} f6 16. Qd4 {-0.07/12 0.21s} fxe5
+17. Qh4 {0.00/11 0.093s} h5 18. Qg5 {-2.28/12 0.29s} Bf5
+19. O-O {-3.12/11 0.22s} e6 20. Bxf8 {-2.46/12 0.20s} Kxf8
+21. Qd2 {-2.01/12 0.20s} Qc6 22. Rac1 {-1.91/13 0.20s} Qc5+
+23. Kh1 {-1.29/11 0.12s} e4 24. Qf4 {-0.96/12 0.27s} exf3
+25. Rxf3 {-1.69/12 0.20s} Rg8 26. Qh4 {+1.59/12 0.22s} g6
+27. Rcf1 {+4.06/11 0.083s} b4 28. cxb4 {+3.84/12 0.18s} axb4
+29. Rxf5+ {+3.95/12 0.18s} exf5 30. Nb5 {+3.69/13 0.33s} Qxb5
+31. Qf6+ {0.00/11 0.23s} Ke8 32. Rd1 {0.00/12 0.20s} Kd7
+33. Qe5 {-6.38/11 0.17s} Ra5 34. h3 {-7.37/12 0.22s} Qc6 35. b3 {-8.22/12 0.20s}
+Re8 36. Qg7+ {-8.21/10 0.069s} Re7 37. Qf8 {-8.91/13 0.31s} Rxa2
+38. Qg8 {-9.61/12 0.22s} Qd6 39. Rf1 {-10.15/11 0.21s} b5
+40. Qh8 {-9.84/12 0.20s} Qg3 41. Qe8+ {-M10/27 0.018s} Kxe8
+42. Rg1 {-M4/245 0.048s} Rf2 43. Rc1 {-M2/245 0.037s} Qxg2# {Black mates} 0-1
 

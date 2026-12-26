@@ -29,7 +29,7 @@ impl fmt::Debug for MvSet
                 write!(fmt, "[")?;
                 for ele in &*self.inner
                 {
-                        write!(fmt, "{:?},", unsafe { ele.assume_init_read() })?;
+                        write!(fmt, "{:?},", ele)?;
                 }
                 write!(fmt, "]")?;
                 Ok(())

@@ -1,12 +1,12 @@
 use core::fmt;
 use std::mem;
 use std::ops;
+use std::slice;
 
 #[derive(Copy)]
 pub struct Stack<const N: usize, T>
 {
         len: usize,
-        cap: usize,
         items: [mem::MaybeUninit<T>; N],
 }
 
@@ -16,7 +16,6 @@ impl<const N: usize, T> Stack<N, T>
         {
                 Self {
                         len: 0,
-                        cap: N,
                         items: [const { mem::MaybeUninit::zeroed() }; N],
                 }
         }
@@ -50,7 +49,6 @@ impl<const N: usize, T> Stack<N, T>
 
                 Self {
                         len,
-                        cap: N,
                         items: wrapped_items,
                 }
         }
@@ -62,7 +60,7 @@ impl<const N: usize, T> Stack<N, T>
 
         pub const fn cap(&self) -> usize
         {
-                self.cap
+                N
         }
 
         pub const fn is_empty(&self) -> bool
@@ -124,11 +122,11 @@ impl<const N: usize, T> ops::IndexMut<usize> for Stack<N, T>
 
 impl<const N: usize, T> ops::Deref for Stack<N, T>
 {
-        type Target = [mem::MaybeUninit<T>];
+        type Target = [T];
 
         fn deref(&self) -> &Self::Target
         {
-                &self.items[.. self.len]
+                unsafe { slice::from_raw_parts(self.items[.. self.len].as_ptr().cast(), self.len) }
         }
 }
 
@@ -136,7 +134,7 @@ impl<const N: usize, T> ops::DerefMut for Stack<N, T>
 {
         fn deref_mut(&mut self) -> &mut Self::Target
         {
-                &mut self.items[.. self.len]
+                unsafe { slice::from_raw_parts_mut(self.items[.. self.len].as_mut_ptr().cast(), self.len) }
         }
 }
 
@@ -186,7 +184,6 @@ where
         fn eq(&self, other: &Self) -> bool
         {
                 self.len == other.len
-                        && self.cap == other.cap
                         && self.items[0 .. self.len]
                                 .iter()
                                 .zip(other.items[0 .. other.len].iter())
@@ -226,7 +223,6 @@ where
         {
                 fmt.debug_struct("Stack")
                         .field("len", &self.len)
-                        .field("cap", &self.cap)
                         .field("items", &&self.items[0 .. self.len])
                         .finish()
         }

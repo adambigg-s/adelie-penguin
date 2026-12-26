@@ -1,3 +1,4 @@
+use std::cmp;
 use std::sync;
 use std::sync::atomic;
 use std::time;
@@ -77,7 +78,7 @@ impl Search
 
                 let mut moves = self.pos.mvs();
                 self.order_moves(&mut moves, None);
-                let mut best = moves.inner.first().copied().map(|v| unsafe { v.assume_init() });
+                let mut best = moves.inner.first().copied();
 
                 'outer: for depth in 1 ..= self.params.max_depth
                 {
@@ -139,9 +140,9 @@ impl Search
                         self.stopped = true;
                 }
 
-                if depth == 0 || self.stopped
+                if depth == 0
                 {
-                        return self.quiescence_go(depth, ply + 1, -beta, -alpha);
+                        return self.quiescence_go(depth, ply + 1, alpha, beta);
                 }
 
                 if self.stopped
@@ -223,28 +224,94 @@ impl Search
         fn order_moves(&self, mvs: &mut MvSet, always_first: Option<Mv>)
         {
                 mvs.sort_unstable_by_key(|&mv| {
-                        let mv = unsafe { mv.assume_init() };
-
                         if Some(mv) == always_first
                         {
-                                return i32::MIN;
+                                return cmp::Reverse(i32::MAX);
                         }
 
                         let a = self.pos.board.pieces[mv.from.as_offset()];
                         let v = self.pos.board.pieces[mv.to.as_offset()];
 
-                        match (a, v)
+                        cmp::Reverse(match (a, v)
                         {
                                 | (Some(a), Some(v)) =>
                                 {
-                                        -(10 * v.class as usize as i32 - a.class as usize as i32)
+                                        10 * v.class as usize as i32 - a.class as usize as i32
                                 }
                                 | _ => 0,
-                        }
+                        })
                 });
         }
 }
 
 #[cfg(test)]
 mod tests
-{}
+{
+        use super::*;
+        use crate::fen::*;
+        use crate::types::*;
+
+        #[test]
+        fn mvv_lva() -> anyhow::Result<()>
+        {
+                MvCache::generate();
+                let pos = Position::from_fen("8/8/4q3/3P1Q2/8/8/8/K7 w KQkq - 0 1")?;
+                let mut search = Search {
+                        pos,
+                        ..Default::default()
+                };
+                let mut mvs = search.pos.mvs();
+                search.order_moves(&mut mvs, None);
+                assert2::assert!(
+                        mvs[0] == Mv {
+                                from: Tile::D5,
+                                to: Tile::E6,
+                                kind: Capture
+                        }
+                );
+                assert2::assert!(
+                        mvs[1] == Mv {
+                                from: Tile::F5,
+                                to: Tile::E6,
+                                kind: Capture
+                        }
+                );
+                assert2::assert!(mvs.into_iter().skip(2).all(|mv| mv.kind == Quiet));
+                Ok(())
+        }
+
+        #[test]
+        fn mvv_lva_always_first() -> anyhow::Result<()>
+        {
+                MvCache::generate();
+                let pos = Position::from_fen("8/8/4q3/3P1Q2/8/8/8/K7 w KQkq - 0 1")?;
+                let mut search = Search {
+                        pos,
+                        ..Default::default()
+                };
+                let mut mvs = search.pos.mvs();
+                let kq = Mv {
+                        from: Tile::A1,
+                        to: Tile::A2,
+                        kind: Quiet,
+                };
+                search.order_moves(&mut mvs, Some(kq));
+                assert2::assert!(mvs[0] == kq);
+                assert2::assert!(
+                        mvs[1] == Mv {
+                                from: Tile::D5,
+                                to: Tile::E6,
+                                kind: Capture
+                        }
+                );
+                assert2::assert!(
+                        mvs[2] == Mv {
+                                from: Tile::F5,
+                                to: Tile::E6,
+                                kind: Capture
+                        }
+                );
+                assert2::assert!(mvs.into_iter().skip(3).all(|mv| mv.kind == Quiet));
+                Ok(())
+        }
+}

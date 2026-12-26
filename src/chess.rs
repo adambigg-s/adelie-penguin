@@ -65,9 +65,9 @@ impl Position
                 mvgen.generate::<false>(&mut mvs);
 
                 debug_assert!(
-                        &(*mvs).iter().all(|mv| {
+                        mvs.iter().all(|mv| {
                                 matches!(
-                                        unsafe { mv.assume_init_read().kind },
+                                        mv.kind,
                                         Capture | EnPassant | CapturePromotion(_)
                                 )
                         }),

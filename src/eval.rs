@@ -60,11 +60,11 @@ impl<'r> Eval<'r>
                 match p.class
                 {
                         | Pawn => 25,
-                        | Knight => 60,
+                        | Knight => 50,
                         | Bishop => 40,
-                        | Rook => 20,
-                        | Queen => 40,
-                        | King => 0,
+                        | Rook => 40,
+                        | Queen => 30,
+                        | King => -20,
                 }
         }
 

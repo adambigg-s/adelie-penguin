@@ -2,6 +2,7 @@ use crate::board::*;
 use crate::consts::*;
 use crate::enummap::*;
 use crate::fen::*;
+use crate::hash::*;
 use crate::moves::*;
 use crate::ringbuf::*;
 use crate::stack::*;
@@ -45,10 +46,38 @@ impl Position
 
         pub fn start_pos() -> Self
         {
-                Self::from_fen(DEFAULT_FEN).unwrap()
+                let mut out = Self::from_fen(DEFAULT_FEN).unwrap();
+                out.hash = out.scratch_hash();
+                out
         }
 
-        #[inline]
+        pub fn scratch_hash(&self) -> u64
+        {
+                let mut out = 0;
+
+                for t in self.board.occupancy()
+                {
+                        if let Some(p) = self.board.get(t)
+                        {
+                                out ^= stm_zobrist().pieces[p.side][p.class][t.as_offset()];
+                        }
+                }
+
+                if let Some(ep) = self.ep
+                {
+                        out ^= stm_zobrist().ep[ep.as_offset()];
+                }
+
+                out ^= stm_zobrist().side[self.side];
+
+                for flag in self.castle
+                {
+                        out ^= stm_zobrist().castle[flag];
+                }
+
+                out
+        }
+
         pub fn mvs(&mut self) -> MvSet
         {
                 let mut mvs = MvSet::default();
@@ -57,7 +86,6 @@ impl Position
                 mvs
         }
 
-        #[inline]
         pub fn mvs_loud(&mut self) -> MvSet
         {
                 let mut mvs = MvSet::default();
@@ -65,12 +93,7 @@ impl Position
                 mvgen.generate::<false>(&mut mvs);
 
                 debug_assert!(
-                        mvs.iter().all(|mv| {
-                                matches!(
-                                        mv.kind,
-                                        Capture | EnPassant | CapturePromotion(_)
-                                )
-                        }),
+                        mvs.iter().all(|mv| { matches!(mv.kind, Capture | EnPassant | CapturePromotion(_)) }),
                         "Quiet move found in loud mvset: {:?}",
                         mvs,
                 );
@@ -78,11 +101,12 @@ impl Position
                 mvs
         }
 
+        #[inline]
         pub fn mvs_at(&mut self, tile: Tile) -> MvSet
         {
                 let mvs = self.mvs();
                 let mut out = MvSet::default();
-                for &mv in &*mvs
+                for &mv in &mvs
                 {
                         if mv.from == tile
                         {
@@ -106,8 +130,7 @@ impl Position
                 });
 
                 self.update_flmv();
-                self.ep = None;
-                self.side = !self.side;
+                self.update_side();
                 self.update_en_passant(mv);
                 self.update_castle_rights(mv);
                 self.update_hfmv(mv);
@@ -159,6 +182,9 @@ impl Position
                 };
                 self.board.remove(piece, mv.from);
                 self.board.put(piece, mv.to);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][piece.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][piece.class][mv.to.as_offset()];
         }
 
         #[inline]
@@ -174,6 +200,10 @@ impl Position
                 self.board.remove(to, mv.to);
                 self.board.put(from, mv.to);
                 self.captures[to.side].push(to);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][from.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][from.class][mv.to.as_offset()];
+                self.hash ^= stm_zobrist().pieces[self.side][to.class][mv.to.as_offset()];
         }
 
         #[inline]
@@ -201,6 +231,10 @@ impl Position
                 self.board.remove(pawn, mv.from);
                 self.board.put(pawn, mv.to);
                 self.captures[ep_victim.side].push(ep_victim);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][pawn.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][pawn.class][mv.to.as_offset()];
+                self.hash ^= stm_zobrist().pieces[self.side][ep_victim.class][ep_pos.as_offset()];
         }
 
         #[inline]
@@ -233,6 +267,11 @@ impl Position
                 self.board.remove(rook, rook_from);
                 self.board.put(king, mv.to);
                 self.board.put(rook, rook_to);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][king.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][king.class][mv.to.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][mv.to.as_offset()];
         }
 
         #[inline]
@@ -246,6 +285,9 @@ impl Position
                 };
                 self.board.remove(pawn, mv.from);
                 self.board.put(Piece::new(pawn.side, class), mv.to);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][pawn.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][class][mv.to.as_offset()];
         }
 
         #[inline]
@@ -261,6 +303,10 @@ impl Position
                 self.board.remove(victim, mv.to);
                 self.board.put(Piece::new(pawn.side, class), mv.to);
                 self.captures[victim.side].push(victim);
+
+                self.hash ^= stm_zobrist().pieces[!self.side][pawn.class][mv.from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][class][mv.to.as_offset()];
+                self.hash ^= stm_zobrist().pieces[self.side][victim.class][mv.to.as_offset()];
         }
 
         #[inline]
@@ -373,8 +419,22 @@ impl Position
         }
 
         #[inline]
+        fn update_side(&mut self)
+        {
+                self.side = !self.side;
+
+                self.hash ^= stm_zobrist().side[self.side];
+        }
+
+        #[inline]
         fn update_en_passant(&mut self, mv: Mv)
         {
+                if let Some(ep) = self.ep
+                {
+                        self.hash ^= stm_zobrist().ep[ep.as_offset()];
+                }
+
+                self.ep = None;
                 if self.board.get(mv.from).is_some_and(|piece| piece.class == Pawn)
                 {
                         let fr = mv.from.row();
@@ -384,11 +444,21 @@ impl Position
                                 self.ep = Some(rc((fr + tr) / 2, mv.from.col()));
                         }
                 }
+
+                if let Some(ep) = self.ep
+                {
+                        self.hash ^= stm_zobrist().ep[ep.as_offset()];
+                }
         }
 
         #[inline]
         fn update_castle_rights(&mut self, mv: Mv)
         {
+                for flag in self.castle
+                {
+                        self.hash ^= stm_zobrist().castle[flag];
+                }
+
                 for tile in [mv.from, mv.to]
                 {
                         match tile
@@ -402,6 +472,11 @@ impl Position
                                 | _ =>
                                 {}
                         }
+                }
+
+                for flag in self.castle
+                {
+                        self.hash ^= stm_zobrist().castle[flag];
                 }
         }
 

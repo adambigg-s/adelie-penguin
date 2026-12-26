@@ -40,7 +40,7 @@ pub fn perft(chess: &mut Engine, depth: u32) -> PerftRes
         }
 
         let mut res = PerftRes::default();
-        for &mv in &*chess.pos.mvs()
+        for &mv in &chess.pos.mvs()
         {
                 chess.pos.make_mv(mv);
 
@@ -90,7 +90,7 @@ pub fn q_perft(chess: &mut Engine, depth: u32) -> PerftRes
         }
 
         let mut res = PerftRes::default();
-        for &mv in &*chess.pos.mvs_loud()
+        for &mv in &chess.pos.mvs_loud()
         {
                 chess.pos.make_mv(mv);
 

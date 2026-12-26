@@ -4,7 +4,6 @@ use std::mem;
 pub struct RingBuf<const N: usize, T>
 {
         idx: usize,
-        cap: usize,
         ucount: usize,
         items: [mem::MaybeUninit<T>; N],
 }
@@ -15,7 +14,6 @@ impl<const N: usize, T> RingBuf<N, T>
         {
                 Self {
                         idx: 0,
-                        cap: N,
                         ucount: 0,
                         items: [const { mem::MaybeUninit::zeroed() }; N],
                 }
@@ -23,14 +21,14 @@ impl<const N: usize, T> RingBuf<N, T>
 
         pub const fn cap(&self) -> usize
         {
-                self.cap
+                N
         }
 
         pub fn push(&mut self, item: T)
         {
                 self.items[self.idx] = mem::MaybeUninit::new(item);
-                self.idx = (self.idx + 1) % self.cap;
-                self.ucount = (self.ucount + 1).min(self.cap);
+                self.idx = (self.idx + 1) % N;
+                self.ucount = (self.ucount + 1).min(N);
         }
 
         pub fn pop(&mut self) -> T
@@ -39,16 +37,16 @@ impl<const N: usize, T> RingBuf<N, T>
                         self.ucount != 0,
                         "UndoCount exceeds cap, pop() will return non-chronolgical elements"
                 );
-                self.idx = (self.idx + self.cap - 1) % self.cap;
+                self.idx = (self.idx + N - 1) % N;
                 self.ucount -= 1;
                 unsafe { self.items[self.idx].assume_init_read() }
         }
 
         pub fn ring_iter(&self) -> impl Iterator<Item = &T>
         {
-                let start = (self.idx + self.cap - self.ucount) % self.cap;
+                let start = (self.idx + N - self.ucount) % N;
                 (0 .. self.ucount)
-                        .map(move |shift| unsafe { self.items[(start + shift) % self.cap].assume_init_ref() })
+                        .map(move |shift| unsafe { self.items[(start + shift) % N].assume_init_ref() })
         }
 }
 
@@ -77,7 +75,6 @@ where
         fn eq(&self, other: &Self) -> bool
         {
                 self.idx == other.idx
-                        && self.cap == other.cap
                         && self.ucount == other.ucount
                         && self.ring_iter().zip(other.ring_iter()).all(|(a, b)| a == b)
         }

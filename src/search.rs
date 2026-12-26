@@ -8,6 +8,7 @@ use crate::consts::*;
 use crate::engine::*;
 use crate::eval::*;
 use crate::moves::*;
+use crate::ttable::*;
 
 pub const INF: i32 = 1e9 as i32;
 pub const CM: i32 = INF - 1;
@@ -87,7 +88,7 @@ impl Search
                         let mut alpha = -INF;
                         let mut depth_best = None;
 
-                        for &mv in &*moves
+                        for &mv in &moves
                         {
                                 self.pos.make_mv(mv);
                                 let score = -self.minimax(depth - 1, 1, -INF, -alpha);
@@ -129,15 +130,41 @@ impl Search
                 }
         }
 
-        fn minimax(&mut self, depth: u32, ply: i32, mut alpha: i32, beta: i32) -> i32
+        fn minimax(&mut self, depth: u32, ply: i32, mut alpha: i32, mut beta: i32) -> i32
         {
                 self.telem.nodes += 1;
+                let a0 = alpha;
 
                 if self.telem.nodes.is_multiple_of(SEARCH_STOP_CHECK)
                         && (self.shared.stop.load(atomic::Ordering::Relaxed)
                                 || self.deadline.is_some_and(|deadline| time::Instant::now() > deadline))
                 {
                         self.stopped = true;
+                }
+
+                let entry = stm_ttable().get(self.pos.hash);
+                if entry.key == self.pos.hash
+                {
+                        if entry.depth >= depth
+                        {
+                                match entry.cutoff
+                                {
+                                        | Cutoff::Exact =>
+                                        {
+                                                if entry.depth >= depth
+                                                {
+                                                        return entry.eval;
+                                                }
+                                        }
+                                        | Cutoff::Lower => alpha = alpha.max(entry.eval),
+                                        | Cutoff::Upper => beta = beta.min(entry.eval),
+                                }
+                        }
+
+                        if alpha >= beta
+                        {
+                                return entry.eval;
+                        }
                 }
 
                 if depth == 0
@@ -157,23 +184,53 @@ impl Search
                         return -CM + ply;
                 }
 
-                self.order_moves(&mut moves, None);
+                self.order_moves(&mut moves, entry.best);
 
-                for &mv in &*moves
+                let mut best_score = -INF;
+                let mut best_move = None;
+
+                for &mv in &moves
                 {
                         self.pos.make_mv(mv);
                         let score = -self.minimax(depth - 1, ply + 1, -beta, -alpha);
                         self.pos.un_mv(mv);
 
-                        if score >= beta
+                        if score > best_score
                         {
-                                return beta;
+                                best_score = score;
+                                best_move = Some(mv);
                         }
-                        if score > alpha
+                        alpha = alpha.max(score);
+
+                        if alpha >= beta
                         {
-                                alpha = score
+                                break;
                         }
                 }
+
+                let cutoff = if best_score <= a0
+                {
+                        Cutoff::Upper
+                }
+                else if best_score >= beta
+                {
+                        Cutoff::Lower
+                }
+                else
+                {
+                        Cutoff::Exact
+                };
+
+                stm_ttable().set(
+                        self.pos.hash,
+                        Entry {
+                                key: self.pos.hash,
+                                eval: alpha,
+                                depth,
+                                best: best_move,
+                                cutoff,
+                        },
+                );
 
                 alpha
         }
@@ -197,7 +254,7 @@ impl Search
                 let mut mvs = self.pos.mvs_loud();
                 self.order_moves(&mut mvs, None);
 
-                for &mv in &*mvs
+                for &mv in &mvs
                 {
                         self.pos.make_mv(mv);
                         let score = -self.quiescence_go(_depth, _ply + 1, -beta, -alpha);

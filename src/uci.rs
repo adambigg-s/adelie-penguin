@@ -69,6 +69,15 @@ fn handle_response(writer: &mut io::BufWriter<io::Stdout>, chess: &mut Engine)
                 {
                         if let Some(mv) = response.bestmove
                         {
+                                #[cfg(debug_assertions)]
+                                if !chess.pos.mvs().contains(&mv)
+                                {
+                                        log::error!("Search sent an illegal move: {}", mv);
+                                        log::error!("FEN: {}", chess.pos.to_fen()?);
+                                        log::error!("Board: {}", chess.pos);
+                                        panic!("Aborting on illegal move - forfeiting game");
+                                }
+
                                 write(writer, &format!("bestmove {}", mv))?;
                         }
                         else
@@ -219,6 +228,30 @@ where
                                                                 / start.elapsed().as_secs_f64(),
                                                 };
                                                 println!("NPS: {}", nps);
+                                        }
+                                        | "movetime" =>
+                                        {
+                                                if len < 3
+                                                {
+                                                        log::error!("Requested 'movetime' without time spec");
+                                                        continue;
+                                                }
+                                                let time = toks[2].parse::<u64>()? * (MICROPSEC / MILLIPSEC);
+                                                chess.shared.stop.store(false, atomic::Ordering::Relaxed);
+                                                spawn_search(
+                                                        chess.get_sender(),
+                                                        Search {
+                                                                pos: chess.pos,
+                                                                params: SearchParams {
+                                                                        max_depth: chess.options.max_depth,
+                                                                        min_depth: chess.options.min_depth,
+                                                                        max_time: time,
+                                                                        min_time: chess.options.min_time,
+                                                                },
+                                                                shared: chess.shared.clone(),
+                                                                ..Default::default()
+                                                        },
+                                                );
                                         }
                                         | _ =>
                                         {

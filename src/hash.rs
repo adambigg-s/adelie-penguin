@@ -20,7 +20,7 @@ pub fn stm_zobrist() -> &'static Zobrist
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Zobrist
 {
-        pub pieces: EnumMap<UNIQUE_SIDES, [EnumMap<UNIQUE_CLASSES, u64, Class>; 64], Side>,
+        pub pieces: EnumMap<UNIQUE_SIDES, EnumMap<UNIQUE_CLASSES, [u64; 64], Class>, Side>,
         pub castle: EnumMap<UNIQUE_CASTLES, u64, CanCastle>,
         pub side: EnumMap<UNIQUE_SIDES, u64, Side>,
         pub ep: [u64; 64],
@@ -36,11 +36,11 @@ impl Zobrist
                 unsafe {
                         for s in SIDES
                         {
-                                for i in 0 .. 64
+                                for c in CLASSES
                                 {
-                                        for c in CLASSES
+                                        for i in 0 .. 64
                                         {
-                                                ZOBRIST.assume_init_mut().pieces[s][i][c] = rng.next_u64();
+                                                ZOBRIST.assume_init_mut().pieces[s][c][i] = rng.next_u64();
                                         }
                                 }
                                 ZOBRIST.assume_init_mut().side[s] = rng.next_u64();
@@ -67,5 +67,38 @@ impl Default for &'static Zobrist
         {
                 Zobrist::generate();
                 stm_zobrist()
+        }
+}
+
+#[cfg(test)]
+mod tests
+{
+        use super::*;
+        use crate::chess::*;
+        use crate::moves::*;
+
+        #[test]
+        fn hash_is_accurate() -> anyhow::Result<()>
+        {
+                MvCache::generate();
+                Zobrist::generate();
+                let mut pos = Position::start_pos();
+                let control = pos;
+                for _ in 0 .. 100
+                {
+                        let mvs = pos.mvs();
+                        if mvs.is_empty()
+                        {
+                                continue;
+                        }
+                        let mv = mvs
+                                .get(rand::random_range(0 .. mvs.len()))
+                                .copied()
+                                .ok_or_else(|| anyhow::anyhow!("No moves avaliable"))?;
+                        pos.make_mv(mv);
+                }
+                assert2::assert!(pos.board != control.board);
+                assert2::assert!(pos.scratch_hash() == pos.hash);
+                Ok(())
         }
 }

@@ -1,5 +1,6 @@
 use std::fmt;
 use std::ops;
+use std::slice;
 use std::str;
 use std::str::FromStr;
 
@@ -13,7 +14,7 @@ impl fmt::Display for MvSet
 {
         fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result
         {
-                for mv in &**self
+                for mv in self
                 {
                         writeln!(fmt, "{}", mv)?;
                 }
@@ -27,7 +28,7 @@ impl fmt::Debug for MvSet
         {
                 writeln!(fmt, "Stack <len: {}, cap: {}>", self.inner.len(), self.inner.cap())?;
                 write!(fmt, "[")?;
-                for ele in &*self.inner
+                for ele in self
                 {
                         write!(fmt, "{:?},", ele)?;
                 }
@@ -51,6 +52,18 @@ impl ops::DerefMut for MvSet
         fn deref_mut(&mut self) -> &mut Self::Target
         {
                 &mut self.inner
+        }
+}
+
+impl<'r> IntoIterator for &'r MvSet
+{
+        type Item = &'r Mv;
+
+        type IntoIter = slice::Iter<'r, Mv>;
+
+        fn into_iter(self) -> Self::IntoIter
+        {
+                self.inner.iter()
         }
 }
 
@@ -145,6 +158,7 @@ impl Mv
 
                 if let Some(ep) = chess.ep
                         && ep == base.to
+                        && f.is_some_and(|piece| piece.class == Pawn)
                 {
                         base.kind = EnPassant;
                 }

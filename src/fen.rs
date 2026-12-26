@@ -90,6 +90,8 @@ impl FenSerializable for Position
                         out.full_cloc = part.parse().unwrap_or(out.full_cloc);
                 }
 
+                out.hash = out.scratch_hash();
+
                 Ok(out)
         }
 

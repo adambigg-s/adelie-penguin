@@ -53,26 +53,31 @@ impl<const N: usize, T> Stack<N, T>
                 }
         }
 
+        #[inline]
         pub const fn len(&self) -> usize
         {
                 self.len
         }
 
+        #[inline]
         pub const fn cap(&self) -> usize
         {
                 N
         }
 
+        #[inline]
         pub const fn is_empty(&self) -> bool
         {
                 self.len == 0
         }
 
+        #[inline]
         pub const fn is_full(&self) -> bool
         {
                 self.len == N
         }
 
+        #[inline]
         pub const fn push(&mut self, item: T)
         {
                 debug_assert!(!self.is_full());
@@ -80,6 +85,7 @@ impl<const N: usize, T> Stack<N, T>
                 self.len += 1;
         }
 
+        #[inline]
         pub const fn pop(&mut self) -> T
         {
                 debug_assert!(!self.is_empty());
@@ -87,6 +93,7 @@ impl<const N: usize, T> Stack<N, T>
                 unsafe { self.items[self.len].assume_init_read() }
         }
 
+        #[inline]
         pub const fn peek(&self) -> &T
         {
                 debug_assert!(!self.is_empty());
@@ -106,6 +113,7 @@ impl<const N: usize, T> ops::Index<usize> for Stack<N, T>
 {
         type Output = T;
 
+        #[inline]
         fn index(&self, index: usize) -> &Self::Output
         {
                 unsafe { self.items[index].assume_init_ref() }
@@ -114,6 +122,7 @@ impl<const N: usize, T> ops::Index<usize> for Stack<N, T>
 
 impl<const N: usize, T> ops::IndexMut<usize> for Stack<N, T>
 {
+        #[inline]
         fn index_mut(&mut self, index: usize) -> &mut Self::Output
         {
                 unsafe { self.items[index].assume_init_mut() }
@@ -124,6 +133,7 @@ impl<const N: usize, T> ops::Deref for Stack<N, T>
 {
         type Target = [T];
 
+        #[inline]
         fn deref(&self) -> &Self::Target
         {
                 unsafe { slice::from_raw_parts(self.items[.. self.len].as_ptr().cast(), self.len) }
@@ -132,6 +142,7 @@ impl<const N: usize, T> ops::Deref for Stack<N, T>
 
 impl<const N: usize, T> ops::DerefMut for Stack<N, T>
 {
+        #[inline]
         fn deref_mut(&mut self) -> &mut Self::Target
         {
                 unsafe { slice::from_raw_parts_mut(self.items[.. self.len].as_mut_ptr().cast(), self.len) }
@@ -142,6 +153,7 @@ impl<const N: usize, T> Clone for Stack<N, T>
 where
         T: Copy,
 {
+        #[inline]
         fn clone(&self) -> Self
         {
                 *self
@@ -156,6 +168,7 @@ where
 
         type IntoIter = StackIter<'s, N, T>;
 
+        #[inline]
         fn into_iter(self) -> Self::IntoIter
         {
                 StackIter {
@@ -167,6 +180,7 @@ where
 
 impl<const N: usize, T> FromIterator<T> for Stack<N, T>
 {
+        #[inline]
         fn from_iter<I>(iter: I) -> Self
         where
                 I: IntoIterator<Item = T>,
@@ -181,6 +195,7 @@ impl<const N: usize, T> PartialEq for Stack<N, T>
 where
         T: PartialEq,
 {
+        #[inline]
         fn eq(&self, other: &Self) -> bool
         {
                 self.len == other.len
@@ -203,6 +218,7 @@ where
 {
         type Item = &'s T;
 
+        #[inline]
         fn next(&mut self) -> Option<Self::Item>
         {
                 if self.index == self.inner.len
@@ -219,6 +235,7 @@ impl<const N: usize, T> fmt::Debug for Stack<N, T>
 where
         T: fmt::Debug,
 {
+        #[inline]
         fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result
         {
                 fmt.debug_struct("Stack")

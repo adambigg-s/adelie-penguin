@@ -1,5 +1,5 @@
 use crate::chess::*;
-use crate::moves::stm_mvcache;
+use crate::moves::*;
 use crate::types::*;
 
 #[derive(Debug)]
@@ -70,6 +70,6 @@ impl<'r> Eval<'r>
 
         fn dist(&self, t: Tile) -> i32
         {
-                stm_mvcache().mnht_dist[t.as_offset()] as i32
+                stm_mvcache().manhat_dist[t.as_offset()] as i32
         }
 }

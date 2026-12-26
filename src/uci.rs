@@ -11,7 +11,7 @@ use crate::chess::*;
 use crate::engine::*;
 use crate::fen::*;
 use crate::moves::*;
-use crate::moves_impl::PrettyFloat;
+use crate::moves_impl::*;
 use crate::perft::*;
 use crate::search::*;
 use crate::types::*;
@@ -247,6 +247,46 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: time,
                                                                         min_time: chess.options.min_time,
+                                                                        ..Default::default()
+                                                                },
+                                                                shared: chess.shared.clone(),
+                                                                ..Default::default()
+                                                        },
+                                                );
+                                        }
+                                        | "depth" =>
+                                        {
+                                                let depth = if len < 3 { 1 } else { toks[2].parse()? };
+                                                chess.shared.stop.store(false, atomic::Ordering::Relaxed);
+                                                spawn_search(
+                                                        chess.get_sender(),
+                                                        Search {
+                                                                pos: chess.pos,
+                                                                params: SearchParams {
+                                                                        max_depth: depth,
+                                                                        min_depth: chess.options.min_depth,
+                                                                        max_time: u64::MAX,
+                                                                        min_time: chess.options.min_time,
+                                                                        ..Default::default()
+                                                                },
+                                                                shared: chess.shared.clone(),
+                                                                ..Default::default()
+                                                        },
+                                                );
+                                        }
+                                        | "inf" =>
+                                        {
+                                                chess.shared.stop.store(false, atomic::Ordering::Relaxed);
+                                                spawn_search(
+                                                        chess.get_sender(),
+                                                        Search {
+                                                                pos: chess.pos,
+                                                                params: SearchParams {
+                                                                        max_depth: u32::MAX,
+                                                                        min_depth: chess.options.min_depth,
+                                                                        max_time: u64::MAX,
+                                                                        min_time: chess.options.min_time,
+                                                                        ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
@@ -291,6 +331,7 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: chess.options.max_time,
                                                                         min_time: chess.options.min_time,
+                                                                        ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
@@ -336,6 +377,16 @@ where
                                         }
                                         println!();
                                 }
+                        }
+                        | "tt_clear" =>
+                        {
+                                chess.__ttable = Default::default();
+                        }
+                        | "compiler" =>
+                        {
+                                write(w, env!("CARGO_PKG_RUST_VERSION"))?;
+                                write(w, env::consts::ARCH)?;
+                                write(w, env::consts::FAMILY)?;
                         }
                         | _ =>
                         {

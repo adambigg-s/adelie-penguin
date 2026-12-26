@@ -19,11 +19,13 @@ impl<const N: usize, T> RingBuf<N, T>
                 }
         }
 
+        #[inline]
         pub const fn cap(&self) -> usize
         {
                 N
         }
 
+        #[inline]
         pub fn push(&mut self, item: T)
         {
                 self.items[self.idx] = mem::MaybeUninit::new(item);
@@ -31,6 +33,7 @@ impl<const N: usize, T> RingBuf<N, T>
                 self.ucount = (self.ucount + 1).min(N);
         }
 
+        #[inline]
         pub fn pop(&mut self) -> T
         {
                 debug_assert!(
@@ -42,6 +45,7 @@ impl<const N: usize, T> RingBuf<N, T>
                 unsafe { self.items[self.idx].assume_init_read() }
         }
 
+        #[inline]
         pub fn ring_iter(&self) -> impl Iterator<Item = &T>
         {
                 let start = (self.idx + N - self.ucount) % N;
@@ -62,6 +66,7 @@ impl<const N: usize, T> Clone for RingBuf<N, T>
 where
         T: Copy,
 {
+        #[inline]
         fn clone(&self) -> Self
         {
                 *self
@@ -72,6 +77,7 @@ impl<const N: usize, T> PartialEq for RingBuf<N, T>
 where
         T: PartialEq,
 {
+        #[inline]
         fn eq(&self, other: &Self) -> bool
         {
                 self.idx == other.idx

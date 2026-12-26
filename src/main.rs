@@ -7,6 +7,7 @@
 #![allow(static_mut_refs)]
 
 pub mod board;
+pub mod moves_precomp;
 pub mod chess;
 pub mod chess_impl;
 pub mod consts;

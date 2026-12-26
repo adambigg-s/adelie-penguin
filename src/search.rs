@@ -39,6 +39,7 @@ pub struct SearchParams
         pub min_depth: u32,
         pub max_time: u64,
         pub min_time: u64,
+        pub tick: u8,
 }
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -73,20 +74,21 @@ impl Search
                         start: Some(start),
                         stop: None,
                 };
+
+                self.params.tick = stm_ttable().inc_tc();
                 self.stopped = false;
                 self.deadline =
                         Some(time::Instant::now() + time::Duration::from_micros(self.params.max_time));
 
-                let mut moves = self.pos.mvs();
-                self.order_moves(&mut moves, None);
-                let mut best = moves.inner.first().copied();
+                let mut moves = self.ordered_moves(None);
+                let mut total_best = moves.first().copied();
 
                 'outer: for depth in 1 ..= self.params.max_depth
                 {
-                        self.order_moves(&mut moves, best);
+                        self.order_moves(&mut moves, total_best);
 
                         let mut alpha = -INF;
-                        let mut depth_best = None;
+                        let mut best = None;
 
                         for &mv in &moves
                         {
@@ -102,13 +104,13 @@ impl Search
                                 if score > alpha
                                 {
                                         alpha = score;
-                                        depth_best = Some(mv);
+                                        best = Some(mv);
                                 }
                         }
 
-                        if let Some(mv) = depth_best
+                        if let Some(mv) = best
                         {
-                                best = Some(mv);
+                                total_best = Some(mv);
                         }
 
                         self.telem.depth = depth;
@@ -120,11 +122,15 @@ impl Search
                                 start.elapsed().as_millis()
                         );
                 }
+                log::debug!(
+                        "Hash table util after search: {:.2}%",
+                        stm_ttable().utilization(self.params.tick) * 100.0
+                );
 
                 self.telem.stop = Some(time::Instant::now());
 
                 Response {
-                        bestmove: best,
+                        bestmove: total_best,
                         flags: enumflags2::BitFlags::default(),
                         telem: self.telem,
                 }
@@ -142,30 +148,30 @@ impl Search
                         self.stopped = true;
                 }
 
-                let entry = stm_ttable().get(self.pos.hash);
-                if entry.key == self.pos.hash
-                {
-                        if entry.depth >= depth
-                        {
-                                match entry.cutoff
-                                {
-                                        | Cutoff::Exact =>
-                                        {
-                                                if entry.depth >= depth
-                                                {
-                                                        return entry.eval;
-                                                }
-                                        }
-                                        | Cutoff::Lower => alpha = alpha.max(entry.eval),
-                                        | Cutoff::Upper => beta = beta.min(entry.eval),
-                                }
-                        }
+                // let entry = stm_ttable().get(self.pos.hash);
+                // if entry.key == self.pos.hash
+                // {
+                //         if entry.depth >= depth
+                //         {
+                //                 match entry.cutoff
+                //                 {
+                //                         | Cutoff::Exact =>
+                //                         {
+                //                                 if entry.depth >= depth
+                //                                 {
+                //                                         return entry.eval;
+                //                                 }
+                //                         }
+                //                         | Cutoff::Lower => alpha = alpha.max(entry.eval),
+                //                         | Cutoff::Upper => beta = beta.min(entry.eval),
+                //                 }
+                //         }
 
-                        if alpha >= beta
-                        {
-                                return entry.eval;
-                        }
-                }
+                //         if alpha >= beta
+                //         {
+                //                 return entry.eval;
+                //         }
+                // }
 
                 if depth == 0
                 {
@@ -184,7 +190,10 @@ impl Search
                         return -CM + ply;
                 }
 
-                self.order_moves(&mut moves, entry.best);
+                // let tt_move = if entry.key == self.pos.hash { entry.best } else { None };
+                self.order_moves(&mut moves, None);
+                // let tt_move = if entry.key == self.pos.hash { entry.best } else { None };
+                // self.order_moves(&mut moves, tt_move);
 
                 let mut best_score = -INF;
                 let mut best_move = None;
@@ -208,31 +217,32 @@ impl Search
                         }
                 }
 
-                let cutoff = if best_score <= a0
-                {
-                        Cutoff::Upper
-                }
-                else if best_score >= beta
-                {
-                        Cutoff::Lower
-                }
-                else
-                {
-                        Cutoff::Exact
-                };
+                // let cutoff = if best_score <= a0
+                // {
+                //         Cutoff::Upper
+                // }
+                // else if best_score >= beta
+                // {
+                //         Cutoff::Lower
+                // }
+                // else
+                // {
+                //         Cutoff::Exact
+                // };
 
-                stm_ttable().set(
-                        self.pos.hash,
-                        Entry {
-                                key: self.pos.hash,
-                                eval: alpha,
-                                depth,
-                                best: best_move,
-                                cutoff,
-                        },
-                );
+                // stm_ttable().set(
+                //         self.pos.hash,
+                //         Entry {
+                //                 key: self.pos.hash,
+                //                 eval: best_score,
+                //                 depth,
+                //                 best: best_move,
+                //                 cutoff,
+                //                 tc: self.params.tick,
+                //         },
+                // );
 
-                alpha
+                best_score
         }
 
         fn quiescence_go(&mut self, _depth: u32, _ply: i32, mut alpha: i32, beta: i32) -> i32
@@ -275,6 +285,13 @@ impl Search
                 }
 
                 best
+        }
+
+        fn ordered_moves(&mut self, always_first: Option<Mv>) -> MvSet
+        {
+                let mut mvs = self.pos.mvs();
+                self.order_moves(&mut mvs, always_first);
+                mvs
         }
 
         // https://chessprogramming.org/MVV-LVA

@@ -7,6 +7,7 @@ pub struct EnumMap<const N: usize, T, I>(([T; N], marker::PhantomData<I>));
 
 impl<const N: usize, T, I> EnumMap<N, T, I>
 {
+        #[inline]
         pub fn inner(&self) -> &[T; N]
         {
                 &self.0.0
@@ -19,6 +20,7 @@ where
 {
         type Output = T;
 
+        #[inline]
         fn index(&self, index: I) -> &Self::Output
         {
                 &self.0.0[index.into()]
@@ -29,6 +31,7 @@ impl<const N: usize, T, I> ops::IndexMut<I> for EnumMap<N, T, I>
 where
         I: Into<usize>,
 {
+        #[inline]
         fn index_mut(&mut self, index: I) -> &mut Self::Output
         {
                 &mut self.0.0[index.into()]

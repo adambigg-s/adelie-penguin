@@ -82,8 +82,10 @@ mod tests
         {
                 MvCache::generate();
                 Zobrist::generate();
+
                 let mut pos = Position::start_pos();
                 let control = pos;
+
                 for _ in 0 .. 100
                 {
                         let mvs = pos.mvs();
@@ -97,8 +99,32 @@ mod tests
                                 .ok_or_else(|| anyhow::anyhow!("No moves avaliable"))?;
                         pos.make_mv(mv);
                 }
+
                 assert2::assert!(pos.board != control.board);
                 assert2::assert!(pos.scratch_hash() == pos.hash);
+
+                Ok(())
+        }
+
+        #[test]
+        fn hash_is_path_independent() -> anyhow::Result<()>
+        {
+                MvCache::generate();
+                Zobrist::generate();
+
+                let mut a = Position::start_pos();
+                let mut b = Position::start_pos();
+
+                a.make_mv(Mv::infer_kind(&a, "a2a3")?);
+                a.make_mv(Mv::infer_kind(&a, "h7h5")?);
+                a.make_mv(Mv::infer_kind(&a, "b1c3")?);
+
+                b.make_mv(Mv::infer_kind(&a, "b1c3")?);
+                b.make_mv(Mv::infer_kind(&a, "h7h5")?);
+                b.make_mv(Mv::infer_kind(&a, "a2a3")?);
+
+                assert2::assert!(a.hash == b.hash);
+
                 Ok(())
         }
 }

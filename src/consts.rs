@@ -27,6 +27,6 @@ pub const BPKBYTE: u64 = 1 << 10;
 pub const BPMBYTE: u64 = 1 << 20;
 pub const BPGBYTE: u64 = 1 << 30;
 
-pub const TTABLE_SIZE: u64 = 8 * BPMBYTE;
+pub const TTABLE_SIZE: u64 = 32 * BPMBYTE;
 
 pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

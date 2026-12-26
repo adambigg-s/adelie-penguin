@@ -6,7 +6,7 @@ use crate::chess::*;
 use crate::hash::*;
 use crate::moves::*;
 use crate::search::*;
-use crate::ttable::TTable;
+use crate::ttable::*;
 use crate::*;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -105,9 +105,10 @@ impl Engine
         pub fn time_control(&mut self, time_ms: u64, inc_ms: Option<u64>)
         {
                 let inc = inc_ms.unwrap_or_default();
-                let max_time = (time_ms as f64 / 20.0 + inc as f64 / 2.0) / 1000.0;
-                let max_time_us = max_time * MICROPSEC as f64;
+                let max_time = time_ms as f64 / 20.0 + inc as f64 / 2.0;
 
-                self.options.max_time = self.options.max_time.min(max_time_us as u64);
+                let max_time_us = (max_time / MILLIPSEC as f64 * MICROPSEC as f64) as u64;
+
+                self.options.max_time = self.options.max_time.min(max_time_us);
         }
 }

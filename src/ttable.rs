@@ -24,8 +24,9 @@ pub enum Cutoff
 pub struct Entry
 {
         pub hash: u64,
-        pub eval: i32,
+        pub score: i32,
         pub depth: u32,
+        pub nodes: u32,
         pub best: Option<Mv>,
         pub cutoff: Cutoff,
         pub tc: u8,
@@ -42,7 +43,9 @@ impl TTable
 {
         const TABLE_ENTRIES: usize = (TTABLE_SIZE as usize / size_of::<Entry>()).next_power_of_two();
         const HASH_MASK: usize = Self::TABLE_ENTRIES - 1;
+        const HASHFULL_SAMPLES: usize = if Self::TABLE_ENTRIES > 1000 { 1000 } else { Self::TABLE_ENTRIES };
 
+        #[inline]
         pub fn get(&mut self, hash: u64) -> Option<Entry>
         {
                 let canddiate = self.inner[self.index(hash)];
@@ -53,27 +56,49 @@ impl TTable
                 None
         }
 
+        #[inline]
         pub fn set(&mut self, hash: u64, entry: Entry)
         {
-                self.inner[self.index(hash)] = entry;
+                let replace = self.inner[self.index(hash)];
+                if replace.tc != entry.tc
+                {
+                        self.inner[self.index(hash)] = entry;
+                        return;
+                }
+                if replace.depth <= entry.depth
+                {
+                        self.inner[self.index(hash)] = entry;
+                }
         }
 
-        pub fn utilization(&self, tc: u8) -> f64
+        #[inline]
+        pub fn hashfull(&self, tc: u8) -> f32
         {
-                self.inner.iter().take(1000).filter(|en| en.tc == tc).count() as f64 / 1000.0
+                self.inner.iter().take(Self::HASHFULL_SAMPLES).filter(|en| en.tc == tc).count() as f32
+                        / Self::HASHFULL_SAMPLES as f32
         }
 
+        #[inline]
+        pub fn hashfull_any(&self) -> f32
+        {
+                self.inner.iter().take(Self::HASHFULL_SAMPLES).filter(|en| en.hash != 0).count() as f32
+                        / Self::HASHFULL_SAMPLES as f32
+        }
+
+        #[inline]
         pub fn tc(&self) -> u8
         {
                 self.tc
         }
 
+        #[inline]
         pub fn inc_tc(&mut self) -> u8
         {
                 self.tc = self.tc.wrapping_add(1);
                 self.tc
         }
 
+        #[inline(always)]
         fn index(&self, hash: u64) -> usize
         {
                 hash as usize & Self::HASH_MASK

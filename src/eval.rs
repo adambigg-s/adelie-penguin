@@ -1,6 +1,39 @@
+use std::mem;
+
 use crate::chess::*;
+use crate::consts::*;
+use crate::enummap::*;
 use crate::moves::*;
 use crate::types::*;
+
+static mut PTTABLE: mem::MaybeUninit<PTTable> = mem::MaybeUninit::zeroed();
+
+pub fn stm_pttable() -> &'static PTTable
+{
+        unsafe { PTTABLE.assume_init_mut() }
+}
+
+// https://chessprogramming.org/PeSTO's_Evaluation_Function
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PTTable
+{
+        start: EnumMap<UNIQUE_CLASSES, [i32; 64], Class>,
+        end: EnumMap<UNIQUE_CLASSES, [i32; 64], Class>,
+}
+
+impl PTTable
+{
+        pub fn generate() {}
+}
+
+impl Default for &'static PTTable
+{
+        fn default() -> Self
+        {
+                PTTable::generate();
+                stm_pttable()
+        }
+}
 
 #[derive(Debug)]
 pub struct Eval<'r>

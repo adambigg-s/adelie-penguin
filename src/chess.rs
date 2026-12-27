@@ -168,10 +168,11 @@ impl Position
                 }
         }
 
-        pub fn in_check(&self) -> bool {
+        pub fn in_check(&self) -> bool
+        {
                 let mvgen = self.mvgen();
                 mvgen.in_check(self.side)
-       }
+        }
 
         #[inline]
         fn quiet_mv(&mut self, mv: Mv)
@@ -272,8 +273,8 @@ impl Position
 
                 self.hash ^= stm_zobrist().pieces[!self.side][king.class][mv.from.as_offset()];
                 self.hash ^= stm_zobrist().pieces[!self.side][king.class][mv.to.as_offset()];
-                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][mv.from.as_offset()];
-                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][mv.to.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][rook_from.as_offset()];
+                self.hash ^= stm_zobrist().pieces[!self.side][rook.class][rook_to.as_offset()];
         }
 
         #[inline]
@@ -565,6 +566,16 @@ mod tests
                 };
                 chess.make_mv(mv);
                 chess.un_mv(mv);
+                assert2::assert!(chess == control);
+        }
+
+        #[test]
+        fn update_side_hash()
+        {
+                let mut chess = Position::start_pos();
+                let control = chess;
+                chess.update_side();
+                chess.update_side();
                 assert2::assert!(chess == control);
         }
 }

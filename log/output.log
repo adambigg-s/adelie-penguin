@@ -1,0 +1,22 @@
+18:13:28.407-05:00 - [WARN] chessbot::uci - + ================ +
+18:13:28.408-05:00 - [WARN] chessbot::uci -       UCI LOOP      
+18:13:28.408-05:00 - [WARN] chessbot::uci - + ================ +
+18:13:28.409-05:00 - [DEBUG] chessbot::moves - MvCache::gen took 483 us
+18:13:28.409-05:00 - [DEBUG] chessbot::hash - Zobrist::gen took 2 us
+18:13:28.430-05:00 - [DEBUG] chessbot::ttable - TTable::gen took 20813 us
+18:13:37.500-05:00 - [INFO] chessbot::uci - UCI RECV: go - ["depth", "5"]
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Search to 1 depth w/ 40 nodes after 0 ms
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Seach used 0 tt_nodes
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Search to 2 depth w/ 198 nodes after 0 ms
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Seach used 0 tt_nodes
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Search to 3 depth w/ 1230 nodes after 0 ms
+18:13:37.501-05:00 - [DEBUG] chessbot::search - Seach used 2534 tt_nodes
+18:13:37.504-05:00 - [DEBUG] chessbot::search - Search to 4 depth w/ 6751 nodes after 3 ms
+18:13:37.504-05:00 - [DEBUG] chessbot::search - Seach used 157451 tt_nodes
+18:13:37.876-05:00 - [DEBUG] chessbot::search - Search to 5 depth w/ 1065680 nodes after 375 ms
+18:13:37.876-05:00 - [DEBUG] chessbot::search - Seach used 2187569377 tt_nodes
+18:13:37.877-05:00 - [DEBUG] chessbot::search - Hash table util after search: 5% Total: 5% TC: 1 TICK: 1
+18:13:37.877-05:00 - [INFO] chessbot::uci - UCI SEND: bestmove b1c3
+18:13:37.877-05:00 - [DEBUG] chessbot::uci - Searched 1065680 nodes in 375 ms
+18:13:40.317-05:00 - [INFO] chessbot::uci - UCI RECV: q - []
+18:13:40.317-05:00 - [INFO] chessbot::uci - UCI SEND: Quit

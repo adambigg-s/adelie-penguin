@@ -7,7 +7,6 @@
 #![allow(static_mut_refs)]
 
 pub mod board;
-pub mod moves_precomp;
 pub mod chess;
 pub mod chess_impl;
 pub mod consts;
@@ -18,6 +17,7 @@ pub mod fen;
 pub mod hash;
 pub mod moves;
 pub mod moves_impl;
+pub mod moves_precomp;
 pub mod perft;
 pub mod ringbuf;
 pub mod search;
@@ -51,6 +51,8 @@ pub struct Args
         pub uci_delay: u64,
         #[arg(long, default_value_t = 10)]
         pub log_len: u64,
+        #[arg(long, short, default_value_t = true)]
+        pub tt: bool,
 }
 
 fn main() -> anyhow::Result<()>
@@ -70,6 +72,8 @@ fn main() -> anyhow::Result<()>
                 | _ =>
                 {}
         }
+
+        // dbg!(stm_ttable());
 
         Ok(())
 }

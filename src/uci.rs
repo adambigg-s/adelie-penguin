@@ -161,6 +161,7 @@ where
                         {
                                 if len < 4
                                 {
+                                        println!("Options: {:?}", chess.options);
                                         break;
                                 }
                                 if toks[1] != "name"
@@ -189,6 +190,10 @@ where
                                         | "uci_delay" =>
                                         {
                                                 chess.options.uci_delay = val.parse()?;
+                                        }
+                                        | "tt" =>
+                                        {
+                                                chess.options.tt = val.parse()?;
                                         }
                                         | _ =>
                                         {
@@ -248,6 +253,7 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: time,
                                                                         min_time: chess.options.min_time,
+                                                                        tt: chess.options.tt,
                                                                         ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),
@@ -268,6 +274,7 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: u64::MAX,
                                                                         min_time: chess.options.min_time,
+                                                                        tt: chess.options.tt,
                                                                         ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),
@@ -287,6 +294,7 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: u64::MAX,
                                                                         min_time: chess.options.min_time,
+                                                                        tt: chess.options.tt,
                                                                         ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),

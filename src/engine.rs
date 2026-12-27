@@ -3,6 +3,7 @@ use std::sync::atomic;
 use std::sync::mpsc;
 
 use crate::chess::*;
+use crate::eval::*;
 use crate::hash::*;
 use crate::moves::*;
 use crate::search::*;
@@ -40,6 +41,7 @@ pub struct Engine
         pub __precomp: &'static MvCache,
         pub __zobrist: &'static Zobrist,
         pub __ttable: &'static TTable,
+        pub __pttable: &'static PTTable,
 }
 
 impl Engine

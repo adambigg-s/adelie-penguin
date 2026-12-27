@@ -1,3 +1,5 @@
+#![allow(clippy::identity_op)]
+
 pub const BOARD_RANK: usize = 8;
 pub const BOARD_FILE: usize = 8;
 pub const BOARD_SIZE: usize = 64;

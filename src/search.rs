@@ -7,6 +7,7 @@ use crate::chess::*;
 use crate::consts::*;
 use crate::engine::*;
 use crate::eval::*;
+use crate::fen::FenSerializable;
 use crate::moves::*;
 use crate::ttable::*;
 
@@ -36,6 +37,7 @@ pub enum SearchFlags
 pub struct Telem
 {
         pub nodes: u32,
+        pub tt_nodes: u32,
         pub depth: u32,
         pub start: Option<time::Instant>,
         pub stop: Option<time::Instant>,
@@ -49,6 +51,7 @@ pub struct Params
         pub max_time: u64,
         pub min_time: u64,
         pub tick: u8,
+        pub tt: bool,
 }
 
 #[derive(Debug, Default, Clone)]
@@ -88,6 +91,7 @@ impl Search
 
                                 if self.stopped
                                 {
+                                        log::debug!("Stop requested: {} curr best", score);
                                         break 'outer;
                                 }
 
@@ -111,12 +115,21 @@ impl Search
                                 self.telem.nodes,
                                 start.elapsed().as_millis()
                         );
+                        log::debug!("Seach used {} tt_nodes", self.telem.tt_nodes);
+
+                        debug_assert!(alpha != i32::MAX);
                 }
 
-                log::debug!(
-                        "Hash table util after search: {:.2}%",
-                        stm_ttable().utilization(self.params.tick) * 100.0
-                );
+                if self.params.tt
+                {
+                        log::debug!(
+                                "Hash table util after search: {}% Total: {}% TC: {} TICK: {}",
+                                (stm_ttable().hashfull(self.params.tick) * 100.0) as u32,
+                                (stm_ttable().hashfull_any() * 100.0) as u32,
+                                stm_ttable().tc(),
+                                self.params.tick
+                        );
+                }
 
                 self.telem.stop = Some(time::Instant::now());
 
@@ -140,22 +153,31 @@ impl Search
 
                 if self.stopped
                 {
-                        return 0;
+                        return i32::MAX;
                 }
 
-                let moves = self.ordered_moves(None);
-
-                if moves.is_empty()
+                let alpha_base = alpha;
+                let mut tt_move = None;
+                if let Some(tte) = stm_ttable().get(self.pos.hash)
+                        && self.params.tt
                 {
-                        if self.pos.in_check()
+                        tt_move = tte.best;
+                        self.telem.tt_nodes += tte.nodes;
+                        if tte.depth >= depth && ply > 0
                         {
-                                return CM + ply;
-                        }
-                        else
-                        {
-                                return 0;
+                                let score = tte.score;
+                                match tte.cutoff
+                                {
+                                        | Cutoff::Exact => return score,
+                                        | Cutoff::Lower if score >= beta => return score,
+                                        | Cutoff::Upper if score <= alpha => return score,
+                                        | _ =>
+                                        {}
+                                }
                         }
                 }
+
+                let moves = self.ordered_moves(tt_move);
 
                 if depth == 0
                 {
@@ -163,6 +185,7 @@ impl Search
                 }
 
                 let mut best = -INF;
+                let mut best_move = None;
 
                 for &mv in &moves
                 {
@@ -173,6 +196,7 @@ impl Search
                         if score > best
                         {
                                 best = score;
+                                best_move = Some(mv);
                                 if score > alpha
                                 {
                                         alpha = score;
@@ -180,125 +204,63 @@ impl Search
                         }
                         if score >= beta
                         {
-                                return score;
+                                break;
                         }
+                }
+
+                if moves.is_empty()
+                {
+                        log::debug!("Move list is empty: {:?}", self.telem);
+                        log::debug!("{}", self.pos);
+                        log::debug!(
+                                "{}",
+                                self.pos.to_fen().unwrap_or("Couldn't convert pos to fen".to_string())
+                        );
+                        if self.pos.in_check()
+                        {
+                                return CM + ply;
+                        }
+                        else
+                        {
+                                return 0;
+                        }
+                }
+
+                let cutoff = if best <= alpha_base
+                {
+                        Cutoff::Upper
+                }
+                else if best >= beta
+                {
+                        Cutoff::Lower
+                }
+                else
+                {
+                        Cutoff::Exact
+                };
+                if !self.stopped && self.params.tt
+                {
+                        stm_ttable().set(
+                                self.pos.hash,
+                                Entry {
+                                        hash: self.pos.hash,
+                                        score: best,
+                                        nodes: self.telem.nodes,
+                                        depth,
+                                        best: best_move,
+                                        cutoff,
+                                        tc: self.params.tick,
+                                },
+                        );
                 }
 
                 best
         }
 
-        // fn minimax(&mut self, depth: u32, ply: i32, mut alpha: i32, mut beta: i32) -> i32
-        // {
-        //         self.telem.nodes += 1;
-        //         let alpha_naught = alpha;
-
-        //         if self.telem.nodes.is_multiple_of(SEARCH_STOP_CHECK)
-        //                 && (self.shared.stop.load(atomic::Ordering::Relaxed)
-        //                         || self.deadline.is_some_and(|deadline| time::Instant::now() > deadline))
-        //         {
-        //                 self.stopped = true;
-        //         }
-
-        //         // let mut tt_move = None;
-        //         // if let Some(entry) = stm_ttable().get(self.pos.hash)
-        //         // {
-        //         //         if entry.depth >= depth
-        //         //         {
-        //         //                 match entry.cutoff
-        //         //                 {
-        //         //                         | Cutoff::Exact =>
-        //         //                         {
-        //         //                                 if entry.depth >= depth
-        //         //                                 {
-        //         //                                         return entry.eval;
-        //         //                                 }
-        //         //                         }
-        //         //                         | Cutoff::Lower => alpha = alpha.max(entry.eval),
-        //         //                         | Cutoff::Upper => beta = beta.min(entry.eval),
-        //         //                 }
-        //         //         }
-
-        //         //         if alpha >= beta
-        //         //         {
-        //         //                 return entry.eval;
-        //         //         }
-        //         //         tt_move = entry.best;
-        //         // }
-
-        //         if self.stopped
-        //         {
-        //                 return 0;
-        //         }
-
-        //         if depth == 0
-        //         {
-        //                 return self.quiescence_go(depth, ply + 1, alpha, beta);
-        //         }
-
-        //         let mut moves = self.pos.mvs();
-
-        //         if moves.is_empty()
-        //         {
-        //                 return CM + ply;
-        //         }
-
-        //         // let tt_move = if entry.key == self.pos.hash { entry.best } else { None };
-        //         // self.order_moves(&mut moves, tt_move);
-
-        //         self.order_moves(&mut moves, None);
-
-        //         let mut best_score = -INF;
-        //         let mut best_move = None;
-
-        //         for &mv in &moves
-        //         {
-        //                 self.pos.make_mv(mv);
-        //                 let score = -self.minimax(depth - 1, ply + 1, -beta, -alpha);
-        //                 self.pos.un_mv(mv);
-
-        //                 if score > best_score
-        //                 {
-        //                         best_score = score;
-        //                         best_move = Some(mv);
-        //                 }
-        //                 alpha = alpha.max(score);
-
-        //                 if alpha >= beta
-        //                 {
-        //                         break;
-        //                 }
-        //         }
-
-        //         // let cutoff = if best_score <= alpha_naught
-        //         // {
-        //         //         Cutoff::Upper
-        //         // }
-        //         // else if best_score >= beta
-        //         // {
-        //         //         Cutoff::Lower
-        //         // }
-        //         // else
-        //         // {
-        //         //         Cutoff::Exact
-        //         // };
-
-        //         // stm_ttable().set(
-        //         //         self.pos.hash,
-        //         //         Entry {
-        //         //                 hash: self.pos.hash,
-        //         //                 eval: best_score,
-        //         //                 depth,
-        //         //                 best: best_move,
-        //         //                 cutoff,
-        //         //                 tc: self.params.tick,
-        //         //         },
-        //         // );
-
-        //         best_score
-        // }
-
         fn quiescence_go(&mut self, _depth: u32, _ply: i32, mut alpha: i32, beta: i32) -> i32
         {
+                self.telem.nodes += 1;
+
                 let mut best = Eval {
                         pos: &self.pos,
                         side: self.pos.side,

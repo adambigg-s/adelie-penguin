@@ -141,7 +141,7 @@ pub struct MvGen<'r>
 
 impl<'r> MvGen<'r>
 {
-        pub fn generate<const Q: bool>(&mut self, mvset: &mut MvSet)
+        pub fn generate<const Q: bool>(&mut self, mvset: &mut MvSet) -> Bitboard
         {
                 let s = self.side;
                 self.fill_masks();
@@ -149,7 +149,7 @@ impl<'r> MvGen<'r>
                 if self.masks[Check].count_ones() > 1
                 {
                         self.king_moves::<Q>(mvset, self.board.bb(s, King), Piece::new(s, King));
-                        return;
+                        return self.masks[Danger];
                 }
 
                 for c in CLASSES
@@ -165,6 +165,14 @@ impl<'r> MvGen<'r>
                                 | Bishop | Rook | Queen => self.slide_moves::<Q>(mvset, ps, p),
                         }
                 }
+
+                self.masks[Danger]
+        }
+
+        pub fn in_check(&self, s: Side) -> bool
+        {
+                let mask = self.attacked_mask();
+                mask & self.board.king_sq(s) > 0
         }
 
         pub fn pawn_moves<const Q: bool>(&self, mvset: &mut MvSet, ps: Bitboard, p: Piece)

@@ -209,6 +209,7 @@ where
                         {
                                 if len < 2
                                 {
+                                        handle_uci_cmd("go default".split_whitespace().collect(), chess, w)?;
                                         break;
                                 }
                                 match toks[1]
@@ -242,7 +243,7 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: SearchParams {
+                                                                params: Params {
                                                                         max_depth: chess.options.max_depth,
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: time,
@@ -262,7 +263,7 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: SearchParams {
+                                                                params: Params {
                                                                         max_depth: depth,
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: u64::MAX,
@@ -281,7 +282,7 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: SearchParams {
+                                                                params: Params {
                                                                         max_depth: u32::MAX,
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: u64::MAX,
@@ -326,7 +327,7 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: SearchParams {
+                                                                params: Params {
                                                                         max_depth: chess.options.max_depth,
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: chess.options.max_time,
@@ -352,7 +353,7 @@ where
                         {
                                 let path = "./saves/game.fen";
                                 fs::write(path, chess.pos.to_fen()?)?;
-                                write(w, &format!("Game saved to {}", path))?;
+                                write(w, &format!("Game saved to {}\nFEN: {}", path, chess.pos.to_fen()?))?;
                         }
                         | "move" | "mv" =>
                         {
@@ -387,6 +388,12 @@ where
                                 write(w, env!("CARGO_PKG_RUST_VERSION"))?;
                                 write(w, env::consts::ARCH)?;
                                 write(w, env::consts::FAMILY)?;
+                        }
+                        | "debug" =>
+                        {
+                                let path = "./saves/game.fen";
+                                chess.pos = Position::from_fen(&fs::read_to_string(path)?)?;
+                                println!("{}", chess.pos);
                         }
                         | _ =>
                         {

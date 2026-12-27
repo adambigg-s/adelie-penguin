@@ -24,6 +24,7 @@ impl Default for Board
 
 impl Board
 {
+        #[inline]
         pub fn toggle(&mut self, piece: Piece, tile: Tile)
         {
                 self.class[piece.class] ^= tile;
@@ -35,6 +36,7 @@ impl Board
                 }
         }
 
+        #[inline]
         pub fn put(&mut self, piece: Piece, tile: Tile)
         {
                 self.class[piece.class] |= tile;
@@ -42,6 +44,7 @@ impl Board
                 self.pieces[tile.as_offset()] = Some(piece);
         }
 
+        #[inline]
         pub fn remove(&mut self, piece: Piece, tile: Tile)
         {
                 self.class[piece.class] &= !tile;
@@ -49,11 +52,13 @@ impl Board
                 self.pieces[tile.as_offset()] = None;
         }
 
+        #[inline]
         pub fn get(&self, tile: Tile) -> Option<Piece>
         {
                 self.pieces[tile.as_offset()]
         }
 
+        #[inline]
         pub fn reconstruct(&self, tile: Tile) -> Option<Piece>
         {
                 if self.occupancy() & tile == 0
@@ -80,16 +85,19 @@ impl Board
                 Some(piece)
         }
 
+        #[inline]
         pub fn occupancy(&self) -> Bitboard
         {
                 self.side[Black] | self.side[White]
         }
 
+        #[inline]
         pub fn bb(&self, side: Side, class: Class) -> Bitboard
         {
                 self.side[side] & self.class[class]
         }
 
+        #[inline]
         pub fn king_sq(&self, side: Side) -> Tile
         {
                 debug_assert!(self.class[King] & self.side[side] > 0);

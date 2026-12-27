@@ -46,9 +46,7 @@ impl Position
 
         pub fn start_pos() -> Self
         {
-                let mut out = Self::from_fen(DEFAULT_FEN).unwrap();
-                out.hash = out.scratch_hash();
-                out
+                Self::from_fen(DEFAULT_FEN).unwrap()
         }
 
         pub fn scratch_hash(&self) -> u64
@@ -101,7 +99,6 @@ impl Position
                 mvs
         }
 
-        #[inline]
         pub fn mvs_at(&mut self, tile: Tile) -> MvSet
         {
                 let mvs = self.mvs();
@@ -170,6 +167,11 @@ impl Position
                         | CapturePromotion(class) => self.undo_capture_promo(mv, class),
                 }
         }
+
+        pub fn in_check(&self) -> bool {
+                let mvgen = self.mvgen();
+                mvgen.in_check(self.side)
+       }
 
         #[inline]
         fn quiet_mv(&mut self, mv: Mv)

@@ -86,7 +86,7 @@ impl TTable
         {
                 let start = time::Instant::now();
                 stm_ttable().inner.iter_mut().for_each(|ele| *ele = Entry::default());
-                log::debug!("TTable::init took {} us", start.elapsed().as_micros());
+                log::debug!("TTable::gen took {} us", start.elapsed().as_micros());
         }
 }
 

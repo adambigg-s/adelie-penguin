@@ -424,6 +424,8 @@ impl Position
         #[inline]
         fn update_side(&mut self)
         {
+                self.hash ^= stm_zobrist().side[self.side];
+
                 self.side = !self.side;
 
                 self.hash ^= stm_zobrist().side[self.side];
@@ -572,6 +574,7 @@ mod tests
         #[test]
         fn update_side_hash()
         {
+                Zobrist::generate();
                 let mut chess = Position::start_pos();
                 let control = chess;
                 chess.update_side();

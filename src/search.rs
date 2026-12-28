@@ -7,7 +7,7 @@ use crate::chess::*;
 use crate::consts::*;
 use crate::engine::*;
 use crate::eval::*;
-use crate::fen::FenSerializable;
+use crate::fen::*;
 use crate::moves::*;
 use crate::ttable::*;
 
@@ -36,9 +36,13 @@ pub enum SearchFlags
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Telem
 {
-        pub nodes: u32,
-        pub tt_nodes: u32,
         pub depth: u32,
+        pub sdepth: u32,
+        pub nodes: u32,
+        pub qnodes: u32,
+        pub tt_smps: u32,
+        pub tt_hits: u32,
+        pub hashfull: u32,
         pub start: Option<time::Instant>,
         pub stop: Option<time::Instant>,
 }
@@ -108,14 +112,15 @@ impl Search
                         }
 
                         self.telem.depth = depth;
+                        self.telem.stop = Some(time::Instant::now());
 
                         log::debug!(
-                                "Search to {} depth w/ {} nodes after {} ms",
+                                "Search to {} depth w/ {} nodes and {} qnodes after {} ms",
                                 self.telem.depth,
                                 self.telem.nodes,
+                                self.telem.qnodes,
                                 start.elapsed().as_millis()
                         );
-                        log::debug!("Seach used {} tt_nodes", self.telem.tt_nodes);
 
                         debug_assert!(alpha != i32::MAX);
                 }
@@ -129,9 +134,13 @@ impl Search
                                 stm_ttable().tc(),
                                 self.params.tick
                         );
+                        log::debug!(
+                                "Search concluded with {} seldepth w/ {} probes & {} hits",
+                                self.telem.sdepth,
+                                self.telem.tt_smps,
+                                self.telem.tt_hits
+                        );
                 }
-
-                self.telem.stop = Some(time::Instant::now());
 
                 Response {
                         bestmove: best_move,
@@ -140,13 +149,12 @@ impl Search
                 }
         }
 
-        fn minimax(&mut self, depth: u32, ply: i32, mut alpha: i32, beta: i32) -> i32
+        fn minimax(&mut self, depth: u32, ply: u32, mut alpha: i32, beta: i32) -> i32
         {
                 self.telem.nodes += 1;
+                self.telem.sdepth = self.telem.sdepth.max(ply);
 
-                if self.telem.nodes.is_multiple_of(SEARCH_STOP_CHECK)
-                        && (self.shared.stop.load(atomic::Ordering::Relaxed)
-                                || self.deadline.is_some_and(|dl| time::Instant::now() > dl))
+                if self.should_stop()
                 {
                         self.stopped = true;
                 }
@@ -161,18 +169,21 @@ impl Search
                 if let Some(tte) = stm_ttable().get(self.pos.hash)
                         && self.params.tt
                 {
+                        self.telem.tt_smps += 1;
+
                         tt_move = tte.best;
-                        self.telem.tt_nodes += tte.nodes;
                         if tte.depth >= depth && ply > 0
                         {
                                 let score = tte.score;
-                                match tte.cutoff
+                                if match tte.cutoff
                                 {
-                                        | Cutoff::Exact => return score,
-                                        | Cutoff::Lower if score >= beta => return score,
-                                        | Cutoff::Upper if score <= alpha => return score,
-                                        | _ =>
-                                        {}
+                                        | Cutoff::Exact => true,
+                                        | Cutoff::Lower => score >= beta,
+                                        | Cutoff::Upper => score <= alpha,
+                                }
+                                {
+                                        self.telem.tt_hits += 1;
+                                        return score;
                                 }
                         }
                 }
@@ -211,14 +222,14 @@ impl Search
                 if moves.is_empty()
                 {
                         log::debug!("Move list is empty: {:?}", self.telem);
-                        log::debug!("{}", self.pos);
+                        log::debug!("\n{}", self.pos);
                         log::debug!(
                                 "{}",
                                 self.pos.to_fen().unwrap_or("Couldn't convert pos to fen".to_string())
                         );
                         if self.pos.in_check()
                         {
-                                return CM + ply;
+                                return CM + ply as i32;
                         }
                         else
                         {
@@ -257,15 +268,28 @@ impl Search
                 best
         }
 
-        fn quiescence_go(&mut self, _depth: u32, _ply: i32, mut alpha: i32, beta: i32) -> i32
+        fn quiescence_go(&mut self, _depth: u32, _ply: u32, mut alpha: i32, beta: i32) -> i32
         {
                 self.telem.nodes += 1;
+                self.telem.qnodes += 1;
+                self.telem.sdepth = self.telem.sdepth.max(_ply);
 
                 let mut best = Eval {
                         pos: &self.pos,
                         side: self.pos.side,
                 }
                 .eval();
+
+                if self.should_stop()
+                {
+                        self.stopped = true;
+                }
+
+                if self.stopped
+                {
+                        return i32::MAX;
+                }
+
                 if best >= beta
                 {
                         return best;
@@ -315,6 +339,13 @@ impl Search
                 start
         }
 
+        fn should_stop(&self) -> bool
+        {
+                self.telem.nodes.is_multiple_of(SEARCH_STOP_CHECK)
+                        && (self.shared.stop.load(atomic::Ordering::Relaxed)
+                                || self.deadline.is_some_and(|dl| time::Instant::now() > dl))
+        }
+
         fn ordered_moves(&mut self, always_first: Option<Mv>) -> MvSet
         {
                 let mut mvs = self.pos.mvs();
@@ -350,7 +381,6 @@ impl Search
 mod tests
 {
         use super::*;
-        use crate::fen::*;
         use crate::types::*;
 
         #[test]

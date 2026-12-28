@@ -28,7 +28,7 @@ pub struct Zobrist
 
 impl Zobrist
 {
-        fn generate()
+        pub fn generate()
         {
                 let start = time::Instant::now();
                 let mut rng = rngs::SmallRng::seed_from_u64(ZOBRIST_SEED);

@@ -317,6 +317,18 @@ impl Tile
         }
 
         #[inline]
+        pub const fn row_bits(self) -> u8
+        {
+                self.0 & 0b111 << 3
+        }
+
+        #[inline]
+        pub const fn col_bits(self) -> u8
+        {
+                self.0 & 0b111
+        }
+
+        #[inline]
         pub const fn dir(self, other: Self) -> Option<Dir>
         {
                 let dx = other.col() as i8 - self.col() as i8;
@@ -360,6 +372,9 @@ impl Tile
 #[rustfmt::skip]
 impl Tile
 {
+        pub const COL_BITS: u8 = 0b111;
+        pub const ROW_BITS: u8 = 0b111 << 3;
+
         pub const A1: Tile = rf('a', 1); pub const A2: Tile = rf('a', 2);
         pub const A3: Tile = rf('a', 3); pub const A4: Tile = rf('a', 4);
         pub const A5: Tile = rf('a', 5); pub const A6: Tile = rf('a', 6);
@@ -408,6 +423,36 @@ impl ops::Not for Tile
         fn not(self) -> Self::Output
         {
                 !Bitboard::from_tile(self)
+        }
+}
+
+impl ops::BitAnd<u8> for Tile
+{
+        type Output = Self;
+
+        fn bitand(self, rhs: u8) -> Self::Output
+        {
+                Self(self.0 & rhs)
+        }
+}
+
+impl ops::BitOr<u8> for Tile
+{
+        type Output = Self;
+
+        fn bitor(self, rhs: u8) -> Self::Output
+        {
+                Self(self.0 | rhs)
+        }
+}
+
+impl ops::BitXor<u8> for Tile
+{
+        type Output = Self;
+
+        fn bitxor(self, rhs: u8) -> Self::Output
+        {
+                Self(self.0 ^ rhs)
         }
 }
 
@@ -955,6 +1000,7 @@ impl Iterator for Bitboard
 {
         type Item = Tile;
 
+        #[inline(always)]
         fn next(&mut self) -> Option<Self::Item>
         {
                 if self == &0
@@ -979,6 +1025,15 @@ mod tests
                 assert2::assert!(rf('a', 8) == rc(0, 0));
                 assert2::assert!(rf('h', 1) == rc(7, 7));
                 assert2::assert!(rf('h', 8) == rc(0, 7));
+        }
+
+        #[test]
+        fn tile_flip()
+        {
+                assert2::assert!(Tile::A1 ^ Tile::ROW_BITS == Tile::A8);
+                assert2::assert!(Tile::D3 ^ Tile::ROW_BITS == Tile::D6);
+                assert2::assert!(Tile::A1 ^ Tile::COL_BITS == Tile::H1);
+                assert2::assert!(Tile::D3 ^ Tile::COL_BITS == Tile::E3);
         }
 
         #[test]

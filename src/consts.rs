@@ -23,6 +23,8 @@ pub const MILLIPSEC: u64 = 1_000;
 pub const MICROPSEC: u64 = 1_000_000;
 pub const NANOPSEC: u64 = 1_000_000_000;
 
+pub const MOVETIME_BUFFER: u64 = 10;
+
 pub const SEARCH_STOP_CHECK: u32 = 1 << 12;
 
 pub const BPKBYTE: u64 = 1 << 10;

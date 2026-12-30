@@ -15,12 +15,14 @@ pub mod enummap;
 pub mod eval;
 pub mod fen;
 pub mod hash;
+pub mod move_ordering;
 pub mod moves;
 pub mod moves_impl;
 pub mod moves_precomp;
 pub mod perft;
 pub mod ringbuf;
 pub mod search;
+pub mod search_impl;
 pub mod stack;
 pub mod ttable;
 pub mod types;
@@ -72,8 +74,6 @@ fn main() -> anyhow::Result<()>
                 | _ =>
                 {}
         }
-
-        // dbg!(stm_ttable());
 
         Ok(())
 }

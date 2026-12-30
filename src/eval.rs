@@ -14,7 +14,7 @@ pub fn stm_pttable() -> &'static PTTable
         unsafe { PTTABLE.assume_init_mut() }
 }
 
-// https://chessprogramming.org/PeSTO's_Evaluation_Function
+// https://chessprogramming.org/Piece-Square_Tables
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PTTable
 {
@@ -24,6 +24,7 @@ pub struct PTTable
 
 impl PTTable
 {
+        // https://chessprogramming.org/PeSTO's_Evaluation_Function
         pub fn generate()
         {
                 let start = time::Instant::now();
@@ -139,6 +140,7 @@ impl Default for &'static PTTable
 pub struct Eval<'r>
 {
         pub pos: &'r Position,
+        pub mvgen: &'r MvGen<'r>,
         pub side: Side,
 }
 
@@ -159,9 +161,10 @@ impl<'r> Eval<'r>
                         };
 
                         let wt = self.wt(p);
-                        let pen = self.pen(p) * self.dist(t);
+                        let pen = self.pen(p) * self.dist(t) / 10;
                         let bonus = stm_pttable().get(t, p, gp) * 10;
-                        let total = wt - pen + bonus;
+                        let guard = self.guard(t, p);
+                        let total = wt - pen + bonus + guard;
 
                         match p.side
                         {
@@ -175,6 +178,13 @@ impl<'r> Eval<'r>
                         | Black => -score,
                         | White => score,
                 }
+        }
+
+        fn guard(&self, t: Tile, p: Piece) -> i32
+        {
+                let _ = p;
+                let _ = t;
+                0
         }
 
         fn wt(&self, p: Piece) -> i32

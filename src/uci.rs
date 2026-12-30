@@ -204,7 +204,7 @@ where
                         }
                         | "ucinewgame" =>
                         {
-                                chess.pos = Position::start_pos();
+                                chess.reset();
                         }
                         | "isready" =>
                         {
@@ -215,7 +215,7 @@ where
                                 if len < 2
                                 {
                                         handle_uci_cmd("go default".split_whitespace().collect(), chess, w)?;
-                                        break;
+                                        continue;
                                 }
                                 match toks[1]
                                 {
@@ -226,14 +226,65 @@ where
                                         }
                                         | "bench" =>
                                         {
-                                                let start = time::Instant::now();
-                                                let depth = if len < 3 { 1 } else { toks[2].parse()? };
-                                                let res = perft_divide(chess, depth, Some(w))?;
-                                                let nps = PrettyFloat {
-                                                        inner: res.nodes as f64
-                                                                / start.elapsed().as_secs_f64(),
-                                                };
-                                                println!("NPS: {}", nps);
+                                                if len < 3
+                                                {
+                                                        continue;
+                                                }
+                                                match toks[2]
+                                                {
+                                                        | "perft" =>
+                                                        {
+                                                                let start = time::Instant::now();
+                                                                let depth = if len < 4
+                                                                {
+                                                                        1
+                                                                }
+                                                                else
+                                                                {
+                                                                        toks[3].parse()?
+                                                                };
+                                                                let res =
+                                                                        perft_divide(chess, depth, Some(w))?;
+                                                                let nps = PrettyFloat {
+                                                                        inner: res.nodes as f64
+                                                                                / start.elapsed()
+                                                                                        .as_secs_f64(),
+                                                                };
+                                                                println!("NPS: {}", nps);
+                                                        }
+                                                        | "depth" =>
+                                                        {
+                                                                let start = time::Instant::now();
+                                                                let depth = if len < 4
+                                                                {
+                                                                        1
+                                                                }
+                                                                else
+                                                                {
+                                                                        toks[3].parse()?
+                                                                };
+                                                                let res = Search {
+                                                                        pos: chess.pos,
+                                                                        params: Params {
+                                                                                max_depth: depth,
+                                                                                max_time: u64::MAX,
+                                                                                tt: chess.options.tt,
+                                                                                ..Default::default()
+                                                                        },
+                                                                        shared: chess.shared.clone(),
+                                                                        ..Default::default()
+                                                                }
+                                                                .go();
+                                                                println!("Bench stats: {}", res.telem);
+                                                                println!(
+                                                                        "Dive to depth {} in {:.3} seconds",
+                                                                        depth,
+                                                                        start.elapsed().as_secs_f64()
+                                                                );
+                                                        }
+                                                        | _ =>
+                                                        {}
+                                                }
                                         }
                                         | "movetime" =>
                                         {
@@ -242,7 +293,8 @@ where
                                                         log::error!("Requested 'movetime' without time spec");
                                                         continue;
                                                 }
-                                                let time = toks[2].parse::<u64>()? * (MICROPSEC / MILLIPSEC);
+                                                let time = (toks[2].parse::<u64>()? - MOVETIME_BUFFER)
+                                                        * (MICROPSEC / MILLIPSEC);
                                                 chess.shared.stop.store(false, atomic::Ordering::Relaxed);
                                                 spawn_search(
                                                         chess.get_sender(),
@@ -397,7 +449,7 @@ where
                                 write(w, env::consts::ARCH)?;
                                 write(w, env::consts::FAMILY)?;
                         }
-                        | "debug" =>
+                        | "dev_debug" =>
                         {
                                 let path = "./saves/game.fen";
                                 chess.pos = Position::from_fen(&fs::read_to_string(path)?)?;

@@ -67,6 +67,12 @@ impl Engine
                 }
         }
 
+        pub fn reset(&mut self)
+        {
+                self.pos = Position::start_pos();
+                self.__ttable = Default::default();
+        }
+
         pub fn open_channel(&mut self)
         {
                 let (tx, rx) = mpsc::channel();
@@ -108,7 +114,6 @@ impl Engine
         {
                 let inc = inc_ms.unwrap_or_default();
                 let max_time = time_ms as f64 / 20.0 + inc as f64 / 2.0;
-
                 let max_time_us = (max_time / MILLIPSEC as f64 * MICROPSEC as f64) as u64;
 
                 self.options.max_time = self.options.max_time.min(max_time_us);

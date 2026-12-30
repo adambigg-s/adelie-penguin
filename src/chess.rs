@@ -116,15 +116,7 @@ impl Position
         #[inline]
         pub fn make_mv(&mut self, mv: Mv)
         {
-                self.undo.push(UndoState {
-                        hfmv: self.half_cloc,
-                        flmv: self.full_cloc,
-                        ep: self.ep,
-                        castle: self.castle,
-                        side: self.side,
-                        mv,
-                        hash: self.hash,
-                });
+                self.push_undo(mv);
 
                 self.update_flmv();
                 self.update_side();
@@ -146,16 +138,7 @@ impl Position
         #[inline]
         pub fn un_mv(&mut self, mv: Mv)
         {
-                let us = self.undo.pop();
-                debug_assert!(mv == us.mv);
-
-                self.side = us.side;
-                self.half_cloc = us.hfmv;
-                self.full_cloc = us.flmv;
-                self.half_cloc = us.hfmv;
-                self.ep = us.ep;
-                self.castle = us.castle;
-                self.hash = us.hash;
+                let us = self.pop_undo(mv);
 
                 match us.mv.kind
                 {
@@ -168,6 +151,38 @@ impl Position
                 }
         }
 
+        #[inline]
+        fn push_undo(&mut self, mv: Mv)
+        {
+                self.undo.push(UndoState {
+                        hfmv: self.half_cloc,
+                        flmv: self.full_cloc,
+                        ep: self.ep,
+                        castle: self.castle,
+                        side: self.side,
+                        mv,
+                        hash: self.hash,
+                });
+        }
+
+        #[inline]
+        fn pop_undo(&mut self, mv: Mv) -> UndoState
+        {
+                let us = self.undo.pop();
+                debug_assert!(mv == us.mv);
+
+                self.side = us.side;
+                self.half_cloc = us.hfmv;
+                self.full_cloc = us.flmv;
+                self.half_cloc = us.hfmv;
+                self.ep = us.ep;
+                self.castle = us.castle;
+                self.hash = us.hash;
+
+                us
+        }
+
+        #[inline]
         pub fn in_check(&self) -> bool
         {
                 let mvgen = self.mvgen();
@@ -510,7 +525,7 @@ impl Position
         }
 
         #[inline]
-        fn mvgen<'r>(&'r self) -> MvGen<'r>
+        pub fn mvgen<'r>(&'r self) -> MvGen<'r>
         {
                 MvGen {
                         cache: stm_mvcache(),

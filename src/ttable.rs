@@ -26,7 +26,6 @@ pub struct Entry
         pub hash: u64,
         pub score: i32,
         pub depth: u32,
-        pub nodes: u32,
         pub best: Option<Mv>,
         pub cutoff: Cutoff,
         pub tc: u8,
@@ -63,7 +62,6 @@ impl TTable
                 if replace.tc != entry.tc
                 {
                         self.inner[self.index(hash)] = entry;
-                        return;
                 }
                 if replace.depth <= entry.depth
                 {

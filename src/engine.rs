@@ -110,12 +110,24 @@ impl Engine
                 }
         }
 
-        pub fn time_control(&mut self, time_ms: u64, inc_ms: Option<u64>)
+        pub fn time_control(&mut self, time_ms: u64, inc_ms: Option<u64>) -> u64
         {
                 let inc = inc_ms.unwrap_or_default();
                 let max_time = time_ms as f64 / 20.0 + inc as f64 / 2.0;
-                let max_time_us = (max_time / MILLIPSEC as f64 * MICROPSEC as f64) as u64;
 
-                self.options.max_time = self.options.max_time.min(max_time_us);
+                self.options.max_time = (max_time / MILLIPSEC as f64 * MICROPSEC as f64) as u64;
+                self.options.max_time
+        }
+
+        pub fn search_params(&self) -> Params
+        {
+                Params {
+                        max_depth: self.options.max_depth,
+                        min_depth: self.options.min_depth,
+                        max_time: self.options.max_time,
+                        min_time: self.options.min_time,
+                        tc: stm_ttable().tc(),
+                        tt: self.options.tt,
+                }
         }
 }

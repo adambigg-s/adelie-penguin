@@ -211,7 +211,8 @@ impl<'r> Eval<'r>
                         | Rook => 40,
                         | Queen => 30,
                         | King => -20,
-                }
+                };
+                0
         }
 
         fn dist(&self, t: Tile) -> i32

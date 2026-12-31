@@ -27,6 +27,7 @@ pub struct Mv
         pub kind: MvKind,
 }
 
+#[repr(align(32))]
 #[derive(Default, Clone, Copy)]
 pub struct MvSet
 {

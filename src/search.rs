@@ -10,9 +10,6 @@ use crate::move_ordering::*;
 use crate::moves::*;
 use crate::ttable::*;
 
-pub const INF: i32 = 1e9 as i32;
-pub const CM: i32 = -INF + 1;
-
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Response
 {
@@ -46,7 +43,8 @@ pub struct Telem
         pub stop: Option<time::Instant>,
 }
 
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(derive_setters::Setters, Debug, Default, Clone, Copy, PartialEq, Eq)]
+#[setters(prefix = "with_")]
 pub struct Params
 {
         pub max_depth: u32,
@@ -83,18 +81,13 @@ impl Search
                 {
                         // self.order_moves(&mut moves, best_move);
 
-                        let beta = INF;
-                        let mut alpha = -INF;
+                        let beta = SEARCH_INF;
+                        let mut alpha = -SEARCH_INF;
                         let mut iter_best = None;
 
                         for mv in LazyOrdering::new(&mut mvs, &self.pos, best_move)
                         // for &mv in &moves
                         {
-                                if mv.kind == Quiet && depth == self.params.max_depth
-                                {
-                                        continue;
-                                }
-
                                 self.pos.make_mv(mv);
                                 let score = -self.minimax(depth - 1, 1, -beta, -alpha);
                                 self.pos.un_mv(mv);
@@ -171,6 +164,11 @@ impl Search
                         return i32::MAX;
                 }
 
+                if self.pos.is_draw()
+                {
+                        return 0;
+                }
+
                 let alpha_base = alpha;
                 let mut tt_move = None;
                 if let Some(tte) = stm_ttable().get(self.pos.hash)
@@ -202,7 +200,7 @@ impl Search
                         return self.quiescence_go(depth, ply, alpha, beta);
                 }
 
-                let mut best = -INF;
+                let mut best = -SEARCH_INF;
                 let mut best_move = None;
                 let mut mvs = self.pos.mvs();
 
@@ -238,7 +236,7 @@ impl Search
                         // );
                         if self.pos.in_check()
                         {
-                                return CM + ply as i32;
+                                return SEARCH_CM + ply as i32;
                         }
                         else
                         {

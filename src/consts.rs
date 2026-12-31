@@ -1,5 +1,3 @@
-#![allow(clippy::identity_op)]
-
 pub const BOARD_RANK: usize = 8;
 pub const BOARD_FILE: usize = 8;
 pub const BOARD_SIZE: usize = 64;
@@ -32,5 +30,8 @@ pub const BPMBYTE: u64 = 1 << 20;
 pub const BPGBYTE: u64 = 1 << 30;
 
 pub const TTABLE_SIZE: u64 = 64 * BPMBYTE;
+
+pub const SEARCH_INF: i32 = 1e9 as i32;
+pub const SEARCH_CM: i32 = -SEARCH_INF + 1;
 
 pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

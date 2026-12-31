@@ -265,12 +265,10 @@ where
                                                                 };
                                                                 let res = Search {
                                                                         pos: chess.pos,
-                                                                        params: Params {
-                                                                                max_depth: depth,
-                                                                                max_time: u64::MAX,
-                                                                                tt: chess.options.tt,
-                                                                                ..Default::default()
-                                                                        },
+                                                                        params: chess
+                                                                                .search_params()
+                                                                                .with_max_depth(depth)
+                                                                                .with_max_time(u64::MAX),
                                                                         shared: chess.shared.clone(),
                                                                         ..Default::default()
                                                                 }
@@ -300,14 +298,9 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: Params {
-                                                                        max_depth: chess.options.max_depth,
-                                                                        min_depth: chess.options.min_depth,
-                                                                        max_time: time,
-                                                                        min_time: chess.options.min_time,
-                                                                        tt: chess.options.tt,
-                                                                        ..Default::default()
-                                                                },
+                                                                params: chess
+                                                                        .search_params()
+                                                                        .with_max_time(time),
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
                                                         },
@@ -321,14 +314,10 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: Params {
-                                                                        max_depth: depth,
-                                                                        min_depth: chess.options.min_depth,
-                                                                        max_time: u64::MAX,
-                                                                        min_time: chess.options.min_time,
-                                                                        tt: chess.options.tt,
-                                                                        ..Default::default()
-                                                                },
+                                                                params: chess
+                                                                        .search_params()
+                                                                        .with_max_time(u64::MAX)
+                                                                        .with_max_depth(depth),
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
                                                         },
@@ -341,14 +330,10 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: Params {
-                                                                        max_depth: u32::MAX,
-                                                                        min_depth: chess.options.min_depth,
-                                                                        max_time: u64::MAX,
-                                                                        min_time: chess.options.min_time,
-                                                                        tt: chess.options.tt,
-                                                                        ..Default::default()
-                                                                },
+                                                                params: chess
+                                                                        .search_params()
+                                                                        .with_max_time(u64::MAX)
+                                                                        .with_max_depth(u32::MAX),
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
                                                         },
@@ -387,14 +372,7 @@ where
                                                         chess.get_sender(),
                                                         Search {
                                                                 pos: chess.pos,
-                                                                params: Params {
-                                                                        max_depth: chess.options.max_depth,
-                                                                        min_depth: chess.options.min_depth,
-                                                                        max_time: chess.options.max_time,
-                                                                        min_time: chess.options.min_time,
-                                                                        tt: chess.options.tt,
-                                                                        ..Default::default()
-                                                                },
+                                                                params: chess.search_params(),
                                                                 shared: chess.shared.clone(),
                                                                 ..Default::default()
                                                         },

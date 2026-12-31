@@ -102,6 +102,18 @@ impl TTable
         {
                 hash as usize & Self::HASH_MASK
         }
+
+        #[inline(always)]
+        fn score_to_tt(&self, score: i32, ply: u32) -> i32
+        {
+                todo!()
+        }
+
+        #[inline(always)]
+        fn score_from_tt(&self, score: i32, ply: u32) -> i32
+        {
+                todo!()
+        }
 }
 
 impl TTable

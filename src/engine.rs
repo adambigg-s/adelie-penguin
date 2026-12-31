@@ -2,10 +2,10 @@ use std::sync;
 use std::sync::atomic;
 use std::sync::mpsc;
 
+use crate::attacks::*;
 use crate::chess::*;
 use crate::eval::*;
 use crate::hash::*;
-use crate::moves::*;
 use crate::search::*;
 use crate::ttable::*;
 use crate::*;

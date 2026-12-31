@@ -1,3 +1,4 @@
+use crate::attacks::*;
 use crate::board::*;
 use crate::consts::*;
 use crate::enummap::*;
@@ -8,6 +9,7 @@ use crate::ringbuf::*;
 use crate::stack::*;
 use crate::types::*;
 
+#[repr(align(32))]
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct UndoState
 {
@@ -187,6 +189,15 @@ impl Position
         {
                 let mvgen = self.mvgen();
                 mvgen.in_check(self.side)
+        }
+
+        #[inline]
+        pub fn is_draw(&self) -> bool
+        {
+                let on_stall = self.half_cloc >= 100;
+                let on_rep =
+                        self.undo.ring_iter().rev().take(self.half_cloc).any(|pos| pos.hash == self.hash);
+                on_stall || on_rep
         }
 
         #[inline]

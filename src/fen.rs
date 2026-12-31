@@ -72,8 +72,6 @@ impl FenSerializable for Position
                 {
                         | "-" =>
                         {}
-                        | "" =>
-                        {}
                         | en_passant =>
                         {
                                 out.ep = Some(Tile::from_str(en_passant)?);

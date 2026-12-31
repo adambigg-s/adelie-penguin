@@ -105,6 +105,7 @@ impl<'r> Iterator for LazyOrdering<'r>
 mod tests
 {
         use super::*;
+        use crate::attacks::*;
         use crate::fen::*;
         use crate::search::*;
         use crate::types::*;

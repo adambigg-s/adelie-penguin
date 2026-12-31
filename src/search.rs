@@ -6,7 +6,7 @@ use crate::chess::*;
 use crate::consts::*;
 use crate::engine::*;
 use crate::eval::*;
-use crate::move_ordering::LazyOrdering;
+use crate::move_ordering::*;
 use crate::moves::*;
 use crate::ttable::*;
 
@@ -90,6 +90,11 @@ impl Search
                         for mv in LazyOrdering::new(&mut mvs, &self.pos, best_move)
                         // for &mv in &moves
                         {
+                                if mv.kind == Quiet && depth == self.params.max_depth
+                                {
+                                        continue;
+                                }
+
                                 self.pos.make_mv(mv);
                                 let score = -self.minimax(depth - 1, 1, -beta, -alpha);
                                 self.pos.un_mv(mv);
@@ -280,7 +285,7 @@ impl Search
 
                 let mut best = Eval {
                         pos: &self.pos,
-                        mvgen: &self.pos.mvgen(),
+                        mvgen: &mut self.pos.mvgen(),
                         side: self.pos.side,
                 }
                 .eval();

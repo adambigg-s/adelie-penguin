@@ -164,7 +164,7 @@ pub fn castle_mask() -> EnumMap<4, Bitboard, CanCastle>
         out
 }
 
-pub fn bpawn_attack() -> [Bitboard; 64]
+pub fn bpawn_move() -> [Bitboard; 64]
 {
         let mut pawn = [Bitboard::NULL; 64];
         for i in 0 .. 64
@@ -183,7 +183,7 @@ pub fn bpawn_attack() -> [Bitboard; 64]
         pawn
 }
 
-pub fn wpawn_attack() -> [Bitboard; 64]
+pub fn wpawn_move() -> [Bitboard; 64]
 {
         let mut pawn = [Bitboard::NULL; 64];
         for i in 0 .. 64
@@ -196,6 +196,36 @@ pub fn wpawn_attack() -> [Bitboard; 64]
                 {
                         bb |= o.shift(Dir::N).shift(Dir::N);
                 }
+
+                pawn[i as usize] = bb;
+        }
+        pawn
+}
+
+pub fn bpawn_attack() -> [Bitboard; 64]
+{
+        let mut pawn = [Bitboard::NULL; 64];
+        for i in 0 .. 64
+        {
+                let o = Bitboard::idx(i);
+                let mut bb = Bitboard::NULL;
+
+                bb |= o.shift(Dir::SE) | o.shift(Dir::SW);
+
+                pawn[i as usize] = bb;
+        }
+        pawn
+}
+
+pub fn wpawn_attack() -> [Bitboard; 64]
+{
+        let mut pawn = [Bitboard::NULL; 64];
+        for i in 0 .. 64
+        {
+                let o = Bitboard::idx(i);
+                let mut bb = Bitboard::NULL;
+
+                bb |= o.shift(Dir::NE) | o.shift(Dir::NW);
 
                 pawn[i as usize] = bb;
         }

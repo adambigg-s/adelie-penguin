@@ -1,6 +1,7 @@
 use std::mem;
 use std::time;
 
+use crate::attacks::*;
 use crate::chess::*;
 use crate::consts::*;
 use crate::enummap::*;
@@ -140,18 +141,18 @@ impl Default for &'static PTTable
 pub struct Eval<'r>
 {
         pub pos: &'r Position,
-        pub mvgen: &'r MvGen<'r>,
+        pub mvgen: &'r mut MvGen<'r>,
         pub side: Side,
 }
 
 impl<'r> Eval<'r>
 {
-        pub fn eval(&self) -> i32
+        pub fn eval(&mut self) -> i32
         {
                 let mut score = 0;
                 let bb = self.pos.board.occupancy();
-
                 let gp = BOARD_PIECE_COUNT as u32 - bb.count_ones();
+
                 for t in bb
                 {
                         let Some(p) = self.pos.board.pieces[t.as_offset()]
@@ -180,10 +181,10 @@ impl<'r> Eval<'r>
                 }
         }
 
-        fn guard(&self, t: Tile, p: Piece) -> i32
+        fn guard(&mut self, t: Tile, p: Piece) -> i32
         {
-                let _ = p;
-                let _ = t;
+                _ = t;
+                _ = p;
                 0
         }
 

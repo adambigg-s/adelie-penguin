@@ -46,7 +46,7 @@ impl<const N: usize, T> RingBuf<N, T>
         }
 
         #[inline]
-        pub fn ring_iter(&self) -> impl Iterator<Item = &T>
+        pub fn ring_iter(&self) -> impl DoubleEndedIterator<Item = &T>
         {
                 let start = (self.idx + N - self.ucount) % N;
                 (0 .. self.ucount)

@@ -1,14 +1,15 @@
+use std::cell;
 use std::mem;
 use std::time;
 
 use crate::consts::*;
 use crate::moves::*;
 
-static mut TTABLE: mem::MaybeUninit<TTable> = mem::MaybeUninit::zeroed();
+static mut TTABLE: mem::MaybeUninit<cell::UnsafeCell<TTable>> = mem::MaybeUninit::zeroed();
 
 pub fn stm_ttable() -> &'static mut TTable
 {
-        unsafe { TTABLE.assume_init_mut() }
+        unsafe { TTABLE.assume_init_mut().get_mut() }
 }
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

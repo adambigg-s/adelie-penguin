@@ -6,6 +6,7 @@
 #![feature(stmt_expr_attributes)]
 #![allow(static_mut_refs)]
 
+pub mod attacks;
 pub mod board;
 pub mod chess;
 pub mod chess_impl;

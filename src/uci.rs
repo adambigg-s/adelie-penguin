@@ -334,7 +334,7 @@ where
                                                         },
                                                 );
                                         }
-                                        | "inf" =>
+                                        | "infinite" | "inf" =>
                                         {
                                                 chess.shared.stop.store(false, atomic::Ordering::Relaxed);
                                                 spawn_search(
@@ -392,6 +392,7 @@ where
                                                                         min_depth: chess.options.min_depth,
                                                                         max_time: chess.options.max_time,
                                                                         min_time: chess.options.min_time,
+                                                                        tt: chess.options.tt,
                                                                         ..Default::default()
                                                                 },
                                                                 shared: chess.shared.clone(),

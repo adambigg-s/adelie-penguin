@@ -74,6 +74,7 @@ impl Default for &'static Zobrist
 mod tests
 {
         use super::*;
+        use crate::attacks::*;
         use crate::chess::*;
         use crate::moves::*;
 

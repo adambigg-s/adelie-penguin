@@ -29,9 +29,10 @@ pub const BPKBYTE: u64 = 1 << 10;
 pub const BPMBYTE: u64 = 1 << 20;
 pub const BPGBYTE: u64 = 1 << 30;
 
-pub const TTABLE_SIZE: u64 = 64 * BPMBYTE;
+pub const TTABLE_SIZE: u64 = 256 * BPMBYTE;
 
 pub const SEARCH_INF: i32 = 1e9 as i32;
-pub const SEARCH_CM: i32 = -SEARCH_INF + 1;
+pub const SEARCH_CMED: i32 = -SEARCH_INF + 1;
+pub const SEARCH_CMED_BOUND: i32 = SEARCH_CMED + MAX_UNDOS as i32;
 
 pub const DEFAULT_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

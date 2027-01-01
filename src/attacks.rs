@@ -62,7 +62,7 @@ impl MvCache
                         MVCACHE.assume_init_mut().manhat_dist = mnht_dist();
                 }
 
-                log::debug!("MvCache::gen took {} us", start.elapsed().as_micros());
+                log::info!("MvCache::gen took {} us", start.elapsed().as_micros());
         }
 
         #[inline]

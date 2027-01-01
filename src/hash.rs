@@ -57,7 +57,7 @@ impl Zobrist
                         }
                 }
 
-                log::debug!("Zobrist::gen took {} us", start.elapsed().as_micros());
+                log::info!("Zobrist::gen took {} us", start.elapsed().as_micros());
         }
 }
 

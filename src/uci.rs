@@ -80,6 +80,10 @@ fn handle_response(writer: &mut io::BufWriter<io::Stdout>, chess: &mut Engine)
 
                                 write(writer, &format!("bestmove {}", mv))?;
                         }
+                        else if response.flags.contains(SearchFlags::Info)
+                        {
+                                write(writer, &format!("{}", response.telem))?;
+                        }
                         else
                         {
                                 write(writer, "bestmove 0000")?;
@@ -272,7 +276,7 @@ where
                                                                         shared: chess.shared.clone(),
                                                                         ..Default::default()
                                                                 }
-                                                                .go();
+                                                                .go(chess.get_sender());
                                                                 println!("Bench stats: {}", res.telem);
                                                                 println!(
                                                                         "Dive to depth {} in {:.3} seconds",
@@ -447,7 +451,7 @@ fn write<W>(w: &mut W, message: &str) -> anyhow::Result<()>
 where
         W: Write,
 {
-        log::info!("UCI SEND: {}", message);
+        log::debug!("UCI SEND: {}", message);
         writeln!(w, "{}", message)?;
         Ok(())
 }
@@ -477,7 +481,7 @@ fn spawn_search(
 ) -> thread::JoinHandle<Result<(), anyhow::Error>>
 {
         thread::spawn(move || -> anyhow::Result<()> {
-                tx.send(EngineArg::Internal(search.go()))?;
+                tx.send(EngineArg::Internal(search.go(tx.clone())))?;
                 Ok(())
         })
 }

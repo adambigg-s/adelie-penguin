@@ -109,7 +109,7 @@ impl PTTable
                                 -53, -34, -21, -11, -28, -14, -24, -43,
                         ];
 
-                        log::debug!("PTTable::gen took {} us", start.elapsed().as_micros());
+                        log::info!("PTTable::gen took {} us", start.elapsed().as_micros());
                 }
         }
 

@@ -77,6 +77,15 @@ impl<'r> LazyOrdering<'r>
                         {
                                 CAPOFF + LOUD * v.class as usize as i32 - a.class as usize as i32
                         }
+                        | (Some(_), _) =>
+                        {
+                                match mv.kind
+                                {
+                                        | EnPassant | Castle => CAPOFF,
+                                        | QuietPromotion(class) => CAPOFF + LOUD * class as i32,
+                                        | _ => QUIET,
+                                }
+                        }
                         | _ => QUIET,
                 }
         }

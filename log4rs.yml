@@ -13,7 +13,7 @@ appenders:
       pattern: "{d(%H:%M:%S%.3f%:z)} - [{h({l})}] {M} - {m}{n}"
 
 root:
-  level: debug
+  level: info
   appenders:
     - stderr
     - requests

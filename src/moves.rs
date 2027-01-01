@@ -27,6 +27,15 @@ pub struct Mv
         pub kind: MvKind,
 }
 
+impl Mv
+{
+        pub const NULL: Self = Mv {
+                from: Tile::A1,
+                to: Tile::A1,
+                kind: Quiet,
+        };
+}
+
 #[repr(align(32))]
 #[derive(Default, Clone, Copy)]
 pub struct MvSet

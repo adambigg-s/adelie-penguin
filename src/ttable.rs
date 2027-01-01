@@ -46,9 +46,10 @@ impl TTable
         const HASHFULL_SAMPLES: usize = if Self::TABLE_ENTRIES > 1000 { 1000 } else { Self::TABLE_ENTRIES };
 
         #[inline]
-        pub fn get(&mut self, hash: u64) -> Option<Entry>
+        pub fn get(&mut self, hash: u64, ply: u32) -> Option<Entry>
         {
-                let canddiate = self.inner[self.index(hash)];
+                let mut canddiate = self.inner[self.index(hash)];
+                canddiate.score = self.score_from_tt(canddiate.score, ply);
                 if canddiate.hash == hash
                 {
                         return Some(canddiate);
@@ -57,8 +58,9 @@ impl TTable
         }
 
         #[inline]
-        pub fn set(&mut self, hash: u64, entry: Entry)
+        pub fn set(&mut self, hash: u64, ply: u32, mut entry: Entry)
         {
+                entry.score = self.score_to_tt(entry.score, ply);
                 let replace = self.inner[self.index(hash)];
                 if replace.tc != entry.tc
                 {
@@ -106,13 +108,35 @@ impl TTable
         #[inline(always)]
         fn score_to_tt(&self, score: i32, ply: u32) -> i32
         {
-                todo!()
+                if score < SEARCH_CMED_BOUND
+                {
+                        score - ply as i32
+                }
+                else if score > -SEARCH_CMED_BOUND
+                {
+                        score + ply as i32
+                }
+                else
+                {
+                        score
+                }
         }
 
         #[inline(always)]
         fn score_from_tt(&self, score: i32, ply: u32) -> i32
         {
-                todo!()
+                if score < SEARCH_CMED_BOUND
+                {
+                        score + ply as i32
+                }
+                else if score > -SEARCH_CMED_BOUND
+                {
+                        score - ply as i32
+                }
+                else
+                {
+                        score
+                }
         }
 }
 
@@ -122,7 +146,7 @@ impl TTable
         {
                 let start = time::Instant::now();
                 stm_ttable().inner.iter_mut().for_each(|ele| *ele = Entry::default());
-                log::debug!("TTable::gen took {} us", start.elapsed().as_micros());
+                log::info!("TTable::gen took {} us", start.elapsed().as_micros());
         }
 }
 
@@ -157,8 +181,46 @@ mod tests
                         hash,
                         ..Default::default()
                 };
-                stm_ttable().set(hash, entry);
-                assert2::assert!(stm_ttable().get(hash) == Some(entry));
-                assert2::assert!(stm_ttable().get(hash + 1) != Some(entry))
+                stm_ttable().set(hash, 0, entry);
+                assert2::assert!(stm_ttable().get(hash, 0) == Some(entry));
+                assert2::assert!(stm_ttable().get(hash + 1, 0) != Some(entry))
+        }
+
+        #[test]
+        fn tt_score_lower()
+        {
+                TTable::generate();
+                let hash = rand::random();
+                let entry = Entry {
+                        hash,
+                        score: SEARCH_CMED + 10,
+                        ..Default::default()
+                };
+                let higher = Entry {
+                        hash,
+                        score: SEARCH_CMED + 10 - 5,
+                        ..Default::default()
+                };
+                stm_ttable().set(hash, 10, entry);
+                assert2::assert!(stm_ttable().get(hash, 10 - 5) == Some(higher))
+        }
+
+        #[test]
+        fn tt_score_higher()
+        {
+                TTable::generate();
+                let hash = rand::random();
+                let entry = Entry {
+                        hash,
+                        score: SEARCH_CMED + 10,
+                        ..Default::default()
+                };
+                let higher = Entry {
+                        hash,
+                        score: SEARCH_CMED + 10 + 5,
+                        ..Default::default()
+                };
+                stm_ttable().set(hash, 10, entry);
+                assert2::assert!(stm_ttable().get(hash, 10 + 5) == Some(higher))
         }
 }

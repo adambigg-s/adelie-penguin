@@ -534,14 +534,16 @@ impl<'r> MvGen<'r>
         #[inline]
         fn snipe_mask(&self, f: Tile) -> Bitboard
         {
-                let f = f.as_offset();
                 let e = !self.side;
 
-                let rooks = self.cache.r[f] & self.board.bb(e, Rook);
-                let bishops = self.cache.b[f] & self.board.bb(e, Bishop);
-                let queens = (self.cache.b[f] | self.cache.r[f]) & self.board.bb(e, Queen);
+                let rooks = self.cache.slide_attack(Piece::new(self.side, Rook), f, Bitboard::NULL)
+                        & self.board.bb(e, Rook);
+                let queens = self.cache.slide_attack(Piece::new(self.side, Queen), f, Bitboard::NULL)
+                        & self.board.bb(e, Queen);
+                let bishops = self.cache.slide_attack(Piece::new(self.side, Bishop), f, Bitboard::NULL)
+                        & self.board.bb(e, Bishop);
 
-                rooks | bishops | queens
+                rooks | queens | bishops
         }
 }
 
@@ -551,10 +553,10 @@ mod tests
         use std::time;
 
         use super::*;
+        use crate::attacks_precomp::*;
         use crate::bb;
         use crate::chess::*;
         use crate::fen::*;
-        use crate::moves_precomp::*;
         use crate::perft::*;
 
         fn from_board(board: Board, side: Side) -> Position

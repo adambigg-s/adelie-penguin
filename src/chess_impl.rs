@@ -12,6 +12,7 @@ impl fmt::Display for Position
                         for j in 0 ..= 8u8
                         {
                                 let mut pstr = String::new();
+
                                 if i != 8 && j != 8
                                 {
                                         if (i + j).is_multiple_of(2)

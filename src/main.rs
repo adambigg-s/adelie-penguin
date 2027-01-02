@@ -19,7 +19,7 @@ pub mod hash;
 pub mod move_ordering;
 pub mod moves;
 pub mod moves_impl;
-pub mod moves_precomp;
+pub mod attacks_precomp;
 pub mod perft;
 pub mod ringbuf;
 pub mod search;

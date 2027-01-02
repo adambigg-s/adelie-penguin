@@ -1,7 +1,6 @@
 use std::mem;
 use std::time;
 
-use crate::attacks::*;
 use crate::chess::*;
 use crate::consts::*;
 use crate::enummap::*;
@@ -162,10 +161,8 @@ impl<'r> Eval<'r>
                         };
 
                         let wt = self.wt(p);
-                        let pen = self.pen(p) * self.dist(t) / 10;
-                        let bonus = stm_pttable().get(t, p, gp) * 10;
-                        let guard = self.guard(t, p);
-                        let total = wt - pen + bonus + guard;
+                        let bonus = stm_pttable().get(t, p, gp);
+                        let total = wt + bonus;
 
                         match p.side
                         {
@@ -181,42 +178,16 @@ impl<'r> Eval<'r>
                 }
         }
 
-        fn guard(&mut self, t: Tile, p: Piece) -> i32
-        {
-                _ = t;
-                _ = p;
-                0
-        }
-
         fn wt(&self, p: Piece) -> i32
         {
                 match p.class
                 {
-                        | Pawn => 1000,
-                        | Knight => 3200,
-                        | Bishop => 3500,
-                        | Rook => 5000,
-                        | Queen => 9000,
+                        | Pawn => 100,
+                        | Knight => 320,
+                        | Bishop => 350,
+                        | Rook => 500,
+                        | Queen => 900,
                         | King => 0,
                 }
-        }
-
-        fn pen(&self, p: Piece) -> i32
-        {
-                match p.class
-                {
-                        | Pawn => 25,
-                        | Knight => 50,
-                        | Bishop => 40,
-                        | Rook => 40,
-                        | Queen => 30,
-                        | King => -20,
-                };
-                0
-        }
-
-        fn dist(&self, t: Tile) -> i32
-        {
-                stm_mvcache().manhat_dist[t.as_offset()] as i32
         }
 }

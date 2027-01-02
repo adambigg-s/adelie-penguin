@@ -117,7 +117,7 @@ impl Search
                         self.telem.depth = depth;
                         self.telem.alpha = alpha;
                         self.telem.best = best_move;
-                        self.telem.hashfull = (stm_ttable().hashfull_any() * 100.0) as u32;
+                        self.telem.hashfull = (stm_ttable().hashfull_any() * 100.0).round() as u32;
                         self.telem.stop = Some(time::Instant::now());
 
                         log::debug!(
@@ -188,7 +188,6 @@ impl Search
                         && self.params.tt
                 {
                         self.telem.tt_smps += 1;
-
                         tt_move = tte.best;
                         if tte.depth >= depth && ply > 0
                         {
